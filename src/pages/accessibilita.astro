@@ -1,0 +1,52 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Dichiarazione di accessibilità"
+  description="L’impegno di Abaco per l’accessibilità: obiettivo WCAG 2.1 livello AA, misure adottate, limiti noti e come segnalare un problema."
+  path="/accessibilita/"
+  eyebrow="Accessibilità"
+  lead="Vogliamo che Abaco sia leggibile e utilizzabile da tutte le persone, con qualsiasi dispositivo e tecnologia assistiva."
+  updatedAt={new Date('2026-11-28')}
+  draftLegal
+>
+  <h2>Obiettivo</h2>
+  <p>
+    Il sito è progettato per rispettare le
+    <a href="https://www.w3.org/Translations/WCAG21-it/" rel="noopener">Linee guida per l’accessibilità dei contenuti web (WCAG) 2.1</a>
+    al livello AA. Abaco è un progetto universitario e non rientra tra i soggetti obbligati dalla normativa italiana
+    sull’accessibilità: questa dichiarazione è volontaria e descrive lo stato attuale. [DA COMPLETARE: verifica
+    dell’inquadramento normativo con un professionista.]
+  </p>
+
+  <h2>Stato di conformità</h2>
+  <p>
+    <strong>Parzialmente conforme</strong>, sulla base di un’autovalutazione condotta il 28 novembre 2026 con controlli
+    automatici (Lighthouse) e verifiche manuali di navigazione da tastiera, struttura dei titoli e contrasti. Non è
+    ancora stata svolta una verifica con utenti di tecnologie assistive.
+  </p>
+
+  <h2>Misure adottate</h2>
+  <ul>
+    <li>Contrasto tra testo e sfondo di almeno 4,5:1 per il testo normale, verificato con uno script sui colori del sito.</li>
+    <li>Navigazione completa da tastiera, con indicatore di focus ben visibile e collegamento “Vai al contenuto”.</li>
+    <li>Un solo titolo principale per pagina e gerarchia dei titoli coerente.</li>
+    <li>Menu, indice e domande frequenti realizzati con elementi nativi o attributi ARIA appropriati.</li>
+    <li>Formule matematiche accompagnate da una versione MathML leggibile dagli screen reader.</li>
+    <li>Testo ridimensionabile fino al 200% senza perdita di contenuti; rispetto della preferenza “riduci movimento”.</li>
+  </ul>
+
+  <h2>Limiti noti</h2>
+  <ul>
+    <li>La ricerca interna richiede JavaScript; in alternativa sono disponibili il <a href={url('/dizionario/')}>dizionario A-Z</a> e la <a href={url('/mappa-del-sito/')}>mappa del sito</a>.</li>
+    <li>Alcune tabelle comparative, su schermi piccoli, richiedono lo scorrimento orizzontale.</li>
+  </ul>
+
+  <h2>Segnalazioni</h2>
+  <p>
+    Se incontri un ostacolo, scrivici dalla <a href={url('/contatti/')}>pagina contatti</a> indicando la pagina e il
+    problema: risponderemo e, se possibile, correggeremo il sito.
+  </p>
+</PageLayout>

@@ -1,0 +1,39 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Cookie policy"
+  description="Abaco non utilizza cookie, né propri né di terze parti, e non usa strumenti di tracciamento: per questo non mostra banner per il consenso."
+  path="/cookie/"
+  eyebrow="Note legali"
+  lead="Abaco non utilizza cookie né altri strumenti di tracciamento. Per questo non trovi banner per il consenso."
+  updatedAt={new Date('2026-11-28')}
+  draftLegal
+>
+  <h2>Cosa sono i cookie</h2>
+  <p>
+    I cookie sono piccoli file di testo che un sito può salvare nel browser per ricordare informazioni (ad esempio
+    preferenze o sessioni di accesso) o per tracciare la navigazione, anche per conto di terze parti.
+  </p>
+
+  <h2>Cookie usati da Abaco</h2>
+  <p>
+    <strong>Nessuno.</strong> Il sito non installa cookie tecnici, analitici o di profilazione, né propri né di terze
+    parti, e non usa tecnologie equivalenti per tracciare i visitatori (pixel, fingerprinting, archiviazione locale a
+    fini di tracciamento). Non ci sono contenuti incorporati da social network o piattaforme video.
+  </p>
+
+  <h2>Hosting</h2>
+  <p>
+    Il sito è ospitato su GitHub Pages. Il trattamento dei dati tecnici di navigazione da parte del fornitore è
+    descritto nella <a href={url('/privacy/')}>privacy policy</a>.
+  </p>
+
+  <h2>Modifiche</h2>
+  <p>
+    Se in futuro introducessimo strumenti che richiedono cookie, aggiorneremo questa pagina e, dove necessario,
+    chiederemo il consenso prima di attivarli. [DA COMPLETARE: verifica finale con un professionista.]
+  </p>
+</PageLayout>

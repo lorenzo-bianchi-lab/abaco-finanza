@@ -1,0 +1,57 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Disclaimer finanziario"
+  description="I contenuti di Abaco hanno scopo esclusivamente educativo e non costituiscono consulenza finanziaria, legale o fiscale né sollecitazione all’investimento."
+  path="/disclaimer/"
+  eyebrow="Note legali"
+  lead="I contenuti di Abaco hanno scopo esclusivamente educativo e informativo. Leggi con attenzione queste avvertenze."
+  updatedAt={new Date('2026-11-28')}
+  draftLegal
+>
+  <h2>Nessuna consulenza</h2>
+  <p>
+    Le informazioni pubblicate su Abaco non costituiscono consulenza in materia di investimenti, né consulenza legale,
+    fiscale, previdenziale o assicurativa, e non sono una raccomandazione personalizzata. In Italia la consulenza in
+    materia di investimenti è un servizio riservato a soggetti autorizzati e vigilati: Abaco non è uno di questi
+    soggetti e non presta alcun servizio di investimento.
+  </p>
+
+  <h2>Nessuna sollecitazione</h2>
+  <p>
+    Nessun contenuto del sito costituisce offerta, invito o sollecitazione all’acquisto o alla vendita di strumenti
+    finanziari, prodotti o servizi. Gli strumenti citati sono descritti in termini generali; quando servono esempi
+    utilizziamo società e dati immaginari.
+  </p>
+
+  <h2>Esempi e rendimenti</h2>
+  <p>
+    Gli esempi numerici hanno scopo illustrativo e si basano su ipotesi semplificate, dichiarate di volta in volta. I
+    rendimenti passati non sono indicativi di quelli futuri e ogni investimento comporta il rischio di perdere, in tutto
+    o in parte, il capitale investito.
+  </p>
+
+  <h2>Accuratezza e aggiornamento</h2>
+  <p>
+    Curiamo i contenuti con attenzione e citiamo fonti ufficiali, ma norme, aliquote e dati cambiano nel tempo e i testi
+    possono contenere errori o non essere aggiornati. Prima di prendere decisioni verifica le informazioni presso le
+    fonti ufficiali e valuta la tua situazione personale, se necessario con un professionista abilitato. Le
+    segnalazioni di errori sono benvenute: vedi la <a href={url('/linee-guida-editoriali/')}>politica di correzione</a>.
+  </p>
+
+  <h2>Limitazione di responsabilità</h2>
+  <p>
+    Nei limiti consentiti dalla legge, il titolare del sito non risponde di decisioni prese sulla base dei contenuti
+    pubblicati né di eventuali perdite o danni che ne derivino. [DA COMPLETARE: formulazione da revisionare con un
+    professionista.]
+  </p>
+
+  <h2>Link esterni</h2>
+  <p>
+    I collegamenti a siti di terzi, in particolare a fonti istituzionali, sono forniti per comodità di consultazione. Il
+    titolare non controlla tali siti e non è responsabile dei loro contenuti.
+  </p>
+</PageLayout>

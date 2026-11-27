@@ -1,0 +1,74 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { SITE } from '@/site.config';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Linee guida editoriali"
+  description="Come nascono i contenuti di Abaco: processo editoriale, uso dell’intelligenza artificiale, criteri sulle fonti, correzioni e indipendenza."
+  path="/linee-guida-editoriali/"
+  eyebrow="Trasparenza"
+  lead="Le regole che seguiamo per scrivere, verificare e aggiornare ogni contenuto. Valgono per tutte le pagine del sito."
+  updatedAt={new Date('2026-11-28')}
+>
+  <h2>1. Il processo editoriale</h2>
+  <ol>
+    <li><strong>Scelta del tema.</strong> Gli argomenti seguono un piano editoriale pubblico, che privilegia i concetti fondamentali e le domande più comuni, con un taglio italiano ed europeo.</li>
+    <li><strong>Ricerca.</strong> Fatti, norme e dati vengono verificati su fonti primarie (vedi sezione 3).</li>
+    <li><strong>Scrittura.</strong> Ogni contenuto segue una struttura fissa: definizione, punti chiave, funzionamento, esempi, vantaggi e limiti, domande frequenti, sintesi e fonti.</li>
+    <li><strong>Verifica dei calcoli.</strong> Gli esempi numerici sono ricalcolati con uno script prima della pubblicazione; le ipotesi (tassi costanti, assenza di costi o imposte) sono sempre dichiarate.</li>
+    <li><strong>Revisione e pubblicazione.</strong> L’autore rilegge e approva ogni testo. Ogni pagina riporta la data di pubblicazione e, se modificata, la data di aggiornamento.</li>
+  </ol>
+
+  <h2>2. L’uso dell’intelligenza artificiale</h2>
+  <p>
+    Per la ricerca, la stesura e la revisione dei testi e per lo sviluppo del sito ci avvaliamo anche di strumenti di
+    intelligenza artificiale generativa. Li usiamo come assistenti, non come autori: ogni contenuto è rivisto
+    dall’autore, che ne è responsabile, e deve rispettare le stesse regole su fonti, dati e verifiche valide per un
+    testo scritto interamente a mano. Non pubblichiamo dati, citazioni o riferimenti che non siano stati verificati su
+    una fonte primaria.
+  </p>
+
+  <h2>3. Criteri sulle fonti</h2>
+  <ul>
+    <li>Citiamo <strong>solo fonti primarie</strong>: autorità di vigilanza e banche centrali (Banca d’Italia, BCE, Consob, COVIP, IVASS), enti statistici (Istat, Eurostat), amministrazioni pubbliche (Agenzia delle Entrate, MEF), testi normativi ufficiali, gestori dei mercati e organismi internazionali.</li>
+    <li>Non usiamo come fonte blog, forum, enciclopedie o materiali promozionali di chi vende i prodotti di cui parliamo.</li>
+    <li>Ogni fonte riporta l’ente, il titolo del documento, il collegamento e la data di consultazione.</li>
+    <li>Non riproduciamo né parafrasiamo i testi delle fonti: le usiamo per verificare i fatti, poi scriviamo con parole nostre.</li>
+  </ul>
+
+  <h2>4. Dati che cambiano nel tempo</h2>
+  <p>
+    Aliquote, tassi, soglie e limiti normativi cambiano. Per questo li indichiamo sempre con una data (“dato
+    aggiornato a…”) e, quando possibile, spieghiamo il meccanismo invece del singolo valore. Se un dato non ha ancora
+    completato la verifica redazionale, la pagina lo segnala con un avviso “Dati in corso di verifica”.
+  </p>
+
+  <h2>5. Politica di correzione</h2>
+  <p>
+    Sbagliare è possibile; non correggere non lo è. Se trovi un errore puoi segnalarlo dalla
+    <a href={url('/contatti/')}>pagina contatti</a> o aprendo una segnalazione pubblica su
+    <a href={SITE.issuesUrl} rel="noopener">GitHub</a>. Verifichiamo ogni segnalazione e, se fondata:
+  </p>
+  <ul>
+    <li>correggiamo il testo e aggiorniamo la data di aggiornamento della pagina;</li>
+    <li>per gli errori sostanziali (un dato, un calcolo, una regola) aggiungiamo in fondo alla pagina una nota che descrive la correzione;</li>
+    <li>registriamo la modifica nella cronologia pubblica del progetto.</li>
+  </ul>
+
+  <h2>6. Indipendenza</h2>
+  <ul>
+    <li>Abaco non ospita pubblicità, contenuti sponsorizzati o link di affiliazione e non riceve compensi da banche, intermediari o emittenti.</li>
+    <li>Non raccomandiamo singoli titoli, fondi, prodotti, banche o piattaforme. Quando servono esempi usiamo società immaginarie.</li>
+    <li>Gli esempi numerici hanno scopo illustrativo: non sono previsioni né promesse di rendimento.</li>
+    <li>Eventuali conflitti di interesse dell’autore su un tema trattato verrebbero dichiarati nella pagina interessata.</li>
+  </ul>
+
+  <h2>7. Tono e accessibilità</h2>
+  <p>
+    Scriviamo per chi non ha una formazione finanziaria: frasi brevi, termini tecnici spiegati alla prima occorrenza,
+    esempi concreti. Il sito è progettato per rispettare le linee guida WCAG 2.1 di livello AA (vedi la
+    <a href={url('/accessibilita/')}>dichiarazione di accessibilità</a>).
+  </p>
+</PageLayout>

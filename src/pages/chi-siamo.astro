@@ -1,0 +1,55 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { SITE } from '@/site.config';
+import { authorPath, url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Chi siamo"
+  description="Abaco è un portale indipendente di educazione finanziaria nato come progetto universitario: perché esiste, chi lo cura e come lavora."
+  path="/chi-siamo/"
+  eyebrow="Il progetto"
+  lead="Abaco spiega la finanza in italiano, in modo chiaro e verificabile. È un progetto indipendente, senza pubblicità e senza prodotti da vendere."
+  updatedAt={new Date('2026-11-28')}
+>
+  <h2>Perché esiste Abaco</h2>
+  <p>
+    Le scelte finanziarie, dal conto corrente al fondo pensione, riguardano tutti, ma il linguaggio della finanza resta
+    spesso oscuro. Abaco nasce per colmare questa distanza: un <a href={url('/dizionario/')}>dizionario</a> dei termini
+    essenziali e una raccolta di <a href={url('/guide/')}>guide</a> pratiche che spiegano come funzionano strumenti,
+    mercati e regole, con esempi numerici e riferimenti alle fonti ufficiali.
+  </p>
+  <p>
+    Il nome richiama l’abaco, lo strumento di calcolo che per secoli ha accompagnato mercanti e banchieri, e le scuole
+    d’abaco in cui si imparava l’aritmetica degli affari: imparare a fare i conti, un concetto alla volta.
+  </p>
+
+  <h2>Chi lo cura</h2>
+  <p>
+    Abaco è un progetto universitario ideato e curato da <a href={url(authorPath(SITE.author.slug))}>{SITE.author.name}</a>
+    (laurea all’Università Bocconi, master presso ESCP Business School). Tutti i contenuti sono pubblicati con la
+    firma “{SITE.byline}”: non ci sono altri autori o revisori oltre a quelli indicati.
+  </p>
+
+  <h2>Cosa facciamo e cosa non facciamo</h2>
+  <ul>
+    <li><strong>Spieghiamo</strong> concetti, meccanismi, vantaggi e rischi, con esempi verificati.</li>
+    <li><strong>Citiamo</strong> solo fonti primarie: istituzioni, autorità di vigilanza, enti statistici, testi normativi.</li>
+    <li><strong>Non diamo consigli</strong> su singoli titoli, fondi, banche o piattaforme e non facciamo previsioni di mercato.</li>
+    <li><strong>Non vendiamo nulla</strong>: niente pubblicità, link di affiliazione, contenuti sponsorizzati o partner commerciali.</li>
+    <li><strong>Non tracciamo</strong> chi legge: nessun sistema di analisi del traffico e nessun cookie di terze parti.</li>
+  </ul>
+
+  <h2>Come lavoriamo</h2>
+  <p>
+    Il processo editoriale, l’uso di strumenti di intelligenza artificiale, i criteri sulle fonti e la politica di
+    correzione sono descritti nelle <a href={url('/linee-guida-editoriali/')}>linee guida editoriali</a>. Il codice
+    del sito è pubblico su <a href={SITE.repoUrl} rel="noopener">GitHub</a>, così come la cronologia delle modifiche.
+  </p>
+
+  <h2>Un progetto in costruzione</h2>
+  <p>
+    Abaco è alla sua prima fase: il piano editoriale prevede cento contenuti tra voci del dizionario e guide, che
+    verranno pubblicati progressivamente. Se trovi un errore o vuoi suggerire un argomento, <a href={url('/contatti/')}>scrivici</a>.
+  </p>
+</PageLayout>
