@@ -1,0 +1,286 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/source-serif-4/wght.css';
+@import 'tailwindcss';
+
+/*
+ * Design token di Abaco — palette "Bordeaux & Ottone" (vedi docs/BRAND.md).
+ * I contrasti sono verificati con scripts/check-contrast.mjs (WCAG 2.1 AA).
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+
+  --color-ink: #1d1a1b;
+  --color-ink-soft: #4a4446;
+  --color-ink-faint: #665f61;
+  --color-line: #e6e0dc;
+  --color-line-strong: #cfc6c1;
+  --color-field: #877d80; /* bordi dei campi: contrasto ≥ 3:1 (WCAG 1.4.11) */
+  --color-paper: #ffffff;
+  --color-cream: #faf7f3;
+
+  --color-bordeaux-50: #fbf3f5;
+  --color-bordeaux-100: #f5e3e8;
+  --color-bordeaux-200: #e9c3cd;
+  --color-bordeaux-500: #a3365a;
+  --color-bordeaux-600: #8c2a4b;
+  --color-bordeaux-700: #7a1f3d;
+  --color-bordeaux-800: #621832;
+  --color-bordeaux-900: #45102a;
+  --color-bordeaux-950: #2a0d19;
+
+  --color-brass-50: #fbf5e9;
+  --color-brass-100: #f6ead0;
+  --color-brass-300: #e2c48a;
+  --color-brass-500: #b7832f;
+  --color-brass-700: #7d5614;
+  --color-brass-800: #5f410e;
+
+  --color-slate-50: #f1f4f6;
+  --color-slate-600: #48606b;
+  --color-slate-700: #364a53;
+
+  --color-warn-50: #fff4e2;
+  --color-warn-600: #b45309;
+  --color-warn-800: #7a3606;
+
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-bordeaux-700);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-brass-300);
+  }
+  ::selection {
+    background: var(--color-bordeaux-200);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-wide {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-wide {
+      padding-inline: 1.5rem;
+    }
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-bordeaux-700);
+  }
+  .link {
+    color: var(--color-bordeaux-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    color: var(--color-bordeaux-900);
+    text-decoration-thickness: 2px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .btn-primary {
+    background: var(--color-bordeaux-700);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-bordeaux-900);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-bordeaux-700);
+    color: var(--color-bordeaux-700);
+  }
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Tipografia degli articoli: colonna max 720px, corpo 18px / 1.65    */
+  /* ------------------------------------------------------------------ */
+  .prose-abaco {
+    max-width: 45rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+  .prose-abaco > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-abaco p,
+  .prose-abaco ul,
+  .prose-abaco ol {
+    margin-block: 1.1em 0;
+  }
+  .prose-abaco h2 {
+    margin-top: 2.4em;
+    margin-bottom: 0.6em;
+    font-size: 1.75rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .prose-abaco h3 {
+    margin-top: 1.9em;
+    margin-bottom: 0.4em;
+    font-size: 1.35rem;
+    font-weight: 650;
+  }
+  .prose-abaco h4 {
+    margin-top: 1.6em;
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+  .prose-abaco h2 + *,
+  .prose-abaco h3 + *,
+  .prose-abaco h4 + * {
+    margin-top: 0;
+  }
+  .prose-abaco a {
+    color: var(--color-bordeaux-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-bordeaux-700) 55%, transparent);
+  }
+  .prose-abaco a:hover {
+    color: var(--color-bordeaux-900);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+  .prose-abaco strong {
+    font-weight: 650;
+  }
+  .prose-abaco ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  .prose-abaco ol {
+    list-style: decimal;
+    padding-left: 1.5em;
+  }
+  .prose-abaco li {
+    margin-top: 0.4em;
+    padding-left: 0.2em;
+  }
+  .prose-abaco li::marker {
+    color: var(--color-bordeaux-700);
+  }
+  .prose-abaco blockquote {
+    border-left: 3px solid var(--color-brass-500);
+    padding-left: 1rem;
+    color: var(--color-ink-soft);
+    font-style: italic;
+  }
+  .prose-abaco hr {
+    margin-block: 2.5em;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .prose-abaco code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background: var(--color-cream);
+    font-size: 0.9em;
+  }
+  .prose-abaco .table-wrap,
+  .prose-abaco table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .prose-abaco table {
+    margin-top: 1.5em;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .prose-abaco th,
+  .prose-abaco td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-abaco thead th {
+    background: var(--color-cream);
+    border-bottom: 2px solid var(--color-line-strong);
+    font-weight: 650;
+  }
+  .prose-abaco td:first-child,
+  .prose-abaco th:first-child {
+    font-weight: 600;
+  }
+  .prose-abaco .katex {
+    font-size: 1.08em;
+  }
+}
