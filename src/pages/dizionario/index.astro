@@ -38,8 +38,8 @@ const crumbs = [
       <p class="eyebrow dict-eyebrow">Dizionario</p>
       <h1 class="dict-title">Dizionario finanziario A-Z</h1>
       <p class="dict-lead">
-        Definizioni chiare, esempi pratici e formule per i concetti della finanza. {publishedCount}
-        {publishedCount === 1 ? 'voce pubblicata' : 'voci pubblicate'}, {plannedCount} in arrivo.
+        Definizioni chiare, esempi pratici e formule per i concetti della finanza.
+        {`${publishedCount} ${publishedCount === 1 ? 'voce pubblicata' : 'voci pubblicate'}, ${plannedCount} in arrivo.`}
       </p>
       <div class="dict-filter">
         <label for="dict-q">Filtra le voci</label>

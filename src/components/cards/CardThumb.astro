@@ -21,7 +21,7 @@ const rand = () => {
 };
 // Barre "a grafico" stilizzate e grani di abaco: decorazione astratta.
 const bars = Array.from({ length: 9 }, (_, i) => ({ x: 14 + i * 34, hgt: 26 + Math.round(rand() * 70) }));
-const beads = Array.from({ length: 5 }, () => ({ cx: 30 + Math.round(rand() * 260), cy: 22 + Math.round(rand() * 40), r: 5 + Math.round(rand() * 5) }));
+const beads = Array.from({ length: 4 }, (_, i) => ({ cx: 40 + i * 70 + Math.round(rand() * 40), r: 4 + Math.round(rand() * 3) }));
 const palette = kind === 'term' ? { bg: '#f6ead0', bar: '#e2c48a', bead: '#7a1f3d' } : { bg: '#f5e3e8', bar: '#e9c3cd', bead: '#b7832f' };
 ---
 
@@ -30,7 +30,7 @@ const palette = kind === 'term' ? { bg: '#f6ead0', bar: '#e2c48a', bead: '#7a1f3
     <rect width="320" height="120" fill={palette.bg}></rect>
     {bars.map((b) => <rect x={b.x} y={120 - b.hgt} width="20" height={b.hgt} rx="3" fill={palette.bar} />)}
     <line x1="0" y1="42" x2="320" y2="42" stroke={palette.bead} stroke-opacity="0.25" stroke-width="1.5"></line>
-    {beads.map((b) => <circle cx={b.cx} cy={42} r={b.r} fill={palette.bead} fill-opacity="0.85" />)}
+    {beads.map((b) => <circle cx={b.cx} cy={42} r={b.r} fill={palette.bead} fill-opacity="0.8" />)}
   </svg>
   <span class="thumb-icon">
     <CategoryIcon category={category} size={size === 'lg' ? 30 : 22} />

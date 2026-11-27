@@ -15,6 +15,9 @@ export default defineConfig({
   site: SITE_URL,
   base: BASE,
   trailingSlash: 'always',
+  // Astro 7 usa di default le regole JSX sugli spazi (rimuove gli spazi a capo tra testo e tag):
+  // i template sono scritti con la semantica HTML, quindi usiamo la compressione HTML senza perdita.
+  compressHTML: true,
   build: { format: 'directory' },
   integrations: [
     mdx(),
