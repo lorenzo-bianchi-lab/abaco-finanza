@@ -1,0 +1,70 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { CATEGORIES } from '@/data/categories';
+import { SITE } from '@/site.config';
+import { entryPath, getGuides, getTerms } from '@/lib/content';
+import { authorPath, categoryPath, termPath, url } from '@/lib/url';
+
+const guides = await getGuides();
+const terms = await getTerms();
+const pages = [
+  { label: 'Home', href: '/' },
+  { label: 'Dizionario A-Z', href: '/dizionario/' },
+  { label: 'Tutte le guide', href: '/guide/' },
+  { label: 'Cerca', href: '/cerca/' },
+  { label: 'Chi siamo', href: '/chi-siamo/' },
+  { label: 'Linee guida editoriali', href: '/linee-guida-editoriali/' },
+  { label: `Autore: ${SITE.author.name}`, href: authorPath(SITE.author.slug) },
+  { label: 'Contatti', href: '/contatti/' },
+  { label: 'Newsletter', href: '/newsletter/' },
+];
+const legal = [
+  { label: 'Disclaimer finanziario', href: '/disclaimer/' },
+  { label: 'Termini d’uso', href: '/termini-d-uso/' },
+  { label: 'Privacy policy', href: '/privacy/' },
+  { label: 'Cookie policy', href: '/cookie/' },
+  { label: 'Dichiarazione di accessibilità', href: '/accessibilita/' },
+];
+---
+
+<PageLayout title="Mappa del sito" description="Tutte le pagine di Abaco: sezioni, guide, voci del dizionario e pagine informative." path="/mappa-del-sito/">
+  <h2>Pagine principali</h2>
+  <ul>{pages.map((p) => <li><a href={url(p.href)}>{p.label}</a></li>)}</ul>
+
+  <h2>Argomenti e guide</h2>
+  {
+    CATEGORIES.map((c) => {
+      const items = guides.filter((g) => g.data.category === c.slug);
+      return (
+        <>
+          <h3>
+            <a href={url(categoryPath(c.slug))}>{c.name}</a>
+          </h3>
+          {items.length > 0 ? (
+            <ul>
+              {items.map((g) => (
+                <li>
+                  <a href={url(entryPath(g))}>{g.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Guide in preparazione.</p>
+          )}
+        </>
+      );
+    })
+  }
+
+  <h2>Dizionario</h2>
+  <ul>{terms.map((t) => <li><a href={url(termPath(t.id))}>{t.data.title}</a></li>)}</ul>
+
+  <h2>Informazioni legali</h2>
+  <ul>{legal.map((p) => <li><a href={url(p.href)}>{p.label}</a></li>)}</ul>
+
+  <h2>Formati per macchine</h2>
+  <ul>
+    <li><a href={url('/sitemap-index.xml')}>Sitemap XML</a></li>
+    <li><a href={url('/rss.xml')}>Feed RSS</a></li>
+  </ul>
+</PageLayout>

@@ -1,0 +1,78 @@
+---
+import { ALPHABET } from '@/lib/format';
+import { letterPath, url } from '@/lib/url';
+
+interface Props {
+  available: Set<string>;
+  current?: string;
+}
+const { available, current } = Astro.props;
+---
+
+<nav class="letter-nav" aria-label="Dizionario per lettera">
+  <ul>
+    {
+      ALPHABET.map((l) => (
+        <li>
+          {available.has(l) ? (
+            <a
+              href={url(letterPath(l))}
+              aria-current={current === l ? 'page' : undefined}
+              aria-label={`Lettera ${l}`}
+            >
+              {l}
+            </a>
+          ) : (
+            <span aria-hidden="true">{l}</span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .letter-nav ul {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  @media (min-width: 640px) {
+    .letter-nav ul {
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .letter-nav ul {
+      grid-template-columns: repeat(26, minmax(0, 1fr));
+    }
+  }
+  a,
+  span {
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    border-radius: 0.4rem;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  a {
+    background: #fff;
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-bordeaux-700);
+    text-decoration: none;
+  }
+  a:hover {
+    border-color: var(--color-bordeaux-700);
+    background: var(--color-bordeaux-50);
+  }
+  a[aria-current='page'] {
+    background: var(--color-bordeaux-700);
+    border-color: var(--color-bordeaux-700);
+    color: #fff;
+  }
+  span {
+    color: #9e9497;
+    border: 1px dashed var(--color-line);
+  }
+</style>

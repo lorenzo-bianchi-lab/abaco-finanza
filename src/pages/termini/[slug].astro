@@ -1,0 +1,13 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { getTerms } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const terms = await getTerms();
+  return terms.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<ArticleLayout entry={entry} />

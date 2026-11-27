@@ -1,0 +1,213 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import ArticleCard from '@/components/cards/ArticleCard.astro';
+import CategoryIcon from '@/components/ui/CategoryIcon.astro';
+import Pagination from '@/components/ui/Pagination.astro';
+import type { Category } from '@/data/categories';
+import type { AnyEntry } from '@/lib/content';
+import plan from '@/data/content-plan.json';
+import { breadcrumbLd } from '@/lib/schema';
+import { categoryPath, url } from '@/lib/url';
+
+interface Props {
+  category: Category;
+  entries: AnyEntry[];
+  page: number;
+  totalPages: number;
+  totalCount: number;
+  publishedSlugs: Set<string>;
+}
+const { category, entries, page, totalPages, totalCount, publishedSlugs } = Astro.props;
+const path = categoryPath(category.slug, page);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: category.name, path: categoryPath(category.slug) },
+  ...(page > 1 ? [{ name: `Pagina ${page}`, path }] : []),
+];
+const planned = plan.items.filter(
+  (i) => i.category === category.slug && !publishedSlugs.has(`${i.type}:${i.slug}`),
+);
+const title = page > 1 ? `${category.name} — pagina ${page}` : category.name;
+---
+
+<BaseLayout
+  title={title}
+  description={`${category.name}: ${category.description}`.slice(0, 158)}
+  path={path}
+  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
+>
+  <div class="cat-hero">
+    <div class="container-wide">
+      <Breadcrumb crumbs={crumbs} />
+      <div class="cat-hero-inner">
+        <span class="cat-hero-icon"><CategoryIcon category={category.slug} size={34} /></span>
+        <div>
+          <p class="eyebrow">Argomento</p>
+          <h1 class="cat-title">{title}</h1>
+          <p class="cat-desc">{category.description}</p>
+          <p class="cat-count">
+            {totalCount > 0 ? `${totalCount} ${totalCount === 1 ? 'contenuto pubblicato' : 'contenuti pubblicati'}` : 'Contenuti in preparazione'}
+            {planned.length > 0 && ` · ${planned.length} in programma`}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-wide cat-body">
+    {
+      entries.length > 0 ? (
+        <section aria-labelledby="tutti">
+          <h2 id="tutti" class="section-title">
+            {page > 1 ? `Tutti i contenuti — pagina ${page}` : 'Tutti i contenuti'}
+          </h2>
+          <div class="cat-grid">
+            {entries.map((e) => (
+              <ArticleCard entry={e} />
+            ))}
+          </div>
+          <Pagination current={page} total={totalPages} pathFor={(n) => categoryPath(category.slug, n)} />
+        </section>
+      ) : (
+        <section class="cat-empty" aria-labelledby="tutti">
+          <h2 id="tutti" class="section-title">
+            Contenuti in preparazione
+          </h2>
+          <p>
+            Questa sezione è in costruzione. Nel frattempo puoi esplorare il <a class="link" href={url('/dizionario/')}>dizionario</a> o le <a class="link" href={url('/guide/')}>guide già pubblicate</a>.
+          </p>
+        </section>
+      )
+    }
+
+    {
+      page === 1 && planned.length > 0 && (
+        <section class="cat-planned" aria-labelledby="in-programma">
+          <h2 id="in-programma" class="section-title">
+            In programma
+          </h2>
+          <p class="planned-note">
+            Gli argomenti che stiamo preparando per questa sezione, dal nostro <a class="link" href={url('/linee-guida-editoriali/')}>piano editoriale</a>.
+          </p>
+          <ul class="planned-list">
+            {planned.map((i) => (
+              <li>
+                <span class="planned-type">{i.type === 'term' ? 'Dizionario' : 'Guida'}</span>
+                <span>{i.title}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .cat-hero {
+    padding: 1.5rem 0 2.5rem;
+    background: var(--color-cream);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .cat-hero-inner {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    margin-top: 1.75rem;
+    max-width: 52rem;
+  }
+  .cat-hero-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.9rem;
+    background: var(--color-bordeaux-700);
+    color: #fff;
+  }
+  .cat-title {
+    margin-top: 0.3rem;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .cat-desc {
+    margin-top: 0.6rem;
+    font-size: 1.12rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  .cat-count {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-bordeaux-700);
+  }
+  .cat-body {
+    padding-top: 2.5rem;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 650;
+  }
+  .cat-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .cat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .cat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .cat-empty p {
+    margin-top: 0.75rem;
+    max-width: 45rem;
+    color: var(--color-ink-soft);
+  }
+  .cat-planned {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .planned-note {
+    margin-top: 0.5rem;
+    font-size: 0.97rem;
+    color: var(--color-ink-soft);
+  }
+  .planned-list {
+    display: grid;
+    gap: 0.6rem 2rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .planned-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .planned-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--color-line);
+    font-size: 1rem;
+    color: var(--color-ink-soft);
+  }
+  .planned-type {
+    flex: none;
+    min-width: 5.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+</style>

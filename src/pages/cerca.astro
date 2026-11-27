@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import { breadcrumbLd } from '@/lib/schema';
+import { url } from '@/lib/url';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Cerca', path: '/cerca/' },
+];
+const bundle = url('/pagefind/');
+---
+
+<BaseLayout
+  title="Cerca"
+  description="Cerca tra le voci del dizionario e le guide di Abaco."
+  path="/cerca/"
+  noindex
+  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
+>
+  <link slot="head" rel="stylesheet" href={`${bundle}pagefind-ui.css`} />
+  <div class="container-wide search-shell">
+    <Breadcrumb crumbs={crumbs} />
+    <h1>Cerca su Abaco</h1>
+    <p class="lead">Cerca tra le voci del dizionario e le guide. La ricerca avviene interamente nel tuo browser: nessuna query viene inviata a server esterni.</p>
+    <div id="search" class="search-ui" data-bundle={bundle}></div>
+    <noscript>
+      <p class="noscript">La ricerca richiede JavaScript. In alternativa consulta il <a class="link" href={url('/dizionario/')}>dizionario A-Z</a> o la <a class="link" href={url('/mappa-del-sito/')}>mappa del sito</a>.</p>
+    </noscript>
+  </div>
+</BaseLayout>
+
+<script>
+  const el = document.getElementById('search');
+  const bundle = el?.dataset.bundle ?? '/pagefind/';
+  async function init() {
+    try {
+      // Il bundle di Pagefind viene generato dopo la build (npm run build).
+      // @ts-ignore - modulo generato a runtime
+      await import(/* @vite-ignore */ `${bundle}pagefind-ui.js`);
+      // @ts-ignore - PagefindUI è definito globalmente dallo script
+      const ui = new window.PagefindUI({
+        element: '#search',
+        bundlePath: bundle,
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        autofocus: true,
+        translations: {
+          placeholder: 'Cerca un termine o una guida',
+          zero_results: 'Nessun risultato per [SEARCH_TERM]',
+        },
+      });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    } catch {
+      if (el)
+        el.innerHTML =
+          '<p class="search-error">La ricerca non è disponibile in questa anteprima: l’indice viene creato con <code>npm run build</code>.</p>';
+    }
+  }
+  init();
+</script>
+
+<style>
+  .search-shell {
+    padding-top: 1.5rem;
+    max-width: 52rem;
+  }
+  h1 {
+    margin-top: 1.5rem;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.6rem);
+    font-weight: 650;
+  }
+  .lead {
+    margin: 0.75rem 0 1.75rem;
+    color: var(--color-ink-soft);
+  }
+  .search-ui {
+    --pagefind-ui-scale: 0.95;
+    --pagefind-ui-primary: #7a1f3d;
+    --pagefind-ui-text: #1d1a1b;
+    --pagefind-ui-background: #ffffff;
+    --pagefind-ui-border: #cfc6c1;
+    --pagefind-ui-tag: #fbf3f5;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 10px;
+    --pagefind-ui-font: var(--font-sans);
+    min-height: 12rem;
+  }
+  .search-ui :global(.pagefind-ui__result-link) {
+    color: var(--color-bordeaux-700);
+  }
+  .search-ui :global(.pagefind-ui__result-title) {
+    font-family: var(--font-serif);
+  }
+  .search-ui :global(mark) {
+    background: var(--color-brass-100);
+    color: inherit;
+  }
+  .noscript,
+  .search-ui :global(.search-error) {
+    color: var(--color-ink-soft);
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import type { LetterGroup } from '@/lib/dictionary';
+import { termPath, url } from '@/lib/url';
+
+interface Props {
+  group: LetterGroup;
+  headingLevel?: 'h2' | 'h3';
+  showDescriptions?: boolean;
+}
+const { group, headingLevel = 'h2', showDescriptions = true } = Astro.props;
+const H = headingLevel;
+---
+
+<ul class="term-list">
+  {
+    group.terms.map((t) => (
+      <li class="term-item">
+        <H class="term-name">
+          <a href={url(termPath(t.id))}>{t.data.title}</a>
+        </H>
+        {showDescriptions && <p class="term-desc">{t.data.description}</p>}
+      </li>
+    ))
+  }
+  {
+    group.refs.map((r) => (
+      <li class="term-ref">
+        <span class="ref-label">{r.label}</span>
+        <span aria-hidden="true">→</span>
+        <span class="sr-only">vedi</span>
+        <a href={url(termPath(r.target.id))}>{r.target.data.title}</a>
+      </li>
+    ))
+  }
+  {
+    group.planned.map((p) => (
+      <li class="term-planned">
+        <span>{p.title}</span>
+        <span class="badge">in arrivo</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .term-list {
+    display: grid;
+    gap: 0;
+  }
+  .term-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .term-name {
+    font-size: 1.2rem;
+    font-weight: 650;
+  }
+  .term-name a {
+    color: var(--color-bordeaux-700);
+    text-decoration: none;
+  }
+  .term-name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .term-desc {
+    margin-top: 0.3rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .term-ref,
+  .term-planned {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.97rem;
+  }
+  .ref-label {
+    font-style: italic;
+    color: var(--color-ink-soft);
+  }
+  .term-ref a {
+    color: var(--color-bordeaux-700);
+    font-weight: 600;
+  }
+  .term-planned {
+    color: var(--color-ink-faint);
+  }
+  .badge {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line-strong);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+</style>

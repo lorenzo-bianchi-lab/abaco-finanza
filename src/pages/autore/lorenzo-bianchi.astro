@@ -1,0 +1,133 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import ArticleCard from '@/components/cards/ArticleCard.astro';
+import { SITE } from '@/site.config';
+import { getAllContent } from '@/lib/content';
+import { breadcrumbLd, personLd } from '@/lib/schema';
+import { authorPath, url } from '@/lib/url';
+
+const path = authorPath(SITE.author.slug);
+const items = (await getAllContent()).filter((e) => e.data.author === SITE.author.name);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: SITE.author.name, path },
+];
+---
+
+<BaseLayout
+  title={`${SITE.author.name}, autore`}
+  description={`${SITE.author.name} cura i contenuti di ${SITE.name}, portale di educazione finanziaria nato come progetto universitario.`}
+  path={path}
+  ogType="profile"
+  jsonLd={[personLd(Astro.site), breadcrumbLd(crumbs, Astro.site)]}
+>
+  <div class="container-wide author-shell">
+    <Breadcrumb crumbs={crumbs} />
+    <header class="author-header">
+      <span class="avatar" aria-hidden="true">LB</span>
+      <div>
+        <p class="eyebrow">Autore</p>
+        <h1>{SITE.author.name}</h1>
+        <p class="role">Ideatore e curatore di {SITE.name}</p>
+      </div>
+    </header>
+
+    <div class="prose-abaco author-bio">
+      <p>
+        {SITE.author.name} ha conseguito la laurea all’Università Bocconi e un master presso ESCP Business School. Ha
+        ideato {SITE.name} come progetto universitario con un obiettivo preciso: spiegare in italiano, con rigore e senza
+        gergo inutile, i concetti di base della finanza.
+      </p>
+      <p>
+        Cura personalmente la scelta degli argomenti, la scrittura e la revisione dei contenuti. Per la stesura si avvale
+        anche di strumenti di intelligenza artificiale, sempre sotto la sua revisione e secondo il processo descritto nelle
+        <a href={url('/linee-guida-editoriali/')}>linee guida editoriali</a>.
+      </p>
+      <p class="note">
+        [DA COMPLETARE: eventuali dettagli su corso di laurea, master e interessi di ricerca, da indicare a cura
+        dell’autore.]
+      </p>
+      <p>
+        Per segnalazioni e correzioni: <a href={url('/contatti/')}>pagina contatti</a>.
+      </p>
+    </div>
+
+    {
+      items.length > 0 && (
+        <section class="author-items" aria-labelledby="contenuti-autore">
+          <h2 id="contenuti-autore">Contenuti a cura di {SITE.author.name}</h2>
+          <div class="grid">
+            {items.map((e) => (
+              <ArticleCard entry={e} showThumb={false} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .author-shell {
+    padding-top: 1.5rem;
+  }
+  .author-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 999px;
+    background: var(--color-bordeaux-700);
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    font-weight: 650;
+    box-shadow: 0 0 0 6px var(--color-bordeaux-50);
+  }
+  h1 {
+    margin-top: 0.3rem;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.6rem);
+    font-weight: 650;
+  }
+  .role {
+    margin-top: 0.3rem;
+    color: var(--color-ink-soft);
+  }
+  .author-bio {
+    margin-top: 2rem;
+  }
+  .note {
+    color: var(--color-ink-faint);
+    font-size: 0.95rem;
+  }
+  .author-items {
+    margin-top: 3.5rem;
+  }
+  .author-items h2 {
+    font-size: 1.5rem;
+    font-weight: 650;
+  }
+  .grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import LetterNav from '@/components/ui/LetterNav.astro';
+import LetterGroupList from '@/components/ui/LetterGroupList.astro';
+import { buildDictionary } from '@/lib/dictionary';
+import { breadcrumbLd } from '@/lib/schema';
+import { letterPath, url } from '@/lib/url';
+
+const dict = await buildDictionary();
+const available = new Set(dict.keys());
+const publishedCount = [...dict.values()].reduce((n, g) => n + g.terms.length, 0);
+const plannedCount = [...dict.values()].reduce((n, g) => n + g.planned.length, 0);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Dizionario', path: '/dizionario/' },
+];
+---
+
+<BaseLayout
+  title="Dizionario finanziario A-Z"
+  description="Il dizionario di Abaco: i termini di finanza, economia e investimenti spiegati in modo chiaro, con esempi, formule e domande frequenti."
+  path="/dizionario/"
+  jsonLd={[
+    breadcrumbLd(crumbs, Astro.site),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'DefinedTermSet',
+      name: 'Dizionario di Abaco',
+      url: new URL(url('/dizionario/'), Astro.site).toString(),
+      inLanguage: 'it-IT',
+    },
+  ]}
+>
+  <div class="dict-hero">
+    <div class="container-wide">
+      <Breadcrumb crumbs={crumbs} />
+      <p class="eyebrow dict-eyebrow">Dizionario</p>
+      <h1 class="dict-title">Dizionario finanziario A-Z</h1>
+      <p class="dict-lead">
+        Definizioni chiare, esempi pratici e formule per i concetti della finanza. {publishedCount}
+        {publishedCount === 1 ? 'voce pubblicata' : 'voci pubblicate'}, {plannedCount} in arrivo.
+      </p>
+      <div class="dict-filter">
+        <label for="dict-q">Filtra le voci</label>
+        <input id="dict-q" type="search" placeholder="Es. inflazione, ETF, P/E…" autocomplete="off" data-dict-filter />
+        <p class="dict-filter-status" role="status" aria-live="polite" data-dict-status></p>
+      </div>
+      <LetterNav available={available} />
+    </div>
+  </div>
+
+  <div class="container-wide dict-body">
+    {
+      [...dict.values()].map((g) => (
+        <section class="dict-letter" aria-labelledby={`lettera-${g.letter}`} data-dict-section>
+          <h2 id={`lettera-${g.letter}`} class="letter-heading">
+            <a href={url(letterPath(g.letter))}>{g.letter}</a>
+          </h2>
+          <LetterGroupList group={g} headingLevel="h3" />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-dict-filter]');
+  const status = document.querySelector<HTMLElement>('[data-dict-status]');
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-dict-section]')];
+  const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  input?.addEventListener('input', () => {
+    const q = norm(input.value.trim());
+    let shown = 0;
+    sections.forEach((sec) => {
+      let any = false;
+      sec.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const match = !q || norm(li.textContent ?? '').includes(q);
+        li.hidden = !match;
+        if (match) {
+          any = true;
+          shown++;
+        }
+      });
+      sec.hidden = !any;
+    });
+    if (status) status.textContent = q ? `${shown} ${shown === 1 ? 'risultato' : 'risultati'}` : '';
+  });
+</script>
+
+<style>
+  .dict-hero {
+    padding: 1.5rem 0 2rem;
+    background: var(--color-cream);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .dict-eyebrow {
+    margin-top: 1.75rem;
+  }
+  .dict-title {
+    margin-top: 0.4rem;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.9rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .dict-lead {
+    margin-top: 0.75rem;
+    max-width: 44rem;
+    font-size: 1.15rem;
+    color: var(--color-ink-soft);
+  }
+  .dict-filter {
+    margin: 1.5rem 0;
+    max-width: 30rem;
+  }
+  .dict-filter label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .dict-filter input {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-field);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 1rem;
+  }
+  .dict-filter input::placeholder {
+    color: var(--color-ink-faint);
+  }
+  .dict-filter-status {
+    margin-top: 0.35rem;
+    min-height: 1.2em;
+    font-size: 0.85rem;
+    color: var(--color-ink-soft);
+  }
+  .dict-body {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .dict-body {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 4rem;
+    }
+  }
+  .letter-heading {
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--color-bordeaux-700);
+    font-size: 2rem;
+    font-weight: 650;
+  }
+  .letter-heading a {
+    color: var(--color-bordeaux-700);
+    text-decoration: none;
+  }
+</style>

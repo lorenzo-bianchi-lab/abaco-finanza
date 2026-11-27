@@ -1,0 +1,11 @@
+---
+import CategoryView from '@/components/CategoryView.astro';
+import { categoryPages } from '@/lib/category-pages';
+
+export async function getStaticPaths() {
+  const pages = await categoryPages();
+  return pages.filter((p) => p.page === 1).map((p) => ({ params: { categoria: p.category.slug }, props: p }));
+}
+---
+
+<CategoryView {...Astro.props} />
