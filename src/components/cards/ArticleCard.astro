@@ -1,0 +1,120 @@
+---
+import CardThumb from './CardThumb.astro';
+import { getCategory } from '@/data/categories';
+import { entryPath, entryReadingTime, entryTypeLabel, type AnyEntry } from '@/lib/content';
+import { formatDate, isoDate } from '@/lib/format';
+import { url } from '@/lib/url';
+
+interface Props {
+  entry: AnyEntry;
+  size?: 'md' | 'lg';
+  headingLevel?: 'h2' | 'h3';
+  showThumb?: boolean;
+}
+const { entry, size = 'md', headingLevel = 'h3', showThumb = true } = Astro.props;
+const cat = getCategory(entry.data.category);
+const Heading = headingLevel;
+const date = entry.data.updatedAt ?? entry.data.publishedAt;
+---
+
+<article class:list={['card', `card--${size}`]}>
+  {showThumb && <CardThumb category={cat.slug} seed={entry.id} kind={entry.collection === 'termini' ? 'term' : 'guide'} size={size} />}
+  <div class="card-body">
+    <p class="card-kicker">
+      <span class="card-type">{entryTypeLabel(entry)}</span>
+      <span aria-hidden="true">·</span>
+      <span>{cat.name}</span>
+    </p>
+    <Heading class="card-title">
+      <a href={url(entryPath(entry))} class="card-link">{entry.data.title}</a>
+    </Heading>
+    <p class="card-desc">{entry.data.description}</p>
+    <p class="card-meta">
+      <time datetime={isoDate(date)}>{formatDate(date)}</time> · {entryReadingTime(entry)} min di lettura
+    </p>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: #fff;
+    transition: box-shadow 0.18s, border-color 0.18s, transform 0.18s;
+  }
+  .card:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: 0 14px 32px -20px rgb(42 13 25 / 0.45);
+  }
+  .card:focus-within {
+    border-color: var(--color-bordeaux-700);
+  }
+  .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+  .card-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  .card-type {
+    color: var(--color-bordeaux-700);
+  }
+  .card-title {
+    margin-top: 0.45rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .card--lg .card-title {
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+  }
+  .card-link {
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .card-link:hover {
+    color: var(--color-bordeaux-700);
+  }
+  .card-link:focus-visible {
+    outline: none;
+  }
+  .card-link:focus-visible::after {
+    outline: 3px solid var(--color-bordeaux-700);
+    outline-offset: -3px;
+    border-radius: 0.75rem;
+  }
+  .card-desc {
+    margin-top: 0.5rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .card--lg .card-desc {
+    font-size: 1.05rem;
+  }
+  .card-meta {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    font-size: 0.82rem;
+    color: var(--color-ink-faint);
+  }
+</style>

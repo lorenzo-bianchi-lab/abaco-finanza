@@ -1,0 +1,64 @@
+---
+import { formatDate, isoDate } from '@/lib/format';
+
+interface Props {
+  items: readonly { title: string; publisher: string; url: string; accessedAt: Date }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="fonti">
+  <h2 id="fonti">Fonti</h2>
+  <p class="sources-note">
+    Abaco cita solo fonti primarie (istituzioni, autorità, testi normativi). Le pagine sono state consultate nelle date indicate e potrebbero essere state aggiornate in seguito.
+  </p>
+  <ol>
+    {
+      items.map((s) => (
+        <li>
+          <span class="publisher">{s.publisher}</span>,{' '}
+          <a href={s.url} rel="noopener" class="link">
+            {s.title}
+          </a>
+          . Consultato il <time datetime={isoDate(s.accessedAt)}>{formatDate(s.accessedAt)}</time>.
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .sources {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-line);
+  }
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 650;
+  }
+  .sources-note {
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--color-ink-faint);
+  }
+  ol {
+    margin-top: 1rem;
+    padding-left: 1.4rem;
+    list-style: decimal;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  li + li {
+    margin-top: 0.6rem;
+  }
+  li::marker {
+    color: var(--color-ink-faint);
+  }
+  .publisher {
+    font-weight: 600;
+  }
+  .link {
+    overflow-wrap: anywhere;
+  }
+</style>

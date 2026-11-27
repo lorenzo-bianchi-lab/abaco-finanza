@@ -1,0 +1,249 @@
+---
+/**
+ * Template comune per voci di dizionario e guide.
+ * Ordine: intestazione → corpo MDX (che include i Punti chiave) → FAQ →
+ * In sintesi → Fonti → Termini correlati → Disclaimer → Articoli correlati.
+ */
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import ArticleHeader from '@/components/article/ArticleHeader.astro';
+import TableOfContents, { type TocItem } from '@/components/article/TableOfContents.astro';
+import KeyTakeaways from '@/components/article/KeyTakeaways.astro';
+import Callout from '@/components/article/Callout.astro';
+import Formula from '@/components/article/Formula.astro';
+import FAQ from '@/components/article/FAQ.astro';
+import BottomLine from '@/components/article/BottomLine.astro';
+import Sources from '@/components/article/Sources.astro';
+import RelatedTerms from '@/components/article/RelatedTerms.astro';
+import Disclaimer from '@/components/article/Disclaimer.astro';
+import ArticleCard from '@/components/cards/ArticleCard.astro';
+import NewsletterBox from '@/components/ui/NewsletterBox.astro';
+import { getCategory } from '@/data/categories';
+import {
+  entryPath,
+  entryReadingTime,
+  getRelatedContent,
+  resolveRelatedTerms,
+  type AnyEntry,
+} from '@/lib/content';
+import { countWords, initialOf } from '@/lib/format';
+import { articleLd, breadcrumbLd, definedTermLd, faqLd, type Crumb } from '@/lib/schema';
+import { categoryPath, letterPath } from '@/lib/url';
+
+interface Props {
+  entry: AnyEntry;
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const isTerm = entry.collection === 'termini';
+const cat = getCategory(data.category);
+const path = entryPath(entry);
+
+const { Content, headings } = await render(entry);
+const hasInlineTakeaways = (entry.body ?? '').includes('<KeyTakeaways');
+const relatedTerms = await resolveRelatedTerms(data.relatedTerms, isTerm ? entry.id : undefined);
+const related = await getRelatedContent(entry, 3);
+
+const tocItems: TocItem[] = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text, depth: h.depth })),
+  ...(data.faq.length ? [{ slug: 'domande-frequenti', text: 'Domande frequenti', depth: 2 }] : []),
+  { slug: 'in-sintesi', text: 'In sintesi', depth: 2 },
+  { slug: 'fonti', text: 'Fonti', depth: 2 },
+];
+
+const crumbs: Crumb[] = isTerm
+  ? [
+      { name: 'Home', path: '/' },
+      { name: 'Dizionario', path: '/dizionario/' },
+      { name: initialOf(data.title), path: letterPath(initialOf(data.title)) },
+      { name: data.title, path },
+    ]
+  : [
+      { name: 'Home', path: '/' },
+      { name: cat.name, path: categoryPath(cat.slug) },
+      { name: data.title, path },
+    ];
+
+const words = countWords(entry.body);
+const jsonLd = [
+  articleLd(
+    {
+      title: data.title,
+      description: data.description,
+      path,
+      publishedAt: data.publishedAt,
+      updatedAt: data.updatedAt,
+      section: cat.name,
+      keywords: data.tags,
+      wordCount: words,
+    },
+    Astro.site,
+  ),
+  breadcrumbLd(crumbs, Astro.site),
+  ...(isTerm
+    ? [definedTermLd({ name: data.title, description: data.description, path, aka: 'aka' in data ? data.aka : [] }, Astro.site)]
+    : []),
+  ...(data.faq.length ? [faqLd(data.faq)] : []),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  path={path}
+  ogType="article"
+  publishedTime={data.publishedAt}
+  modifiedTime={data.updatedAt}
+  jsonLd={jsonLd}
+>
+  <div class="container-wide article-shell">
+    <Breadcrumb crumbs={crumbs} />
+
+    <div class="article-grid">
+      <article class="article-main" data-pagefind-body>
+        <span hidden data-pagefind-meta="tipo">{isTerm ? 'Dizionario' : 'Guida'}</span>
+        <span hidden data-pagefind-filter="Categoria">{cat.name}</span>
+        <span hidden data-pagefind-filter="Tipo">{isTerm ? 'Dizionario' : 'Guida'}</span>
+
+        <ArticleHeader
+          title={data.title}
+          summary={data.description}
+          eyebrow={isTerm ? `Dizionario · ${cat.name}` : `Guida · ${cat.name}`}
+          eyebrowHref={isTerm ? '/dizionario/' : categoryPath(cat.slug)}
+          publishedAt={data.publishedAt}
+          updatedAt={data.updatedAt}
+          readingTime={entryReadingTime(entry)}
+          aka={'aka' in data ? data.aka : []}
+        />
+
+        <div class="toc-mobile-wrap" data-pagefind-ignore>
+          <TableOfContents items={tocItems} variant="mobile" />
+        </div>
+
+        {
+          data.needsFactCheck && (
+            <div class="factcheck" role="note" data-pagefind-ignore>
+              <strong>Dati in corso di verifica.</strong> Alcune informazioni di questa pagina che cambiano nel tempo
+              (ad esempio aliquote, soglie o tassi) sono in attesa di una verifica redazionale. Controlla sempre le
+              fonti ufficiali indicate in fondo.
+            </div>
+          )
+        }
+
+        <div class="prose-abaco article-body">
+          {!hasInlineTakeaways && <KeyTakeaways items={data.keyTakeaways} />}
+          <Content components={{ KeyTakeaways, Callout, Formula }} />
+        </div>
+
+        <div class="article-end">
+          {data.faq.length > 0 && <FAQ items={data.faq} />}
+          <BottomLine text={data.bottomLine} />
+          <div data-pagefind-ignore>
+            <Sources items={data.sources} />
+            <RelatedTerms terms={relatedTerms} />
+            <Disclaimer />
+          </div>
+        </div>
+      </article>
+
+      <aside class="article-aside" data-pagefind-ignore>
+        <TableOfContents items={tocItems} variant="sidebar" />
+      </aside>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="related" aria-labelledby="da-leggere" data-pagefind-ignore>
+          <h2 id="da-leggere" class="section-title">
+            Continua a leggere
+          </h2>
+          <div class="related-grid">
+            {related.map((e) => (
+              <ArticleCard entry={e} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="article-newsletter" data-pagefind-ignore>
+      <NewsletterBox />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-shell {
+    padding-top: 1.5rem;
+  }
+  .article-grid {
+    display: grid;
+    gap: 3rem;
+    margin-top: 1.5rem;
+  }
+  .article-main {
+    min-width: 0;
+    max-width: 45rem;
+  }
+  .article-aside {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .article-grid {
+      grid-template-columns: minmax(0, 45rem) 16rem;
+      justify-content: space-between;
+    }
+    .article-aside {
+      display: block;
+    }
+    .toc-mobile-wrap {
+      display: none;
+    }
+  }
+  @media (min-width: 1280px) {
+    .article-grid {
+      grid-template-columns: minmax(0, 45rem) 17rem;
+      justify-content: center;
+      gap: 6rem;
+    }
+  }
+  .factcheck {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid var(--color-warn-600);
+    border-radius: 0 0.5rem 0.5rem 0;
+    background: var(--color-warn-50);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+  .article-body {
+    margin-top: 2rem;
+  }
+  .article-body :global(> :first-child) {
+    margin-top: 0;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 650;
+  }
+  .related {
+    margin-top: 4.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .related-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .related-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .article-newsletter {
+    margin-top: 4rem;
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import { url } from '@/lib/url';
+
+interface Props {
+  current: number;
+  total: number;
+  /** Restituisce il percorso della pagina n. */
+  pathFor: (n: number) => string;
+}
+const { current, total, pathFor } = Astro.props;
+const pages = Array.from({ length: total }, (_, i) => i + 1);
+---
+
+{
+  total > 1 && (
+    <nav class="pagination" aria-label="Paginazione">
+      {current > 1 ? (
+        <a class="pg-btn" href={url(pathFor(current - 1))} rel="prev">
+          ← Precedente
+        </a>
+      ) : (
+        <span class="pg-btn is-disabled" aria-hidden="true">← Precedente</span>
+      )}
+      <ol>
+        {pages.map((n) =>
+          n === current ? (
+            <li>
+              <span class="pg-num is-current" aria-current="page">
+                <span class="sr-only">Pagina </span>
+                {n}
+              </span>
+            </li>
+          ) : (
+            <li>
+              <a class="pg-num" href={url(pathFor(n))} aria-label={`Pagina ${n}`}>
+                {n}
+              </a>
+            </li>
+          ),
+        )}
+      </ol>
+      {current < total ? (
+        <a class="pg-btn" href={url(pathFor(current + 1))} rel="next">
+          Successiva →
+        </a>
+      ) : (
+        <span class="pg-btn is-disabled" aria-hidden="true">Successiva →</span>
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    font-size: 0.95rem;
+  }
+  ol {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .pg-btn,
+  .pg-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover {
+    border-color: var(--color-bordeaux-700);
+    color: var(--color-bordeaux-700);
+  }
+  .is-current {
+    background: var(--color-bordeaux-700);
+    border-color: var(--color-bordeaux-700);
+    color: #fff;
+  }
+  .is-disabled {
+    color: var(--color-line-strong);
+  }
+</style>

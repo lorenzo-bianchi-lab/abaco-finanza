@@ -1,0 +1,134 @@
+---
+/**
+ * Box newsletter: SOLO interfaccia. Nessun dato viene inviato o salvato:
+ * non c'è un <form> con action, il pulsante mostra soltanto un avviso.
+ */
+import { url } from '@/lib/url';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class:list={['newsletter', compact && 'newsletter--compact']} aria-labelledby={`${id}-title`} data-newsletter>
+  <div class="nl-text">
+    <p class="eyebrow nl-eyebrow">Newsletter · in arrivo</p>
+    <h2 id={`${id}-title`} class="nl-title">Un concetto di finanza alla settimana</h2>
+    <p class="nl-desc">
+      Stiamo preparando una newsletter con un termine spiegato bene e una guida pratica. Il servizio non è ancora attivo:
+      <a href={url('/newsletter/')}>scopri come funzionerà</a>.
+    </p>
+  </div>
+  <div class="nl-form">
+    <label for={`${id}-email`} class="nl-label">Indirizzo email</label>
+    <div class="nl-row">
+      <input
+        id={`${id}-email`}
+        type="email"
+        placeholder="nome@esempio.it"
+        autocomplete="off"
+        aria-describedby={`${id}-status`}
+      />
+      <button type="button" class="btn nl-btn" data-newsletter-btn>Avvisami</button>
+    </div>
+    <p id={`${id}-status`} class="nl-status" role="status" aria-live="polite">
+      Nessun dato viene inviato o salvato: la newsletter non è ancora attiva.
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-newsletter]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-newsletter-btn]');
+    const status = box.querySelector<HTMLElement>('[role="status"]');
+    const input = box.querySelector<HTMLInputElement>('input');
+    btn?.addEventListener('click', () => {
+      if (input) input.value = '';
+      if (status)
+        status.textContent =
+          'Grazie! La newsletter non è ancora attiva: non abbiamo raccolto il tuo indirizzo. Torna a trovarci presto.';
+    });
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        btn?.click();
+      }
+    });
+  });
+</script>
+
+<style>
+  .newsletter {
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: 0.9rem;
+    background: var(--color-brass-50);
+    border: 1px solid var(--color-brass-100);
+  }
+  @media (min-width: 900px) {
+    .newsletter:not(.newsletter--compact) {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      padding: 2.5rem 3rem;
+    }
+  }
+  .nl-eyebrow {
+    color: var(--color-brass-800);
+  }
+  .nl-title {
+    margin-top: 0.4rem;
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+    font-weight: 650;
+  }
+  .nl-desc {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  .nl-desc a {
+    color: var(--color-bordeaux-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .nl-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .nl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .nl-row input {
+    flex: 1 1 14rem;
+    min-height: 2.9rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-field);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 1rem;
+  }
+  .nl-row input::placeholder {
+    color: var(--color-ink-faint);
+  }
+  .nl-btn {
+    min-height: 2.9rem;
+    background: var(--color-bordeaux-700);
+    color: #fff;
+    cursor: pointer;
+  }
+  .nl-btn:hover {
+    background: var(--color-bordeaux-900);
+  }
+  .nl-status {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-soft);
+  }
+</style>

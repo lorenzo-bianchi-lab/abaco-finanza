@@ -1,0 +1,151 @@
+---
+/**
+ * Indice della pagina: sticky nella colonna laterale su desktop,
+ * pannello richiudibile (<details>) su mobile. Nessun JS necessario;
+ * un piccolo script evidenzia la sezione corrente.
+ */
+export interface TocItem {
+  slug: string;
+  text: string;
+  depth: number;
+}
+interface Props {
+  items: TocItem[];
+  variant: 'sidebar' | 'mobile';
+}
+const { items, variant } = Astro.props;
+---
+
+{
+  variant === 'mobile' ? (
+    <details class="toc-mobile">
+      <summary>
+        <span>In questa pagina</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </summary>
+      <nav aria-label="Indice della pagina">
+        <ol>
+          {items.map((h) => (
+            <li class={h.depth > 2 ? 'sub' : ''}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  ) : (
+    <nav class="toc-sidebar" aria-label="Indice della pagina" data-toc>
+      <p class="toc-title">In questa pagina</p>
+      <ol>
+        {items.map((h) => (
+          <li class={h.depth > 2 ? 'sub' : ''}>
+            <a href={`#${h.slug}`} data-toc-link={h.slug}>
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-toc]');
+  if (nav && 'IntersectionObserver' in window) {
+    const links = new Map<string, HTMLAnchorElement>();
+    nav.querySelectorAll<HTMLAnchorElement>('[data-toc-link]').forEach((a) => links.set(a.dataset.tocLink!, a));
+    const targets = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    const setActive = (id: string) => {
+      links.forEach((a, key) => (key === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-90px 0px -65% 0px' },
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
+
+<style>
+  .toc-sidebar {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    padding-left: 1rem;
+    border-left: 1px solid var(--color-line);
+    font-size: 0.9rem;
+  }
+  .toc-title {
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  .toc-sidebar li + li,
+  .toc-mobile li + li {
+    margin-top: 0.15rem;
+  }
+  .toc-sidebar a,
+  .toc-mobile a {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    margin-left: -0.5rem;
+    border-radius: 0.3rem;
+    line-height: 1.35;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+  }
+  .toc-sidebar a:hover,
+  .toc-mobile a:hover {
+    color: var(--color-bordeaux-700);
+    background: var(--color-bordeaux-50);
+  }
+  .toc-sidebar a[aria-current] {
+    color: var(--color-bordeaux-700);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--color-bordeaux-700);
+    border-radius: 0;
+    margin-left: calc(-1rem - 1px);
+    padding-left: calc(1rem + 1px);
+  }
+  .sub a {
+    padding-left: 1.25rem;
+    font-size: 0.85rem;
+  }
+  .toc-mobile {
+    margin: 1.5rem 0 0;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: var(--color-cream);
+    font-size: 0.95rem;
+  }
+  .toc-mobile summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .toc-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc-mobile[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .toc-mobile nav {
+    padding: 0 1rem 1rem 1.5rem;
+  }
+</style>
