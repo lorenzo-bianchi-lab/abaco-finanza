@@ -1,0 +1,170 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import { CATEGORIES } from '@/data/categories';
+import { SITE } from '@/site.config';
+import { authorPath, categoryPath, url } from '@/lib/url';
+
+const year = new Date().getFullYear();
+const years = year > SITE.startYear ? `${SITE.startYear}–${year}` : `${SITE.startYear}`;
+
+const columns = [
+  {
+    title: 'Risorse',
+    links: [
+      { label: 'Dizionario A-Z', href: '/dizionario/' },
+      { label: 'Tutte le guide', href: '/guide/' },
+      { label: 'Cerca', href: '/cerca/' },
+      { label: 'Newsletter', href: '/newsletter/' },
+      { label: 'Feed RSS', href: '/rss.xml' },
+      { label: 'Mappa del sito', href: '/mappa-del-sito/' },
+    ],
+  },
+  {
+    title: 'Abaco',
+    links: [
+      { label: 'Chi siamo', href: '/chi-siamo/' },
+      { label: 'Linee guida editoriali', href: '/linee-guida-editoriali/' },
+      { label: 'Autore', href: authorPath(SITE.author.slug) },
+      { label: 'Contatti', href: '/contatti/' },
+    ],
+  },
+  {
+    title: 'Note legali',
+    links: [
+      { label: 'Disclaimer finanziario', href: '/disclaimer/' },
+      { label: 'Termini d’uso', href: '/termini-d-uso/' },
+      { label: 'Privacy policy', href: '/privacy/' },
+      { label: 'Cookie policy', href: '/cookie/' },
+      { label: 'Accessibilità', href: '/accessibilita/' },
+    ],
+  },
+];
+---
+
+<footer class="site-footer on-dark">
+  <div class="container-wide footer-grid">
+    <div class="footer-brand">
+      <a href={url('/')} class="footer-logo" aria-label="Abaco, torna alla home"><Logo variant="light" showTagline /></a>
+      <p class="footer-claim">{SITE.tagline}. Un progetto indipendente e senza pubblicità.</p>
+    </div>
+
+    <nav class="footer-col" aria-labelledby="footer-argomenti">
+      <h2 id="footer-argomenti" class="footer-title">Argomenti</h2>
+      <ul>
+        {CATEGORIES.map((c) => <li><a href={url(categoryPath(c.slug))}>{c.name}</a></li>)}
+      </ul>
+    </nav>
+
+    {
+      columns.map((col, i) => (
+        <nav class="footer-col" aria-labelledby={`footer-col-${i}`}>
+          <h2 id={`footer-col-${i}`} class="footer-title">
+            {col.title}
+          </h2>
+          <ul>
+            {col.links.map((l) => (
+              <li>
+                <a href={url(l.href)}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+
+  <div class="container-wide footer-bottom">
+    <p class="footer-disclaimer">
+      <strong>Avvertenza.</strong>
+      {SITE.disclaimer} Le informazioni possono non essere aggiornate: verifica sempre presso le fonti ufficiali e, per decisioni personali, rivolgiti a un professionista abilitato.
+      <a href={url('/disclaimer/')}>Leggi il disclaimer completo</a>.
+    </p>
+    <p class="footer-copy">
+      © {years} {SITE.name} · Progetto universitario a cura di {SITE.author.name} ·
+      <a href={SITE.repoUrl} rel="noopener">Codice sorgente su GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 5rem;
+    background: var(--color-bordeaux-950);
+    color: #eadfe2;
+    font-size: 0.95rem;
+  }
+  .footer-grid {
+    display: grid;
+    gap: 2.25rem;
+    padding-block: 3.5rem 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+    }
+    .footer-brand {
+      grid-column: auto;
+    }
+  }
+  .footer-logo {
+    display: inline-block;
+    text-decoration: none;
+  }
+  .footer-claim {
+    margin-top: 1rem;
+    max-width: 22rem;
+    line-height: 1.5;
+    color: #d9c9ce;
+  }
+  .footer-title {
+    margin-bottom: 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-brass-300);
+  }
+  .footer-col li + li {
+    margin-top: 0.45rem;
+  }
+  .footer-col a,
+  .footer-bottom a {
+    color: #f6eef0;
+    text-decoration: none;
+  }
+  .footer-col a:hover,
+  .footer-bottom a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer-bottom {
+    padding-block: 1.75rem 2.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #d9c9ce;
+  }
+  .footer-bottom a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer-disclaimer {
+    max-width: 60rem;
+  }
+  .footer-disclaimer strong {
+    color: #fff;
+  }
+  .footer-copy {
+    margin-top: 1rem;
+  }
+</style>

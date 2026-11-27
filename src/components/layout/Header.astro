@@ -1,0 +1,518 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import CategoryIcon from '@/components/ui/CategoryIcon.astro';
+import { CATEGORIES } from '@/data/categories';
+import { getAllContent, entryPath } from '@/lib/content';
+import { buildDictionary } from '@/lib/dictionary';
+import { ALPHABET } from '@/lib/format';
+import { categoryPath, letterPath, url } from '@/lib/url';
+
+const all = await getAllContent();
+const letters = await buildDictionary();
+const perCategory = CATEGORIES.map((cat) => ({
+  cat,
+  items: all.filter((e) => e.data.category === cat.slug).slice(0, 3),
+}));
+const current = Astro.url.pathname;
+const isActive = (p: string) => current.startsWith(url(p));
+---
+
+<header class="site-header">
+  <a href="#contenuto" class="skip-link">Vai al contenuto</a>
+  <div class="container-wide header-bar">
+    <a href={url('/')} class="header-logo" aria-label="Abaco, torna alla home">
+      <Logo />
+    </a>
+
+    <nav class="header-nav" aria-label="Navigazione principale">
+      <ul>
+        <li>
+          <button
+            type="button"
+            class="nav-item nav-toggle"
+            aria-expanded="false"
+            aria-controls="mega-menu"
+            data-mega-toggle
+          >
+            Argomenti
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+        </li>
+        <li><a class="nav-item" href={url('/dizionario/')} aria-current={isActive('/dizionario/') ? 'page' : undefined}>Dizionario</a></li>
+        <li><a class="nav-item" href={url('/guide/')} aria-current={isActive('/guide/') ? 'page' : undefined}>Guide</a></li>
+        <li><a class="nav-item" href={url('/chi-siamo/')} aria-current={isActive('/chi-siamo/') ? 'page' : undefined}>Chi siamo</a></li>
+      </ul>
+    </nav>
+
+    <form class="header-search" role="search" action={url('/cerca/')} method="get">
+      <label for="header-q" class="sr-only">Cerca su Abaco</label>
+      <input id="header-q" name="q" type="search" placeholder="Cerca un termine o una guida" autocomplete="off" />
+      <button type="submit" class="search-btn" aria-label="Avvia la ricerca">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      </button>
+    </form>
+
+    <a href={url('/cerca/')} class="icon-btn search-mobile" aria-label="Cerca">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    </a>
+    <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu" data-mobile-toggle>
+      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+
+  <!-- Mega-menu (desktop) -->
+  <div id="mega-menu" class="mega" hidden>
+    <div class="container-wide mega-inner">
+      <div class="mega-cats">
+        {
+          perCategory.map(({ cat, items }) => (
+            <div class="mega-cat">
+              <a class="mega-cat-title" href={url(categoryPath(cat.slug))}>
+                <span class="mega-icon">
+                  <CategoryIcon category={cat.slug} size={20} />
+                </span>
+                {cat.name}
+              </a>
+              {items.length > 0 ? (
+                <ul>
+                  {items.map((e) => (
+                    <li>
+                      <a href={url(entryPath(e))}>{e.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="mega-empty">Contenuti in preparazione</p>
+              )}
+            </div>
+          ))
+        }
+      </div>
+      <div class="mega-side">
+        <p class="eyebrow">Dizionario A-Z</p>
+        <ul class="mega-letters" aria-label="Termini per lettera">
+          {
+            ALPHABET.map((l) =>
+              letters.has(l) ? (
+                <li>
+                  <a href={url(letterPath(l))} aria-label={`Termini che iniziano con ${l}`}>{l}</a>
+                </li>
+              ) : (
+                <li>
+                  <span aria-hidden="true">{l}</span>
+                </li>
+              ),
+            )
+          }
+        </ul>
+        <a class="link mega-all" href={url('/dizionario/')}>Tutti i termini</a>
+        <a class="link mega-all" href={url('/guide/')}>Tutte le guide</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div id="mobile-menu" class="mobile" hidden>
+    <div class="container-wide mobile-inner">
+      <form role="search" action={url('/cerca/')} method="get" class="mobile-search">
+        <label for="mobile-q" class="sr-only">Cerca su Abaco</label>
+        <input id="mobile-q" name="q" type="search" placeholder="Cerca un termine o una guida" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Cerca</button>
+      </form>
+      <nav aria-label="Menu mobile">
+        <p class="eyebrow mobile-label">Argomenti</p>
+        <ul class="mobile-cats">
+          {
+            CATEGORIES.map((cat) => (
+              <li>
+                <a href={url(categoryPath(cat.slug))}>
+                  <CategoryIcon category={cat.slug} size={20} />
+                  {cat.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="mobile-links">
+          <li><a href={url('/dizionario/')}>Dizionario A-Z</a></li>
+          <li><a href={url('/guide/')}>Tutte le guide</a></li>
+          <li><a href={url('/chi-siamo/')}>Chi siamo</a></li>
+          <li><a href={url('/linee-guida-editoriali/')}>Linee guida editoriali</a></li>
+          <li><a href={url('/newsletter/')}>Newsletter</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  function setup() {
+    const header = document.querySelector<HTMLElement>('.site-header');
+    if (!header) return;
+    const pairs: [HTMLButtonElement | null, HTMLElement | null][] = [
+      [header.querySelector('[data-mega-toggle]'), document.getElementById('mega-menu')],
+      [header.querySelector('[data-mobile-toggle]'), document.getElementById('mobile-menu')],
+    ];
+
+    const close = (btn: HTMLButtonElement, panel: HTMLElement, focusBack = false) => {
+      btn.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      if (btn.dataset.mobileToggle !== undefined) {
+        btn.setAttribute('aria-label', 'Apri il menu');
+        document.body.classList.remove('menu-open');
+      }
+      if (focusBack) btn.focus();
+    };
+    const open = (btn: HTMLButtonElement, panel: HTMLElement) => {
+      pairs.forEach(([b, p]) => b && p && b !== btn && close(b, p));
+      btn.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      if (btn.dataset.mobileToggle !== undefined) {
+        btn.setAttribute('aria-label', 'Chiudi il menu');
+        document.body.classList.add('menu-open');
+      }
+    };
+
+    pairs.forEach(([btn, panel]) => {
+      if (!btn || !panel) return;
+      btn.addEventListener('click', () =>
+        btn.getAttribute('aria-expanded') === 'true' ? close(btn, panel) : open(btn, panel),
+      );
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      pairs.forEach(([b, p]) => b && p && !p.hidden && close(b, p, true));
+    });
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target as Node)) pairs.forEach(([b, p]) => b && p && !p.hidden && close(b, p));
+    });
+    // Chiude il mega-menu quando il focus esce dal pannello (navigazione da tastiera).
+    const [megaBtn, megaPanel] = pairs[0];
+    megaPanel?.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (megaBtn && next && !megaPanel.contains(next) && next !== megaBtn) close(megaBtn, megaPanel);
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => {
+      const [mBtn, mPanel] = pairs[1];
+      if (mBtn && mPanel && !mPanel.hidden) close(mBtn, mPanel);
+    });
+  }
+  setup();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.97);
+    border-bottom: 1px solid var(--color-line);
+    backdrop-filter: saturate(1.2) blur(6px);
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 60;
+    padding: 0.6rem 1rem;
+    border-radius: 0.4rem;
+    background: var(--color-bordeaux-700);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .skip-link:focus {
+    top: 0.5rem;
+  }
+  .header-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 4rem;
+  }
+  .header-logo {
+    flex: none;
+    text-decoration: none;
+    border-radius: 0.4rem;
+  }
+  .header-nav {
+    display: none;
+    margin-left: 1rem;
+  }
+  .header-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .nav-item:hover,
+  .nav-toggle[aria-expanded='true'] {
+    background: var(--color-bordeaux-50);
+    color: var(--color-bordeaux-700);
+  }
+  .nav-item[aria-current='page'] {
+    color: var(--color-bordeaux-700);
+    box-shadow: inset 0 -2px 0 var(--color-bordeaux-700);
+    border-radius: 0;
+  }
+  .nav-toggle svg {
+    transition: transform 0.15s;
+  }
+  .nav-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .header-search {
+    display: none;
+    position: relative;
+    margin-left: auto;
+    width: 100%;
+    max-width: 20rem;
+  }
+  .header-search input,
+  .mobile-search input {
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0.5rem 2.75rem 0.5rem 1rem;
+    border: 1px solid var(--color-field);
+    border-radius: 999px;
+    background: var(--color-cream);
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+  .header-search input::placeholder,
+  .mobile-search input::placeholder {
+    color: var(--color-ink-faint);
+  }
+  .header-search input:focus {
+    background: #fff;
+    border-color: var(--color-bordeaux-700);
+  }
+  .search-btn {
+    position: absolute;
+    right: 0.3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    color: var(--color-bordeaux-700);
+    cursor: pointer;
+  }
+  .search-btn:hover {
+    background: var(--color-bordeaux-50);
+  }
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    background: var(--color-bordeaux-50);
+    color: var(--color-bordeaux-700);
+  }
+  .search-mobile {
+    margin-left: auto;
+  }
+  .menu-btn .icon-close {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .header-search {
+      display: block;
+    }
+    .search-mobile {
+      display: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .header-nav {
+      display: block;
+    }
+    .menu-btn {
+      display: none;
+    }
+  }
+
+  /* Mega-menu */
+  .mega {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 18px 40px -20px rgb(42 13 25 / 0.35);
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  .mega-inner {
+    display: grid;
+    grid-template-columns: 1fr 15rem;
+    gap: 2.5rem;
+    padding-block: 1.75rem 2rem;
+  }
+  .mega-cats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 1.75rem;
+  }
+  .mega-cat-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 650;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .mega-cat-title:hover {
+    color: var(--color-bordeaux-700);
+  }
+  .mega-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.45rem;
+    background: var(--color-bordeaux-50);
+    color: var(--color-bordeaux-700);
+  }
+  .mega-cat ul {
+    margin-top: 0.5rem;
+    padding-left: 2.5rem;
+  }
+  .mega-cat li + li {
+    margin-top: 0.3rem;
+  }
+  .mega-cat li a {
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+  }
+  .mega-cat li a:hover {
+    color: var(--color-bordeaux-700);
+    text-decoration: underline;
+  }
+  .mega-empty {
+    margin-top: 0.4rem;
+    padding-left: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-faint);
+  }
+  .mega-side {
+    padding-left: 2rem;
+    border-left: 1px solid var(--color-line);
+  }
+  .mega-letters {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.3rem;
+    margin: 0.75rem 0 1rem;
+  }
+  .mega-letters a,
+  .mega-letters span {
+    display: grid;
+    place-items: center;
+    height: 1.9rem;
+    border-radius: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .mega-letters a {
+    background: var(--color-bordeaux-50);
+    color: var(--color-bordeaux-700);
+    text-decoration: none;
+  }
+  .mega-letters a:hover {
+    background: var(--color-bordeaux-700);
+    color: #fff;
+  }
+  .mega-letters span {
+    color: #9e9497;
+  }
+  .mega-all {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Menu mobile */
+  .mobile {
+    position: fixed;
+    inset: 4rem 0 0 0;
+    background: #fff;
+    overflow-y: auto;
+    border-top: 1px solid var(--color-line);
+  }
+  .mobile-inner {
+    padding-block: 1.25rem 3rem;
+  }
+  .mobile-search {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .mobile-search input {
+    padding-right: 1rem;
+  }
+  .mobile-label {
+    margin: 1.5rem 0 0.5rem;
+  }
+  .mobile-cats a,
+  .mobile-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.5rem 0.25rem;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .mobile-cats a :global(svg) {
+    color: var(--color-bordeaux-700);
+  }
+  .mobile-links {
+    margin-top: 1.5rem;
+  }
+  .mobile-links a {
+    font-weight: 500;
+  }
+  :global(body.menu-open) {
+    overflow: hidden;
+  }
+  @media (min-width: 1024px) {
+    .mobile {
+      display: none;
+    }
+  }
+</style>

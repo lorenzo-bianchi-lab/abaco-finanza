@@ -1,0 +1,29 @@
+---
+import '@/styles/global.css';
+import SEO, { type SeoProps } from '@/components/layout/SEO.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import { SITE } from '@/site.config';
+
+type Props = SeoProps & { mainClass?: string };
+const { mainClass = '', ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light" />
+    <SEO {...seo} />
+    <slot name="head" />
+  </head>
+  <body>
+    <Header />
+    <main id="contenuto" tabindex="-1" class={mainClass}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
