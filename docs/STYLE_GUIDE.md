@@ -1,169 +1,175 @@
-# Style guide editoriale di Abaco
+# Abaco Editorial Style Guide
 
-Questa guida definisce tono di voce, struttura e regole redazionali. I 10
-contenuti pilota della Fase 0 ne sono l'applicazione di riferimento.
+This guide defines voice, structure and editorial rules. The 10 pilot articles of
+Phase 0 are its reference implementation.
 
-## 1. Tono di voce
+## 1. Voice
 
-- **Chiaro prima che completo.** Il lettore tipo è una persona curiosa e
-  intelligente, senza formazione finanziaria. Spieghiamo come a un collega
-  brillante di un altro settore.
-- **Educativo e neutrale.** Descriviamo strumenti e meccanismi, non diciamo cosa
-  comprare. Vietati inviti all'azione ("compra", "conviene", "da non perdere"),
-  previsioni di prezzo e giudizi su singoli titoli, fondi, banche o piattaforme.
-- **Concreto.** Ogni concetto astratto ha un esempio numerico o un caso pratico.
-- **Onesto sui limiti.** Ogni strumento ha vantaggi *e* rischi: vanno sempre
-  presentati entrambi. Le incertezze si dichiarano.
-- **Seconda persona singolare** ("se investi...") quando si parla al lettore;
-  impersonale per le definizioni.
-- **Frasi brevi** (in media sotto le 25 parole), paragrafi di 2-4 frasi,
-  un'idea per paragrafo. Niente riempitivi ("è importante sottolineare che...").
+- **Clear before complete.** Our reader is curious and smart, with no finance
+  background. Explain as you would to a bright colleague from another field.
+- **Authoritative and neutral, like a reference work.** Describe products and
+  mechanisms; never tell readers what to buy. No calls to action ("buy", "a must",
+  "don't miss"), no price forecasts, no opinions on specific securities, funds, banks
+  or platforms.
+- **Concrete.** Every abstract idea gets a worked example or a practical case.
+- **Honest about limits.** Every product has benefits *and* risks: always present both.
+  State uncertainty openly.
+- **Third person by default** ("investors", "a saver"); use "you" sparingly, for
+  practical steps.
+- **Short sentences** (on average under 25 words), paragraphs of 2-4 sentences, one idea
+  per paragraph. No filler ("it is important to note that...").
+- **American English** spelling and punctuation (analyze, labor, center; serial comma
+  optional but consistent within a page).
 
-## 2. Gergo e termini tecnici
+## 2. Jargon
 
-- Ogni termine tecnico è **spiegato alla prima occorrenza**, in linea o con un
-  link alla voce del dizionario (`[duration](/termini/duration/)`).
-- Collegare solo voci **già pubblicate** (il controllo link fallisce altrimenti);
-  per le voci in programma usare `relatedTerms`, che mostra solo quelle esistenti.
-- Inglesismi: si usano quando sono la forma corrente in Italia (ETF, spread,
-  rating), con l'equivalente italiano tra parentesi alla prima occorrenza. Non
-  vanno in corsivo i termini ormai d'uso comune.
-- Sigle: sciolte alla prima occorrenza — "Banca centrale europea (BCE)".
-  Le sigle sono invariabili al plurale: "gli ETF", "i BTP".
+- Every technical term is **explained on first use**, inline or with a link to its
+  dictionary entry (`[duration](/terms/duration/)`).
+- Link only to **published** pages (the link check fails otherwise); for planned terms
+  use `relatedTerms`, which only shows published entries.
+- Italian or EU terms (TFR, *fondi negoziali*, COVIP, IRPEF) appear in italics on
+  first use when they are not proper names, followed by an English explanation.
+- Acronyms are spelled out on first use: "European Central Bank (ECB)". Plural
+  acronyms take a lowercase s without apostrophe: "ETFs", "BTPs".
 
-## 3. Convenzioni di scrittura
+## 3. Conventions
 
-| Elemento | Regola | Esempio |
+| Element | Rule | Example |
 |---|---|---|
-| Numeri | punto per le migliaia, virgola per i decimali | 12.500,75 |
-| Valute nel testo | numero + "euro" per esteso | 1.000 euro |
-| Valute in tabelle e formule | simbolo dopo il numero | 1.000 € |
-| Percentuali | senza spazio | 2,5% |
-| Punti percentuali | "punti percentuali" o "p.p." | +0,25 punti percentuali |
-| Date | giorno mese anno, mese minuscolo | 28 novembre 2026 |
-| Titoli e sottotitoli | maiuscola solo iniziale e nomi propri | Come funziona la duration |
-| Virgolette | alte (“ ”), apostrofo tipografico (’) — generati in automatico | |
-| Elenchi | frase introduttiva con due punti; voci brevi e parallele | |
+| Numbers | comma for thousands, point for decimals | 12,500.75 |
+| Currency | symbol before the amount, no space | €1,000 · $250 |
+| Percentages | no space | 2.5% |
+| Percentage points | "percentage points" | +0.25 percentage points |
+| Basis points | spelled out on first use | 15 basis points (0.15 percentage points) |
+| Dates | month day, year | November 28, 2026 |
+| Headings | Title Case | How the P/E Ratio Works |
+| Quotes | curly quotes (“ ”) and apostrophes (’), generated automatically | |
+| Lists | introductory sentence with a colon; short, parallel items | |
 
-## 4. Dati che cambiano nel tempo
+## 4. Time-sensitive data
 
-Aliquote, tassi, soglie, limiti normativi, rendimenti, statistiche:
+Tax rates, interest rates, thresholds, legal limits, returns, statistics:
 
-1. si citano **solo se verificati su fonte primaria**, indicata in `sources`;
-2. si **datano** nel testo: "dato aggiornato a novembre 2026", "secondo l'Istat,
-   nel 2024...";
-3. se non è stato possibile verificarli: `needsFactCheck: true` e una nota per
-   ogni affermazione in `factCheckNotes` (non pubblicata, finisce nel report di fase).
+1. cite them **only if verified on a primary source**, listed in `sources`;
+2. **date** them in the text: "as of November 2026", "according to Eurostat, in 2024...";
+3. if they could not be verified: `needsFactCheck: true` and one note per claim in
+   `factCheckNotes` (not published; listed in the phase report). The page then shows a
+   "Fact check in progress" notice.
 
-Si preferisce spiegare il **meccanismo** (che resta valido) rispetto al valore
-puntuale (che invecchia).
+Prefer explaining the **mechanism** (which lasts) over the single value (which ages).
 
-## 5. Fonti
+## 5. Sources
 
-- Solo **fonti primarie**: autorità, istituzioni, enti statistici, testi
-  normativi, borse. Elenco dei domini ammessi in `scripts/check-sources.mjs`.
-- Vietati come fonte: blog, siti di altri portali divulgativi, enciclopedie,
-  forum, siti di intermediari che vendono i prodotti di cui si parla.
-- Ogni fonte ha: `title` (titolo reale della pagina/documento), `publisher`,
-  `url` (verificato), `accessedAt` (data di consultazione).
-- Le fonti si consultano per **verificare**, non per riscrivere: il testo di
-  Abaco non segue l'ordine, gli esempi o le formulazioni della fonte.
-- Mai citare studi, cifre o frasi che non si sono potuti verificare.
+- **Primary sources only**: authorities, central banks, statistical offices, official
+  legal texts, exchanges, international organizations. The list of allowed domains is in
+  `scripts/check-sources.mjs`.
+- Not allowed as sources: blogs, other educational portals, encyclopedias, forums,
+  websites of firms selling the products discussed.
+- Prefer the **English version** of an official page; if the page exists only in
+  another language, add `language: it` (shown as "(In Italian.)").
+- Each source has: `title` (real title of the page/document), `publisher`, `url`
+  (verified), `accessedAt` (date consulted).
+- Sources are consulted to **verify**, not to rewrite: Abaco's text never follows the
+  order, examples or wording of a source.
+- Never cite studies, figures or quotes that could not be verified.
 
-## 6. Esempi numerici
+## 6. Worked examples
 
-- Numeri tondi e plausibili, ambientati in euro e nel contesto italiano.
-- Gli esempi **non usano società reali**: si usano aziende di fantasia
-  dichiarate come tali ("una società immaginaria, Alfa S.p.A.").
-- Ogni risultato pubblicato è verificato in `scripts/examples/<slug>.mjs` e
-  `node scripts/verify-examples.mjs` deve passare.
-- Indicare sempre le ipotesi (tasso costante, nessuna imposta, nessun costo...)
-  e ricordare che i rendimenti passati o ipotetici non garantiscono quelli futuri.
+- Round, plausible numbers, in euros, with a European setting where useful.
+- **No real companies** in examples: use fictional ones, declared as such ("a
+  fictional company, Alpha Corp.").
+- Every published result is verified in `scripts/examples/<slug>.mjs`, and
+  `node scripts/verify-examples.mjs` must pass.
+- Always state the assumptions (constant rate, no taxes, no fees...) and remind readers
+  that past or hypothetical returns do not guarantee future results.
 
-## 7. Struttura dei contenuti
+## 7. Article anatomy
 
-### Voce di dizionario (`type: term`) — 800-1.500 parole
+### Dictionary term (`type: term`) — 800-1,500 words
 
-URL `/termini/[slug]/`, file `src/content/termini/[slug].mdx`.
+URL `/terms/[slug]/`, file `src/content/terms/[slug].mdx`.
 
-1. `## Che cos'è [il termine]` — definizione in 1-2 frasi nel primo paragrafo,
-   poi contesto.
-2. `<KeyTakeaways items={frontmatter.keyTakeaways} />` — 3-5 punti chiave.
-3. `## Come funziona ...`
-4. `## Formula e calcolo` (se pertinente) con `<Formula>`.
-5. `## Esempio pratico` (spesso dentro `<Callout type="esempio">`).
-6. `## Vantaggi e limiti` (o "Punti di forza e limiti").
-7. `## [Termine] vs [termine simile]` (se utile, con tabella).
-8. FAQ (3-5), "In sintesi", Fonti e Termini correlati: **dal frontmatter**,
-   impaginati automaticamente dal template.
+1. `## What Is [Term]?` — a 1-2 sentence definition first, then context.
+2. `<KeyTakeaways items={frontmatter.keyTakeaways} />` — 3-5 key takeaways.
+3. `## How [Term] Works` (with `###` subsections if needed).
+4. `## [Term] Formula and Calculation` (if relevant) with `<Formula>`.
+5. `## Example of [Term]` (often inside `<Callout type="example">`).
+6. `## Advantages and Disadvantages of [Term]` — short intro + `<ProsCons>`.
+7. `## [Term] vs. [Similar Term]` (if useful, with a table).
+8. FAQs (3-5), The Bottom Line, Article Sources and Related Terms: **from the
+   frontmatter**, laid out automatically by the template.
 
-### Guida (`type: guide`) — 1.500-2.500 parole
+### Guide (`type: guide`) — 1,500-2,500 words
 
-URL `/[categoria]/[slug]/`, file `src/content/guide/[slug].mdx`.
+URL `/[category]/[slug]/`, file `src/content/guides/[slug].mdx`.
 
-1. Introduzione (1-3 paragrafi, senza titolo o con un `##` iniziale) che dice al
-   lettore cosa imparerà.
+1. Introduction (1-3 paragraphs, no heading) telling readers what they will learn.
 2. `<KeyTakeaways items={frontmatter.keyTakeaways} />`.
-3. Sezioni `##` (e `###`) in ordine logico, con esempi, tabelle, callout.
-4. FAQ (facoltative, fino a 8), "In sintesi", Fonti dal frontmatter.
+3. Title Case `##` (and `###`) sections in a logical order, with examples, tables,
+   callouts and pros and cons where natural.
+4. FAQs (optional, up to 8), The Bottom Line and sources from the frontmatter.
 
-Il conteggio parole (`node scripts/content-stats.mjs`) include corpo, punti
-chiave, FAQ e sintesi.
+Word counts (`node scripts/content-stats.mjs`) include body, key takeaways, FAQs and
+The Bottom Line.
 
-### Componenti disponibili nel corpo MDX (non serve importarli)
+### Components available in MDX (no import needed)
 
 ```mdx
 <KeyTakeaways items={frontmatter.keyTakeaways} />
 
-<Callout type="definizione" title="Titolo facoltativo">Testo in **Markdown**.</Callout>
-<Callout type="esempio">...</Callout>
-<Callout type="attenzione">...</Callout>
-<Callout type="nota">...</Callout>
+<Callout type="definition" title="Optional title">Text in **Markdown**.</Callout>
+<Callout type="example">...</Callout>
+<Callout type="important">...</Callout>
+<Callout type="tip">...</Callout>
+<Callout type="warning">...</Callout>
 
-<Formula tex="P/E = \frac{\text{Prezzo per azione}}{\text{Utile per azione}}" caption="Rapporto prezzo/utili" label="P/E uguale prezzo per azione diviso utile per azione">
-- **Prezzo per azione**: ...
+<Formula tex="P/E = \frac{\text{Price per share}}{\text{Earnings per share}}" caption="P/E Ratio" label="P/E equals price per share divided by earnings per share">
+- **Price per share**: ...
 </Formula>
+
+<ProsCons pros={['Easy to calculate', 'Widely available']} cons={['Based on accounting profit']} />
 ```
 
-Le tabelle si scrivono in Markdown (GFM). Il titolo H1 è generato dal template:
-il corpo parte da `##`.
+Tables are written in Markdown (GFM). The H1 is generated by the template: the body
+starts at `##`. In MDX, avoid `{`, `}` and `<` followed by a letter in body text.
 
 ## 8. Frontmatter
 
 ```yaml
-title: "Rapporto prezzo/utili (P/E)"     # titolo della pagina (H1)
-description: "..."                       # max 160 caratteri, frase completa
+title: "Price-to-Earnings (P/E) Ratio"   # page title (H1)
+description: "..."                      # max 160 characters, full sentence
 type: term                               # term | guide
-category: investimenti                   # slug da src/data/categories.ts
-subcategory: valutazione                 # slug della sottocategoria (facoltativo)
-tags: [azioni, valutazione]
+category: investing                      # slug from src/data/categories.ts
+subcategory: valuation                   # topic slug within the category
+tags: [stocks, valuation]
 author: Lorenzo Bianchi
 publishedAt: 2026-11-28
-updatedAt: 2026-11-28                    # facoltativo
-aka: ["P/E", "Price/Earnings"]           # solo termini: sigle e sinonimi
+updatedAt: 2026-11-28                    # optional
+aka: ["P/E ratio", "PE ratio"]           # terms only: acronyms and synonyms
 keyTakeaways: ["...", "...", "..."]      # 3-5
-bottomLine: "..."                        # paragrafo "In sintesi"
-faq:                                     # termini: 3-5; guide: 0-8
+bottomLine: "..."                        # "The Bottom Line" paragraph
+faq:                                     # terms: 3-5; guides: 0-8
   - question: "..."
     answer: "..."
 sources:
   - title: "..."
-    publisher: "Banca d'Italia"
+    publisher: "European Central Bank"
     url: "https://..."
     accessedAt: 2026-11-28
-relatedTerms: [azione, dividendo]        # slug dal piano editoriale
+    language: it                         # only for non-English sources
+relatedTerms: [stock, dividend]          # slugs from the editorial plan
 needsFactCheck: false
-factCheckNotes: []                       # note interne, non pubblicate
+factCheckNotes: []                       # internal notes, never published
 draft: false
-featured: false                          # in evidenza in home
+featured: false                          # shown in the home page lead slots
 ```
 
-## 9. Checklist prima della pubblicazione
+## 9. Pre-publication checklist
 
-- [ ] Struttura conforme (sezione 7) e lunghezza nei limiti.
-- [ ] Ogni termine tecnico spiegato o collegato.
-- [ ] Esempi verificati con lo script; ipotesi dichiarate.
-- [ ] Dati datati; fonti primarie con URL verificato.
-- [ ] Nessuna raccomandazione su prodotti o titoli; vantaggi e rischi bilanciati.
-- [ ] `needsFactCheck` impostato correttamente.
-- [ ] `npm run check` senza errori.
+- [ ] Anatomy as in section 7, length within limits.
+- [ ] Every technical term explained or linked.
+- [ ] Examples verified by script; assumptions stated.
+- [ ] Data dated; primary sources with verified URLs.
+- [ ] No product or security recommendations; benefits and risks balanced.
+- [ ] `needsFactCheck` set correctly.
+- [ ] `npm run check`, `npm run build` and `npm run check:links` pass.

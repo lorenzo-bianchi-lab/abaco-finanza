@@ -1,99 +1,121 @@
-# Brand di Abaco
+# Abaco Brand
 
-## Nome e posizionamento
+## Name and positioning
 
-**Abaco** richiama lo strumento di calcolo usato per secoli da mercanti e banchieri e le *scuole d'abaco*
-in cui si insegnava l'aritmetica degli affari. Il nome è breve, italiano, facile da ricordare e non contiene
-riferimenti a marchi esistenti nel settore (nessun suffisso "-pedia", nessun richiamo a "invest-").
+**Abaco** is the Italian word for abacus, the counting tool used for centuries by
+merchants and bankers, and recalls the medieval Italian *abacus schools* where the
+arithmetic of trade was taught. The name is short, memorable, signals the project's
+European roots and contains no reference to existing brands in the sector (no "-pedia"
+suffix, no "invest-" prefix).
 
-- **Claim:** "Capire la finanza, un concetto alla volta"
-- **Descrittore:** educazione finanziaria
-- **Personalità:** autorevole ma accessibile, sobria, precisa, mai promozionale.
+- **Tagline:** "Finance, explained one concept at a time"
+- **Descriptor:** financial education
+- **Personality:** authoritative but approachable, sober, precise, never promotional.
 
-## Palette: tre opzioni valutate
+## Look and feel
 
-Criterio di scelta: (1) nessuna somiglianza con l'identità visiva di Investopedia o di altri portali
-finanziari; (2) contrasti WCAG 2.1 AA con testo bianco e su fondo bianco; (3) un tono editoriale e caldo,
-adatto a testi lunghi. Abbiamo evitato di proposito blu/navy e verdi/turchesi, le tinte più diffuse tra
-banche, broker e portali finanziari, per non generare confusione.
+The layout follows the conventions of large finance-reference portals, which readers
+already know how to use: white pages, a two-tier sticky header with a topic bar and
+dropdowns, bold sans-serif headlines, a lead illustration on every article, a Key
+Takeaways box, Pros and Cons columns, FAQs, The Bottom Line, collapsible Article
+Sources, Related Terms and a "Term of the Day". Color is used sparingly: mostly ink on
+white, with the brand accent for links, labels and a few dark bands.
 
-### Opzione A — "Bordeaux & Ottone" ✅ scelta
+What stays **ours**: the name, the logo, the palette, the illustrations and every word
+of text. Nothing is copied from Investopedia or any other site.
 
-| Ruolo | Nome | HEX | Note |
+## Palette: three options considered
+
+Criteria: (1) no resemblance to the visual identity of Investopedia or other finance
+portals; (2) WCAG 2.1 AA contrast with white text and on white backgrounds; (3) a warm,
+editorial tone suited to long reads. We deliberately avoided blue/navy and green/teal,
+the most common hues among banks, brokers and finance portals.
+
+### Option A — "Bordeaux & Brass" ✅ chosen
+
+| Role | Name | HEX | Notes |
 |---|---|---|---|
-| Primario | Bordeaux 700 | `#7a1f3d` | link, pulsanti, accenti (10,0:1 su bianco) |
-| Primario scuro | Bordeaux 950 | `#2a0d19` | footer, box "In sintesi" |
-| Tinta chiara | Bordeaux 50 | `#fbf3f5` | sfondi di chip e callout |
-| Accento | Ottone 500 | `#b7832f` | solo decorativo (bordi, filetti) |
-| Accento su scuro | Ottone 300 | `#e2c48a` | titoli e focus su fondo scuro (10,7:1) |
-| Testo | Inchiostro | `#1d1a1b` | 17,3:1 su bianco |
-| Testo secondario | Inchiostro soft | `#4a4446` | 9,5:1 su bianco |
-| Superficie | Crema | `#faf7f3` | sezioni alternate |
+| Primary | Bordeaux 700 | `#7a1f3d` | links, buttons, labels (10.0:1 on white) |
+| Primary dark | Bordeaux 950 | `#2a0d19` | footer, Term of the Day band, newsletter |
+| Light tint | Bordeaux 50 | `#fbf3f5` | Key Takeaways box, definition callouts |
+| Accent | Brass 500 | `#b7832f` | decorative only (rules, borders) |
+| Accent on dark | Brass 300 | `#e2c48a` | labels and focus rings on dark (10.7:1) |
+| Text | Ink | `#1d1a1b` | 17.3:1 on white |
+| Secondary text | Ink soft | `#4a4446` | 9.5:1 on white |
+| Surface | Cream | `#faf7f3` | alternate sections, boxes |
 
-Perché: il bordeaux è insolito nel settore finanziario e quindi riconoscibile; ha un registro editoriale
-(carta stampata, libri) e un legame con la tradizione italiana; l'ottone richiama i grani dell'abaco.
-Attenzione d'uso: nei grafici il rosso indica spesso le perdite, quindi **il bordeaux non si usa per
-codificare dati** (per i grafici useremo una palette dedicata, da definire in Fase 1).
+Why: bordeaux is unusual in finance and therefore recognizable; it has an editorial
+register (print, books) and a link to the Italian tradition; brass recalls the beads of
+the abacus. Usage note: in charts red often means losses, so **bordeaux is never used to
+encode data** (a dedicated chart palette is planned for Phase 1).
 
-### Opzione B — "Ginepro & Zafferano" (scartata)
+### Option B — "Juniper & Saffron" (rejected)
 
-| Ruolo | HEX |
+| Role | HEX |
 |---|---|
-| Primario | `#1f5d4c` (verde ginepro) |
-| Accento | `#e3a21a` (zafferano) |
-| Superficie | `#f6f8f4` |
+| Primary | `#1f5d4c` (juniper green) |
+| Accent | `#e3a21a` (saffron) |
+| Surface | `#f6f8f4` |
 
-Scartata: il verde è molto diffuso tra app di investimento e fintech e richiama "guadagno", con un
-rischio di tono promozionale.
+Rejected: green is very common among investing apps and fintechs and suggests "gains",
+which risks a promotional tone. Saffron on white reaches only 2.2:1.
 
-### Opzione C — "Ardesia & Corallo" (scartata)
+### Option C — "Slate & Coral" (rejected)
 
-| Ruolo | HEX |
+| Role | HEX |
 |---|---|
-| Primario | `#2f3e46` (ardesia) |
-| Accento | `#e4572e` (corallo) |
-| Superficie | `#f5f7f8` |
+| Primary | `#2f3e46` (slate) |
+| Accent | `#e4572e` (coral) |
+| Surface | `#f5f7f8` |
 
-Scartata: l'ardesia, a distanza, si confonde con il blu-grigio istituzionale di molte banche e testate;
-il corallo su bianco non raggiunge 4,5:1 per il testo.
+Rejected: from a distance slate blends with the blue-gray of many banks and news sites,
+and coral on white reaches only 3.7:1, below the 4.5:1 needed for text.
 
-## Colori di servizio
+## Functional colors
 
-| Uso | Sfondo | Bordo / testo |
+| Use | Background | Border / text |
 |---|---|---|
-| Callout "Definizione" | `#fbf3f5` | `#7a1f3d` / `#621832` |
-| Callout "Esempio" | `#f1f4f6` | `#48606b` / `#364a53` |
-| Callout "Attenzione" e avviso fact-check | `#fff4e2` | `#b45309` / `#7a3606` |
-| Callout "Nota" | `#fbf5e9` | `#b7832f` / `#5f410e` |
-| Bordi dei campi di input | — | `#877d80` (≥ 3:1, WCAG 1.4.11) |
+| Definition callout | `#fbf3f5` | `#7a1f3d` / `#621832` |
+| Example callout | `#f1f4f6` | `#48606b` / `#364a53` |
+| Important callout | `#faf7f3` | `#1d1a1b` |
+| Tip callout | `#fbf5e9` | `#b7832f` / `#5f410e` |
+| Warning callout and fact-check notice | `#fff4e2` | `#b45309` / `#7a3606` |
+| Pros column | `#eef7f1` | `#1d6b43` |
+| Cons column | `#fcf0ef` | `#a1302b` |
+| Form field borders | — | `#877d80` (≥ 3:1, WCAG 1.4.11) |
 
-Tutte le coppie sono verificate da `node scripts/check-contrast.mjs`.
+Every pair is checked by `npm run check:contrast`.
 
-## Tipografia
+## Typography
 
-- **Titoli:** Source Serif 4 (variabile, peso 650) — serif editoriale, ottima leggibilità a grandi dimensioni.
-- **Testo e interfaccia:** Inter (variabile) — corpo 18 px, interlinea 1,6-1,65, colonna max 720 px.
-- Entrambi con licenza SIL Open Font License, distribuiti con Fontsource e **ospitati sul sito**
-  (nessuna richiesta a server di terze parti). Vedi `docs/CREDITS.md`.
+- **Headlines and UI:** Inter (variable), bold to extra-bold (700-800), tight letter
+  spacing, Title Case headings.
+- **Body text:** Inter, 18 px, 1.7 line height, 720 px maximum column.
+- **Wordmark only:** Source Serif 4 (variable, weight 650).
+- Both fonts use the SIL Open Font License, are distributed through Fontsource and are
+  **hosted on the site** (no requests to third-party servers). See `docs/CREDITS.md`.
 
 ## Logo
 
-- **Marchio:** un abaco stilizzato in un quadrato a spigoli arrotondati: tre aste con nove grani in ottone su
-  fondo bordeaux. La disposizione dei grani (3-3-3, sfalsata) suggerisce un calcolo in corso.
-- **Wordmark:** "abaco" in minuscolo, Source Serif 4 peso 650, colore bordeaux 700.
-- **Favicon:** versione semplificata del marchio (due grani per asta, tratti più spessi) leggibile a 16 px.
-- File: `docs/assets/logo.svg`, `docs/assets/mark.svg`, `public/favicon.svg`; PNG generati con
-  `node scripts/gen-brand-assets.mjs`.
-- Area di rispetto: almeno metà dell'altezza del marchio su ogni lato. Non deformare, non cambiare i colori
-  se non nella versione chiara per fondi scuri (marchio crema, grani bordeaux).
+- **Mark:** a stylized abacus in a rounded square: three rods with nine brass beads on
+  bordeaux. The offset arrangement of the beads suggests a calculation in progress.
+- **Wordmark:** "abaco" in lowercase, Source Serif 4 weight 650, bordeaux 700.
+- **Favicon:** simplified mark (two beads per rod, thicker strokes) legible at 16 px.
+- Files: `docs/assets/logo.svg`, `docs/assets/mark.svg`, `public/favicon.svg`; PNGs are
+  generated by `npm run brand`.
+- Clear space: at least half the mark's height on every side. Do not distort or recolor,
+  except for the light version on dark backgrounds (cream mark, bordeaux beads).
 
-## Iconografia e immagini
+## Illustrations and icons
 
-- Icone di categoria disegnate a tratto (stroke 1,7, griglia 24 px), originali.
-- Le card usano **motivi geometrici SVG generati dal codice** (barre e grani), deterministici per ogni
-  contenuto: nessuna foto stock, nessuna illustrazione di terzi.
-- Eventuali immagini future: solo con licenza libera, attribuzione e registrazione in `docs/CREDITS.md`.
+- Topic icons are original line drawings (1.7 stroke, 24 px grid).
+- Article and card images are **geometric SVG illustrations generated in code** (bars,
+  lines and beads), deterministic for each article and tinted by topic: no stock photos,
+  no third-party artwork. Captions read "Illustration: Abaco".
+- Any future image must have a free license, attribution and an entry in
+  `docs/CREDITS.md`.
 
-## Tono di voce
+## Voice
 
-Vedi `docs/STYLE_GUIDE.md`: chiaro, neutrale, concreto, onesto sui limiti, mai promozionale.
+See `docs/STYLE_GUIDE.md`: clear, neutral, concrete, honest about limits, never
+promotional.

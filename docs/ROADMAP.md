@@ -1,40 +1,45 @@
 # Roadmap
 
-Lo stato dettagliato dei contenuti è in [`CONTENT_PLAN.md`](CONTENT_PLAN.md). Ogni fase si chiude con un
-report in `docs/reports/FASE-N.md`.
+Detailed content status lives in [`CONTENT_PLAN.md`](CONTENT_PLAN.md). Every phase ends
+with a report in `docs/reports/FASE-N.md`.
 
-## Fase 0 — Fondazione ✅ (novembre 2026)
+## Phase 0 — Foundation ✅ (November 2026)
 
-- Impianto tecnico: Astro 7, TypeScript, Tailwind 4, MDX, content collections, Pagefind, KaTeX, SEO
-  (sitemap, RSS, Open Graph, JSON-LD), deploy su GitHub Pages.
-- Brand e design system originali, componenti editoriali, accessibilità WCAG 2.1 AA.
-- Tutte le pagine istituzionali (legali in bozza), dizionario A-Z, categorie, ricerca.
-- Piano editoriale di 100 contenuti e 10 contenuti pilota come riferimento di stile.
-- Script di qualità: esempi numerici, struttura, fonti, link, contrasti.
+- Technical base: Astro 7, TypeScript, Tailwind 4, MDX, content collections, Pagefind,
+  KaTeX, SEO (sitemap, RSS, Open Graph, JSON-LD), GitHub Pages deployment.
+- Original brand and design system with the page anatomy of a large finance-reference
+  portal; WCAG 2.1 AA accessibility.
+- Every institutional page (legal pages as drafts), A–Z dictionary, topic pages, search.
+- English-language site (switched from Italian during the phase).
+- 100-item editorial plan and 10 pilot articles as the style reference.
+- Quality scripts: numeric examples, structure, sources, links, contrast.
 
-## Fase 1 — Fondamentali (priorità alta)
+## Phase 1 — Fundamentals (high priority)
 
-- Chiusura dei fact-check aperti sui contenuti pilota e revisione dell'autore.
-- Pubblicazione dei contenuti a priorità **alta** del piano (circa 40), a partire dai termini che le guide
-  pilota già citano (azione, rendimento, tasso di interesse, TFR, stato patrimoniale…).
-- Completamento delle pagine legali con i dati del titolare e revisione professionale.
-- Definizione dell'indirizzo email di contatto e della licenza di testi e codice.
-- Palette per grafici e primo componente di grafico SVG accessibile (es. interesse composto).
+- Close the open fact-checks on the pilot articles and complete the author's review.
+- Publish the **high-priority** items in the plan (about 40), starting with terms the
+  pilot guides already reference (stock, rate of return, interest rate, TFR, balance
+  sheet...).
+- Complete the legal pages with the owner's details and a professional review.
+- Define the contact email address and the license for texts and code.
+- Chart palette and a first accessible SVG chart component (e.g. compound interest).
 
-## Fase 2 — Ampliamento
+## Phase 2 — Expansion
 
-- Contenuti a priorità **media**; prime guide di confronto ("X vs Y").
-- Calcolatori interattivi semplici, senza raccolta dati (interesse composto, rata del mutuo, regola del 72).
-- Pagine di sottocategoria e filtri nella pagina categoria.
-- Processo di aggiornamento periodico dei dati datati (revisione trimestrale delle pagine con aliquote/tassi).
+- **Medium-priority** items; first comparison guides ("X vs. Y").
+- Simple interactive calculators with no data collection (compound interest, mortgage
+  payment, rule of 72).
+- Topic filters on category pages.
+- Periodic update process for dated figures (quarterly review of pages with rates and
+  tax figures; next ECB rate refresh after each monetary policy meeting).
 
-## Fase 3 — Consolidamento
+## Phase 3 — Consolidation
 
-- Contenuti a priorità **bassa** e aggiornamenti.
-- Dominio dedicato (rende effettivo `robots.txt` alla radice) e valutazione della newsletter, con informativa
-  aggiornata prima dell'attivazione.
-- Verifica di accessibilità con utenti di tecnologie assistive.
+- **Low-priority** items and updates.
+- Dedicated domain (makes the root `robots.txt` effective) and a decision on the
+  newsletter, with an updated privacy policy before launch.
+- Accessibility testing with users of assistive technologies.
 
-## Fuori perimetro (per scelta)
+## Out of scope (by choice)
 
-Login, commenti, pubblicità, analytics invasivi, CMS, raccomandazioni su prodotti.
+Login, comments, advertising, invasive analytics, CMS, product recommendations.
