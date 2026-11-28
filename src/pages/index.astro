@@ -16,13 +16,17 @@ const guides = await getGuides();
 const terms = await getTerms();
 const dict = await buildDictionary();
 
+// Entries from different getCollection() calls are different objects: compare by key.
+const key = (e: { collection: string; id: string }) => `${e.collection}:${e.id}`;
 const featured = all.filter((e) => e.data.featured);
 const lead = featured[0] ?? guides[0] ?? all[0];
+const seen = new Set(lead ? [key(lead)] : []);
 const topStories = [...featured.slice(1), ...guides, ...all]
-  .filter((e, i, arr) => e !== lead && arr.indexOf(e) === i)
+  .filter((e) => (seen.has(key(e)) ? false : (seen.add(key(e)), true)))
   .slice(0, 4);
-const latest = all.filter((e) => e !== lead && !topStories.includes(e)).slice(0, 8);
-const latestFill = latest.length >= 4 ? latest : all.filter((e) => e !== lead).slice(0, 8);
+const used = new Set([lead, ...topStories].filter(Boolean).map((e) => key(e!)));
+const latest = all.filter((e) => !used.has(key(e))).slice(0, 8);
+const latestFill = latest.length >= 4 ? latest : all.filter((e) => !lead || key(e) !== key(lead)).slice(0, 8);
 
 // Term of the Day: picked at build time from the date, then refreshed in the browser with the local date.
 const dayIndex = (d: Date) => Math.floor(d.getTime() / 86_400_000);
