@@ -1,5 +1,5 @@
-# Build del sito Astro + indice Pagefind e pubblicazione su GitHub Pages.
-name: Deploy su GitHub Pages
+# Builds the Astro site + Pagefind index and publishes it to GitHub Pages.
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -22,16 +22,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
 
-      - name: Dipendenze
+      - name: Install dependencies
         run: npm ci
 
-      - name: Controlli redazionali (esempi numerici, struttura dei contenuti)
+      - name: Editorial checks (numeric examples, content structure)
         run: |
           node scripts/verify-examples.mjs
           node scripts/content-stats.mjs --strict
@@ -39,13 +39,13 @@ jobs:
       - name: Build (Astro + Pagefind)
         run: npm run build
 
-      - name: Controllo link interni
+      - name: Check internal links
         run: node scripts/check-links.mjs
 
-      - name: Configura GitHub Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Carica l'artefatto
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
@@ -57,6 +57,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Pubblica su GitHub Pages
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
