@@ -1,0 +1,159 @@
+---
+title: "Compound Interest"
+description: "Compound interest is interest on past interest. Learn the formula, how it differs from simple interest, the rule of 72, and the effect of costs and debt."
+type: term
+category: personal-finance
+subcategory: saving
+tags: [saving, interest-rates, rate-of-return, debt, fees]
+author: Lorenzo Bianchi
+publishedAt: 2026-11-28
+aka: ["compounding", "compound growth"]
+keyTakeaways:
+  - "With compound interest, earned interest is added to the principal and earns interest itself, so money grows exponentially rather than in a straight line."
+  - "The basic formula is M = C × (1 + r)ⁿ; when interest is credited several times a year, the effective annual rate exceeds the nominal rate."
+  - "The gap between simple and compound interest is small at first and becomes large over long periods: time is the decisive variable."
+  - "Costs, taxes, and inflation compound too: one extra percentage point of annual costs can leave about a quarter less capital after 30 years."
+  - "The same mechanism works against borrowers, and for investments it assumes steady returns that are neither constant nor guaranteed."
+bottomLine: "Compound interest is the arithmetic of growth on top of growth. Given enough time, even modest rates produce large differences, so the length of the horizon matters as much as the rate. The same force magnifies costs, taxes, inflation, and debt, which is why it should be applied to net, real figures. For any investment other than a fixed-rate deposit, compounding illustrates a possibility, not a promise."
+faq:
+  - question: "How often is interest compounded?"
+    answer: "It depends on the contract: annually, semiannually, quarterly, monthly, or even daily. At the same nominal rate, more frequent compounding produces a slightly larger balance. To compare offers with different frequencies, look at the effective annual rate, which already includes the effect of compounding."
+  - question: "How accurate is the rule of 72?"
+    answer: "It is a quick approximation that is close for the rates people usually encounter. At 9% it gives 8 years against an exact 8.04; at 2% it gives 36 years against an exact 35.0. The error grows at very high rates."
+  - question: "Does compounding work with stocks and funds?"
+    answer: "Yes, if dividends and gains are reinvested rather than withdrawn; accumulating funds and ETFs do this automatically. Unlike a deposit, however, returns change every year and can be negative, so the outcome is uncertain."
+  - question: "What is anatocism?"
+    answer: "Anatocism is the charging of interest on interest that is already due. In Italy, for banking transactions, the rules that apply to interest accrued since October 1, 2016 prohibit interest owed by a customer to a bank from producing further interest, with specific rules for current accounts and late-payment interest."
+sources:
+  - title: "Compound Interest"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest"
+    accessedAt: 2026-11-28
+  - title: "What is compound interest?"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest"
+    accessedAt: 2026-11-28
+  - title: "How Fees and Expenses Affect Your Investment Portfolio – Investor Bulletin"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated"
+    accessedAt: 2026-11-28
+  - title: "Cos’è l’anatocismo?"
+    publisher: "Banca d’Italia (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/notizie-e-rubriche/in-parole-semplici/anatocismo/index.html"
+    accessedAt: 2026-11-28
+    language: it
+  - title: "TAEG"
+    publisher: "Banca d’Italia (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/strumenti/glossario/taeg/"
+    accessedAt: 2026-11-28
+    language: it
+relatedTerms: [rule-of-72, rate-of-return, interest-rate, apr, inflation, dollar-cost-averaging, expense-ratio, amortization-schedule]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is Compound Interest?
+
+Compound interest is interest calculated on the initial principal and on the interest already earned. Each time interest is credited, it becomes part of the balance and earns interest in the following periods. In short, it is interest on interest.
+
+The alternative is **simple interest**, which is always calculated on the original principal alone. Under simple interest, a balance grows by the same amount every year; under compound interest, it grows by a slightly larger amount each year.
+
+The idea applies to anything that grows at a percentage rate: deposits, bonds whose coupons are reinvested, funds that reinvest their income, but also debts, fees, and inflation.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Compound Interest Works
+
+Suppose you deposit €10,000 at 4% a year. After the first year, interest is €400 under either method. The difference appears in year two. With simple interest, you earn another €400. With compound interest, the 4% applies to €10,400, so you earn €416. The extra €16 is the interest earned on the first year's €400.
+
+Year after year the gap widens, because the base on which interest is calculated keeps growing. The result is **exponential growth**: at first the two paths almost overlap, then the compound path pulls further and further ahead.
+
+Three factors drive the outcome:
+
+- **The rate**: small differences turn into large ones over long periods.
+- **Time**: the most powerful variable, because it sits in the exponent.
+- **Compounding frequency**: the more often interest is credited, the faster the balance grows.
+
+Compounding requires reinvestment. If the interest is withdrawn as it is paid, the balance grows no faster than it would under simple interest.
+
+## Compound Interest Formula and Calculation
+
+<Formula tex="M = C \times (1 + r)^{n}" caption="Future value with annual compounding" label="M equals C times one plus r, raised to the power n">
+
+- **M**: future value, or final balance including interest.
+- **C**: initial principal.
+- **r**: interest rate per period, as a decimal (4% = 0.04).
+- **n**: number of periods, usually years.
+
+</Formula>
+
+For comparison, under simple interest the final balance is M = C × (1 + r × n).
+
+When interest is credited more than once a year, the annual rate is divided by the number of compounding periods and the exponent is multiplied by it:
+
+<Formula tex="M = C \times \left(1 + \frac{r}{m}\right)^{m \times n}" caption="Future value with compounding m times a year" label="M equals C times one plus r over m, raised to the power m times n">
+
+- **r**: nominal annual rate.
+- **m**: compounding periods per year (4 for quarterly, 12 for monthly).
+- **n**: number of years.
+
+</Formula>
+
+The **effective annual rate** shows what the nominal rate is really worth once compounding is taken into account:
+
+<Formula tex="r_{\text{eff}} = \left(1 + \frac{r}{m}\right)^{m} - 1" caption="Effective annual rate" label="The effective annual rate equals one plus r over m, raised to the power m, minus one" />
+
+At 4% compounded monthly, the effective rate is 4.07%. Over ten years, €10,000 grows to €14,802.44 with annual compounding, €14,888.64 with quarterly compounding, and €14,908.33 with monthly compounding.
+
+### The Rule of 72
+
+To estimate how long it takes to double a sum, divide 72 by the annual rate in percent. At 4%, the rule gives 72 ÷ 4 = 18 years; the exact answer, ln 2 ÷ ln 1.04, is 17.7 years. At 6%, the rule gives 12 years against an exact 11.9. The approximation is accurate for the rates people usually encounter and less precise at very low or very high rates.
+
+## Example of Compound Interest
+
+The table follows €10,000 at 4% a year, with no withdrawals, costs, or taxes.
+
+| Years | Simple interest | Compound interest | Difference |
+|---|---|---|---|
+| 1 | €10,400.00 | €10,400.00 | €0.00 |
+| 5 | €12,000.00 | €12,166.53 | €166.53 |
+| 10 | €14,000.00 | €14,802.44 | €802.44 |
+| 20 | €18,000.00 | €21,911.23 | €3,911.23 |
+| 30 | €22,000.00 | €32,433.98 | €10,433.98 |
+
+After 30 years, compound interest totals €22,433.98, about 1.9 times the €12,000 earned with simple interest. Most of the gap builds up in the later years, which is why long horizons, such as saving for retirement through a [pension fund](/personal-finance/pension-funds-italy/), benefit most.
+
+### Costs, Taxes, and Inflation
+
+The same exponent that rewards a higher return also magnifies anything that reduces it.
+
+- **Costs.** Suppose the €10,000 earns 4% before costs. With costs of 0.5% a year, for simplicity subtracted from the return, it grows to €28,067.94 in 30 years; with costs of 1.5%, to €20,975.68. One extra percentage point of annual costs leaves about 25% less capital. This is why ongoing charges, such as the expense ratio of a fund or [ETF](/terms/etf/), deserve attention.
+- **Taxes.** Timing matters. Assume a hypothetical 26% tax on returns over 20 years. If the tax is paid every year, the balance compounds at 2.96% and reaches €17,921.35. If the same tax is paid once at the end on the total gain, the balance reaches €18,814.31, about €893 more, because the untaxed amount kept compounding in the meantime. Actual tax treatment depends on the product and the country.
+- **Inflation.** The €32,433.98 accumulated after 30 years at 4% is worth about €17,906 in today's money if [inflation](/terms/inflation/) averages 2% a year. The real rate of growth is 1.04 ÷ 1.02 − 1 = 1.96%.
+
+### Compound Interest on Debt
+
+Compounding works against borrowers too. When interest is charged monthly, the effective annual cost exceeds the nominal rate: a nominal 15% charged monthly is equivalent to 16.08% a year. In Italy, advertisements, offers, and contracts for loans must state the TAEG, the Italian name for the annual percentage rate of charge (APRC): an annual measure of the total cost of credit that includes interest and the other charges.
+
+Low repayments stretch the effect over time. Take a hypothetical €2,000 balance on a revolving credit card, a card that lets you repay purchases in installments, at a nominal 15%. Paying €50 a month clears it in 56 payments, with about €790 of interest. Paying €100 a month clears it in 24 payments, with about €316 of interest.
+
+In Italy, banking rules bar anatocism, the charging of interest on unpaid interest: for interest accrued since October 1, 2016, what a customer owes a bank in interest cannot itself generate further interest. The cost of a debt still depends on its rate, its repayment schedule, and its duration.
+
+## Advantages and Disadvantages of Compound Interest
+
+For savers, compounding is a powerful ally over long periods; its limits come from the assumptions behind the formula.
+
+<ProsCons pros={['Rewards patience: growth accelerates the longer money stays invested', 'Works automatically when income is reinvested', 'Small regular amounts can grow into significant sums over decades']} cons={['Assumes a constant rate, which only fixed-rate products provide', 'Magnifies the drag of costs, taxes, and inflation', 'Works against borrowers when debt is carried for long periods', 'Projections at high rates over long horizons can look misleadingly precise']} />
+
+Variable returns deserve a closer look. If €10,000 gains 20% in one year and loses 20% the next, the simple average of the two annual returns is zero, yet the balance falls to €9,600. Compounding applies to the actual sequence of returns, and volatility lowers the growth rate actually achieved.
+
+## Compound Interest vs. Simple Interest
+
+| Feature | Simple interest | Compound interest |
+|---|---|---|
+| Base for calculating interest | Initial principal only | Principal plus interest already credited |
+| Growth path | Linear: the same amount each period | Exponential: a growing amount each period |
+| Formula | M = C × (1 + r × n) | M = C × (1 + r)ⁿ |
+| Typical use | Short periods, or interest paid out rather than reinvested | Multi-year savings, investments, and loans |

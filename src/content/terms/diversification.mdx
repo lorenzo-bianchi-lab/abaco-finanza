@@ -1,0 +1,156 @@
+---
+title: "Diversification"
+description: "Diversification spreads money across investments that do not move together to reduce specific risk. Learn how correlation works, the math, and the limits."
+type: term
+category: investing
+subcategory: portfolio
+tags: [portfolio, risk, asset-allocation, etf, funds]
+author: Lorenzo Bianchi
+publishedAt: 2026-11-28
+aka: ["portfolio diversification"]
+keyTakeaways:
+  - "Diversification means spreading money across investments that do not all move in the same way, to reduce the overall risk of a portfolio without necessarily lowering its expected return."
+  - "It reduces specific risk, which is tied to a single company or sector, but it cannot eliminate systematic risk, which affects the market as a whole."
+  - "The benefit depends on correlation: the lower it is, the further portfolio volatility falls below the weighted average of the individual volatilities."
+  - "Investors can diversify across asset classes, regions, sectors, issuers, currencies, and time; mutual funds and ETFs make broad diversification possible even with small sums."
+  - "It has limits: correlations tend to rise in crises, adding holdings beyond a certain point helps little, and owning many overlapping products can add costs without adding protection."
+bottomLine: "Diversification is the main tool investors have for managing risk they are not paid to take. By combining assets that do not move in lockstep, it reduces the damage any single holding can do, and correlation determines how much protection it provides. It does not prevent losses when whole markets fall, and owning more products is not the same as owning different ones. Used well, it makes outcomes less dependent on luck and easier to live with over time."
+faq:
+  - question: "How many stocks do you need to be diversified?"
+    answer: "There is no magic number, because it depends on how closely the stocks move together. In simplified models, a few dozen holdings across different sectors achieve most of the reduction in specific risk. A broad index fund or ETF goes further with a single purchase."
+  - question: "Does diversification guarantee that I will not lose money?"
+    answer: "No. It reduces the impact of problems at individual companies or sectors, but a diversified portfolio still falls when markets fall broadly, for example in a recession or a financial crisis. Diversification manages risk; it does not remove it."
+  - question: "Is owning several funds the same as being diversified?"
+    answer: "Not necessarily. Funds that track similar indexes may hold many of the same securities, so owning several of them adds costs without adding much protection. What matters is how different the underlying investments are, not how many products you own."
+  - question: "What is the difference between diversification and asset allocation?"
+    answer: "Asset allocation is the decision about how to split a portfolio among broad asset classes, such as stocks, bonds, and cash. Diversification is the principle of spreading risk both across and within those classes, for example by holding many issuers, sectors, and regions inside the stock portion."
+sources:
+  - title: "Beginners’ Guide to Asset Allocation, Diversification, and Rebalancing"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset"
+    accessedAt: 2026-11-28
+  - title: "Asset Allocation and Diversification"
+    publisher: "FINRA"
+    url: "https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification"
+    accessedAt: 2026-11-28
+  - title: "La diversificazione"
+    publisher: "Consob"
+    url: "https://www.consob.it/web/investor-education/la-diversificazione"
+    accessedAt: 2026-11-28
+    language: it
+  - title: "La diversificazione ingenua"
+    publisher: "Banca d’Italia (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/aree-tematiche/trappole-comportamentali/diversificazione-ingenua/index.html"
+    accessedAt: 2026-11-28
+    language: it
+relatedTerms: [asset-allocation, volatility, etf, mutual-fund, stock, bond, rate-of-return, expense-ratio, stock-market-index]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is Diversification?
+
+Diversification is the practice of spreading an investment across several assets with different characteristics, so that the overall result does not depend on the fate of any single one. When one part of a diversified portfolio performs badly, other parts may hold steady or rise and offset part of the loss.
+
+The goal is not to maximize returns but to manage risk. A well-diversified portfolio aims to achieve a given expected return with less volatility, meaning smaller swings in value, than a concentrated one.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Diversification Works
+
+### Specific Risk and Systematic Risk
+
+The risk of an investment has two components:
+
+- **Specific risk** (also called idiosyncratic or unsystematic risk) comes from events that affect a single company or sector: a failed product, a lawsuit, an accounting scandal, a new competitor. Adding holdings that are exposed to different events reduces it.
+- **Systematic risk** (or market risk) comes from forces that affect almost all investments at once: recessions, changes in interest rates, financial crises, energy shocks. It cannot be diversified away within a single market; combining different asset classes can soften it but not remove it.
+
+Financial theory holds that investors are rewarded with higher expected returns mainly for bearing systematic risk. Specific risk can be reduced at little cost, so carrying it offers no extra reward on average.
+
+### The Role of Correlation
+
+How much diversification helps depends on **correlation**, a measure from −1 to +1 of how closely two assets move together:
+
+- **+1**: the assets move in perfect lockstep, and combining them brings no reduction in risk.
+- **0**: their movements are unrelated, and risk falls noticeably.
+- **−1**: they move in exactly opposite directions, and with the right weights risk can in theory be eliminated.
+
+In practice, most stocks are positively correlated with one another, because they share exposure to the same economy. Assets with low or negative correlation to stocks, such as some high-quality government bonds in certain periods, provide the greatest diversification benefit.
+
+### Ways to Diversify
+
+A portfolio can be spread along several dimensions:
+
+- **Asset classes**: stocks, bonds, cash, and other assets respond differently to economic conditions. See [stocks vs. bonds](/investing/stocks-vs-bonds/) for the main differences.
+- **Geographic regions**: economies and markets go through different cycles.
+- **Sectors**: technology, health care, utilities, and banks react differently to the same news.
+- **Issuers**: many companies or governments instead of one; for [bonds](/terms/bond/), this limits the damage from a single default.
+- **Currencies**: assets denominated in different currencies, which also adds exchange-rate risk.
+- **Time**: investing gradually, or spreading bond maturities over several years, reduces dependence on the conditions of a single moment.
+
+## Diversification Formula and Calculation
+
+The expected return of a portfolio is simply the weighted average of the expected returns of its components. Its risk is not. For two assets, the variance of the portfolio (volatility squared) is:
+
+<Formula tex="\sigma_p^2 = w_1^2 \sigma_1^2 + w_2^2 \sigma_2^2 + 2 w_1 w_2 \rho_{12} \sigma_1 \sigma_2" caption="Variance of a two-asset portfolio" label="Portfolio variance equals w1 squared times sigma1 squared, plus w2 squared times sigma2 squared, plus two times w1 times w2 times rho times sigma1 times sigma2">
+
+- **σp**: volatility of the portfolio (the standard deviation of its returns).
+- **w1, w2**: weights of the two assets, which add up to 1.
+- **σ1, σ2**: volatility of each asset.
+- **ρ12**: correlation between the returns of the two assets.
+
+</Formula>
+
+The last term is where diversification happens. When the correlation is 1, portfolio volatility equals the weighted average of the two volatilities. When it is lower, the portfolio is less volatile than that average.
+
+## Example of Diversification
+
+<Callout type="example" title="Two hypothetical funds">
+
+A portfolio is split 50/50 between Asset A, a stock fund with expected volatility of 20% and expected return of 6%, and Asset B, a bond fund with volatility of 8% and expected return of 3%. Expected return is 0.5 × 6% + 0.5 × 3% = 4.5% whatever the correlation.
+
+With a correlation of 0.3, working in percentage points, the variance is 0.25 × 400 + 0.25 × 64 + 2 × 0.5 × 0.5 × 0.3 × 20 × 8 = 100 + 16 + 24 = 140, so volatility is √140, or 11.8%.
+
+| Correlation between A and B | Portfolio volatility |
+|---|---|
+| 1 | 14.0% |
+| 0.3 | 11.8% |
+| 0 | 10.8% |
+| −0.2 | 10.0% |
+| −1 | 6.0% |
+
+The expected return is the same in every row; only the risk changes.
+
+</Callout>
+
+The same logic explains why adding stocks helps less and less. Assume a portfolio of equally weighted stocks, each with volatility of 30% and a correlation of 0.3 with every other. Portfolio volatility is 30.0% with one stock, 24.2% with two, 19.9% with five, 18.2% with ten, 17.1% with thirty, and 16.6% with a hundred. However many stocks are added, it never falls below 16.4%. That floor is systematic risk: the part of volatility that diversification within the stock market cannot remove.
+
+## Advantages and Disadvantages of Diversification
+
+Diversification is widely regarded as a basic principle of prudent investing, but it is not a cure-all.
+
+<ProsCons pros={['Reduces the impact of problems at any single company, sector, or country', 'Lowers volatility without necessarily lowering expected return', 'Smoother results make it easier to stick with a long-term plan', 'Funds and ETFs make it accessible with small amounts']} cons={['Cannot protect against broad market declines', 'Correlations tend to rise during crises, when protection is most needed', 'Also dilutes the gains of the best-performing holdings', 'Holding many overlapping products adds costs without adding protection']} />
+
+Three limits deserve attention:
+
+- **Crises.** During periods of severe market stress, many risky assets tend to fall together, so correlations measured in calm periods can overstate the protection a portfolio will actually provide.
+- **Naive diversification.** Owning many products is not the same as owning different ones. Several funds that track similar indexes, or many stocks from the same sector, can create an illusion of safety without the substance.
+- **Costs and drift.** Each product carries fees, and over time the weights drift as some assets grow faster than others. Restoring the target mix, known as rebalancing, keeps the intended level of risk.
+
+### The Role of Mutual Funds and ETFs
+
+Mutual funds and [exchange-traded funds (ETFs)](/terms/etf/) pool money from many investors and spread it across dozens or hundreds of securities. A single share offers diversification that would require large sums and many transaction fees if the securities were bought one by one. The degree of diversification still depends on what the fund holds: a fund focused on a single sector or country diversifies across issuers, but not across sectors or regions.
+
+## Diversification vs. Concentration
+
+| Feature | Diversified portfolio | Concentrated portfolio |
+|---|---|---|
+| Composition | Many holdings across asset classes, sectors, and regions | A few holdings, or a single sector or country |
+| Specific risk | Low | High |
+| Range of outcomes | Close to the markets or asset classes chosen | Wide: can differ sharply from the market, for better or worse |
+| Research required | Less on each holding | In-depth analysis of every position |
+| Typical example | A fund tracking a broad global stock index | Three or four stocks from the same industry |
+
+Concentration can also be unintentional. An employee who holds a large amount of their employer's stock ties both salary and savings to the same company, and an investor who buys only domestic assets ties their wealth to a single economy.

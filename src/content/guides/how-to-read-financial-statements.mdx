@@ -1,0 +1,234 @@
+---
+title: "How to Read Financial Statements"
+description: "A step-by-step guide to the balance sheet, income statement, cash flow statement, and notes, with key ratios, a worked example, and the Italian and EU rules."
+type: guide
+category: corporate-finance
+subcategory: financial-statements
+tags: [financial-statements, balance-sheet, income-statement, cash-flow, ratios, ifrs]
+author: Lorenzo Bianchi
+publishedAt: 2026-11-28
+keyTakeaways:
+  - "Under the Italian Civil Code, annual financial statements consist of a balance sheet, an income statement, a cash flow statement, and notes; directors prepare them and shareholders approve them."
+  - "The balance sheet is a snapshot of what a company owns and how it is financed; the income statement explains how profit was made; the cash flow statement shows where cash came from and where it went."
+  - "Unlisted Italian companies follow the Civil Code and the national OIC standards, while listed companies, banks, and other supervised entities apply IFRS as adopted by the EU."
+  - "Figures become meaningful through comparison: with the previous year, with similar companies, and with each other through ratios such as ROE, ROI, the current ratio, and net debt to EBITDA."
+  - "Rising profits with falling cash, receivables growing faster than sales, mounting debt, and a qualified audit opinion are signals that call for a closer look."
+bottomLine: "Financial statements are the most complete public record of a company’s health, and reading them is a skill anyone can learn. Start with the structure: what the company owns and owes, how it earns its profit, and how that profit turns into cash. Then compare figures over time and with similar companies, using a handful of ratios for profitability, liquidity, and debt. Always read the notes and the auditor’s report: the numbers rarely tell the whole story on their own."
+faq:
+  - question: "Are profit and cash the same thing?"
+    answer: "No. Profit records revenue when it is earned and costs when they are incurred, including non-cash items such as depreciation. Cash depends on when customers pay, when suppliers are paid, and how much is invested. A profitable company can run short of cash, which is why the cash flow statement matters."
+  - question: "What is the difference between separate and consolidated financial statements?"
+    answer: "Separate statements describe a single legal entity. Consolidated statements, prepared by the parent of a group, combine the parent and the companies it controls as if they were one business, eliminating transactions within the group. For a group, they give the more complete picture."
+  - question: "Does an audit guarantee that the accounts are correct?"
+    answer: "No. An auditor provides reasonable, not absolute, assurance that the statements give a true and fair view and comply with the applicable rules. A clean opinion lowers the risk of material misstatement but does not rule out errors or fraud, nor does it say anything about whether the company is a good investment."
+  - question: "Why is EBITDA not in the official Italian income statement?"
+    answer: "The Civil Code layout classifies costs by nature but does not define EBITDA. Analysts calculate it by adding depreciation, amortization, and similar items back to operating profit. Because definitions vary, check how a company computes any figure it reports as EBITDA."
+sources:
+  - title: "Codice civile (R.D. 16 marzo 1942, n. 262), art. 2423 – Redazione del bilancio"
+    publisher: "Normattiva (Presidenza del Consiglio dei Ministri)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2423"
+    accessedAt: 2026-11-28
+    language: it
+  - title: "Principi contabili in vigore"
+    publisher: "Organismo Italiano di Contabilità (OIC)"
+    url: "https://www.fondazioneoic.eu/principi-contabili-category/2025/"
+    accessedAt: 2026-11-28
+    language: it
+  - title: "Decreto legislativo 28 febbraio 2005, n. 38 – Esercizio delle opzioni previste dall’articolo 5 del regolamento (CE) n. 1606/2002 in materia di principi contabili internazionali"
+    publisher: "Normattiva (Presidenza del Consiglio dei Ministri)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38"
+    accessedAt: 2026-11-28
+    language: it
+  - title: "Decreto legislativo 27 gennaio 2010, n. 39 – Attuazione della direttiva 2006/43/CE, relativa alle revisioni legali dei conti annuali e dei conti consolidati"
+    publisher: "Normattiva (Presidenza del Consiglio dei Ministri)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;39"
+    accessedAt: 2026-11-28
+    language: it
+  - title: "IFRS 18 Presentation and Disclosure in Financial Statements"
+    publisher: "IFRS Foundation"
+    url: "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/"
+    accessedAt: 2026-11-28
+relatedTerms: [balance-sheet, income-statement, cash-flow-statement, ebitda, return-on-equity, leverage, price-to-earnings-ratio, dividend, market-capitalization, wacc]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+Financial statements are a company's annual report card. They show what it owns, what it owes, how much profit it made, and how much cash it generated. Lenders use them to decide on credit, suppliers to judge whether they will be paid, investors to estimate what a business is worth, and employees to gauge its stability.
+
+This guide explains how to read the main statements, using the Italian and European framework as a reference: the Civil Code layouts, the national OIC standards, and the IFRS used by listed companies. The method itself is universal, and a worked example based on a fictional company, Beta Ltd., shows how to calculate and interpret the essential ratios.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## Who Prepares Financial Statements and Why
+
+In Italy, the **directors** of a company are responsible for preparing the annual financial statements (Article 2423 of the Civil Code). The law requires them to be drawn up clearly and to give a **true and fair view** of the company's financial position and results. Each item must also show the corresponding figure for the previous year (Article 2423-ter), which makes comparisons possible at a glance.
+
+The shareholders approve the statements, normally within 120 days of the end of the financial year, or up to 180 days in the cases allowed by the bylaws (Articles 2364 and 2478-bis). Within 30 days of approval, the statements must be filed with the **Companies Register** (Registro delle imprese, Article 2435), a public register from which anyone can obtain them.
+
+Companies below certain size thresholds may use an **abridged format**, which is exempt from the cash flow statement (Article 2435-bis), and **micro-enterprises** enjoy further simplifications (Article 2435-ter).
+
+## The Documents in an Annual Report
+
+The financial statements proper consist of four documents (Article 2423):
+
+- **Balance sheet** (stato patrimoniale, Article 2424): assets, liabilities, and equity at year-end.
+- **Income statement** (conto economico, Article 2425): revenue, costs, and profit or loss for the year.
+- **Cash flow statement** (rendiconto finanziario, Article 2425-ter): cash flows from operating, investing, and financing activities.
+- **Notes** (nota integrativa, Article 2427): accounting policies, breakdowns of the main items, debts due after more than five years, guarantees and commitments not shown in the balance sheet, and other essential information.
+
+Three reports usually accompany them:
+
+- The **management report** (relazione sulla gestione, Article 2428), in which the directors describe the business, its performance, and its main risks.
+- The report of the **board of statutory auditors** (collegio sindacale, Article 2429), a supervisory body required in many Italian companies.
+- The **independent auditor's report**, when the accounts are subject to a statutory audit (Legislative Decree 39/2010).
+
+The auditor's report deserves special attention: it states whether the statements comply with the applicable rules and give a true and fair view. The opinion can be clean, **qualified** (with reservations), or **adverse**, or the auditor can declare that it is **unable to express an opinion**. The report must also flag any material uncertainty about the company's ability to continue as a **going concern**.
+
+## The Accounting Framework: Civil Code, OIC, and IFRS
+
+Italian companies follow one of two sets of rules:
+
+- **Unlisted companies** apply the Civil Code together with the national accounting standards issued by the Organismo Italiano di Contabilità (OIC), such as OIC 12 on the composition and layout of financial statements and OIC 10 on the cash flow statement.
+- **Listed companies, banks, and certain other supervised entities** prepare their statements under International Financial Reporting Standards (IFRS) as adopted by the European Union, as required by Legislative Decree 38/2005.
+
+IFRS statements carry the same core information but are less rigid in layout and use different terminology: the balance sheet, for example, becomes the statement of financial position. The IASB, the body that writes IFRS, has issued IFRS 18, which replaces IAS 1 for annual periods beginning on or after January 1, 2027, and requires two new income statement subtotals: operating profit, and profit before financing and income taxes.
+
+## How to Read the Balance Sheet
+
+The balance sheet is a snapshot taken on the last day of the financial year. On one side are the company's **assets**; on the other, the sources that financed them: **equity**, provided by the shareholders, and **liabilities**, owed to third parties. The two sides always match.
+
+In the Civil Code layout, assets are grouped into **fixed assets** (intangible, tangible, and financial), which serve the business over several years, and **current assets** (inventories, receivables, short-term investments, and cash). The other side lists equity, provisions for risks and charges, the employee severance indemnity (TFR, a benefit Italian employers accrue for each employee), payables, and accruals. Receivables and payables due after more than twelve months are shown separately, which helps analysts separate short-term from long-term items.
+
+<Callout type="example" title="Beta Ltd., a fictional manufacturer: balance sheet at December 31 (€ thousands)">
+
+| Assets | Amount |
+|---|---|
+| Intangible fixed assets | 300 |
+| Tangible fixed assets (plant, machinery, buildings) | 3,700 |
+| Inventories | 1,500 |
+| Trade receivables (all due within 12 months) | 2,200 |
+| Cash and bank deposits | 500 |
+| **Total assets** | **8,200** |
+
+| Equity and liabilities | Amount |
+|---|---|
+| Equity (including this year's profit of 560) | 3,500 |
+| Provisions for risks and charges | 100 |
+| Employee severance indemnity (TFR) | 400 |
+| Bank loans due after 12 months | 1,800 |
+| Bank loans due within 12 months | 400 |
+| Trade payables | 1,700 |
+| Other payables (taxes and sundry) | 300 |
+| **Total equity and liabilities** | **8,200** |
+
+</Callout>
+
+Read the balance sheet by asking two questions. First, **how solid is the financing?** Beta's equity covers 43% of its assets, and long-term funding (equity, TFR, provisions, and long-term loans) amply covers its fixed assets. Second, **can it meet short-term obligations?** Current assets of 4,200 compare with current liabilities of 2,400.
+
+## How to Read the Income Statement
+
+The Italian income statement uses a vertical layout with costs classified **by nature**, such as materials, services, and personnel. It moves from the value of production (section A), through the costs of production (B), to the difference between the two, often treated as operating profit. Then come financial income and expenses (C), value adjustments to financial assets (D), income taxes, and finally net profit or loss.
+
+Analysts often rearrange the figures to highlight intermediate margins, chiefly **EBITDA** (earnings before interest, taxes, depreciation, and amortization) and **EBIT**, operating profit after depreciation.
+
+<Callout type="example" title="Beta Ltd.: income statement for the year (€ thousands)">
+
+| Item | Amount |
+|---|---|
+| Revenue from sales | 10,000 |
+| Raw materials and goods, net of inventory changes | −4,800 |
+| Services and leases | −1,800 |
+| Personnel costs | −2,000 |
+| Other operating expenses | −100 |
+| **EBITDA** | **1,300** |
+| Depreciation, amortization, and write-downs | −400 |
+| **Operating profit (EBIT)** | **900** |
+| Net financial expenses | −100 |
+| **Profit before tax** | **800** |
+| Income taxes | −240 |
+| **Net profit** | **560** |
+
+</Callout>
+
+Read each line as a share of revenue and compare it with the previous year: a margin that shrinks while sales grow means costs are rising faster than revenue.
+
+## How to Read the Cash Flow Statement
+
+Profit is not cash. Revenue is recorded when goods are delivered, even if customers have not paid yet; depreciation reduces profit without any money leaving the company; and investment in new machinery absorbs cash without touching the income statement in that year. The cash flow statement reconciles these differences in three sections: **operating**, **investing**, and **financing** activities.
+
+<Callout type="example" title="Beta Ltd.: cash flow statement, indirect method (€ thousands)">
+
+| Item | Amount |
+|---|---|
+| Net profit | 560 |
+| Add back depreciation, amortization, and write-downs | 400 |
+| Increase in working capital (receivables and inventory grew faster than payables) | −360 |
+| **Cash flow from operating activities** | **600** |
+| Purchases of plant and machinery | −700 |
+| **Cash flow from investing activities** | **−700** |
+| New bank loans, net of repayments | 200 |
+| Dividends paid to shareholders | −100 |
+| **Cash flow from financing activities** | **100** |
+| **Net change in cash** | **0** |
+
+</Callout>
+
+Beta earned a profit of 560, but its cash balance did not change. Operations generated 600, investment absorbed 700, and the gap, plus the dividend, was covered with new bank debt. That is not necessarily a problem for a growing company, but if the pattern persisted, debt would keep rising.
+
+## Reclassifying the Statements
+
+The legal layouts are built for completeness, not analysis, so analysts **reclassify** them. The two most common approaches for the balance sheet are:
+
+- **Liquidity-based**: assets and liabilities are sorted by whether they will turn into cash, or fall due, within twelve months, the basis for liquidity ratios.
+- **Functional (operating)**: operating assets and liabilities are netted to obtain **net invested capital**, which is then matched against its two sources: equity and net financial debt.
+
+For Beta, net invested capital is 5,200: fixed assets of 4,000, plus operating working capital of 1,700 (inventories and receivables minus trade and other payables), minus provisions and TFR of 500. It is financed by equity of 3,500 and **net financial position** (net debt) of 1,700, equal to bank loans of 2,200 minus cash of 500.
+
+## Key Financial Ratios: A Worked Example
+
+Ratios turn the statements into comparable measures. Definitions vary from one analyst to another, so consistency matters more than any single formula.
+
+| Ratio | How it is calculated | Beta Ltd. |
+|---|---|---|
+| EBITDA margin | EBITDA ÷ revenue | 1,300 ÷ 10,000 = 13.0% |
+| EBIT margin | EBIT ÷ revenue | 900 ÷ 10,000 = 9.0% |
+| Net margin | Net profit ÷ revenue | 560 ÷ 10,000 = 5.6% |
+| Return on equity (ROE) | Net profit ÷ equity | 560 ÷ 3,500 = 16.0% |
+| Return on investment (ROI) | EBIT ÷ net invested capital | 900 ÷ 5,200 = 17.3% |
+| Return on assets (ROA) | EBIT ÷ total assets | 900 ÷ 8,200 = 11.0% |
+| Current ratio | Current assets ÷ current liabilities | 4,200 ÷ 2,400 = 1.75 |
+| Quick ratio | (Current assets − inventories) ÷ current liabilities | 2,700 ÷ 2,400 = 1.13 |
+| Net debt to EBITDA | Net financial position ÷ EBITDA | 1,700 ÷ 1,300 = 1.3 |
+
+How to interpret them:
+
+- **Margins** show how much of each euro of sales survives each layer of costs: Beta keeps 13 cents before depreciation, interest, and taxes, and 5.6 cents at the bottom line.
+- **ROE** measures the return for shareholders: €16 of profit for every €100 of equity. Some analysts use average rather than year-end equity.
+- **ROI and ROA** measure the return on the capital employed, regardless of how it is financed. Beta's operations earn 17.3% on net invested capital, well above its average cost of debt of 4.5% (interest of 100 on loans of 2,200). When operations earn more than debt costs, borrowing raises the return for shareholders, but also the risk: the effect of **financial leverage**.
+- **The current ratio** above 1 means short-term assets exceed short-term obligations. The quick ratio excludes inventories, which may be slow to turn into cash.
+- **Net debt to EBITDA** indicates roughly how many years of EBITDA, before taxes and investment, would repay net debt. Beta's 1.3 is modest, though acceptable levels vary across industries, and EBIT covers interest nine times.
+
+For listed companies, statement data feed market valuation measures: net profit divided by the number of shares gives earnings per share, the basis of the [price-to-earnings ratio](/terms/price-to-earnings-ratio/). Lenders and [bondholders](/terms/bond/), who have a prior claim on the company's assets, focus instead on cash flow and debt ratios; see [stocks vs. bonds](/investing/stocks-vs-bonds/) for how the two claims differ.
+
+## Red Flags to Watch For
+
+No single figure proves that a company is in trouble, but some patterns deserve a closer look:
+
+- **Profits without cash**: operating cash flow persistently weaker than net profit.
+- **Receivables or inventories growing much faster than sales**: customers may be paying later, or goods may not be selling.
+- **Net debt rising faster than EBITDA**, or short-term loans financing long-term investment.
+- **Equity eroded by losses**, which reduces the buffer that protects creditors.
+- **One-off gains**, such as the sale of a building or a revaluation, that explain much of the profit.
+- **Changes in accounting policies**, which the notes must explain and which can make years hard to compare.
+- **A modified audit opinion**, or an emphasis on going-concern uncertainty.
+- **Late approval or filing** of the statements.
+
+Context matters: a fast-growing company may legitimately absorb cash for years, and ratios that would worry a lender in one industry are normal in another.
+
+## Where to Find Financial Statements
+
+For Italian companies, financial statements filed with the Companies Register can be requested from the chambers of commerce, including through their online services. Listed companies publish their annual and half-yearly financial reports in the investor relations section of their websites. The [dictionary](/dictionary/) explains the technical terms you will meet along the way.
+
+A practical approach: download two or three consecutive years, read the auditor's report and the management report first, then work through the statements and notes with the questions in this guide.
