@@ -1,4 +1,10 @@
 ---
+/**
+ * Article card in three layouts:
+ * - "vertical": illustration on top (grids, featured story);
+ * - "horizontal": small illustration on the left (lists, "Latest");
+ * - "text": title only with kicker (compact lists).
+ */
 import CardThumb from './CardThumb.astro';
 import { getCategory } from '@/data/categories';
 import { entryPath, entryReadingTime, entryTypeLabel, type AnyEntry } from '@/lib/content';
@@ -7,31 +13,42 @@ import { url } from '@/lib/url';
 
 interface Props {
   entry: AnyEntry;
+  layout?: 'vertical' | 'horizontal' | 'text';
   size?: 'md' | 'lg';
   headingLevel?: 'h2' | 'h3';
-  showThumb?: boolean;
+  showDescription?: boolean;
 }
-const { entry, size = 'md', headingLevel = 'h3', showThumb = true } = Astro.props;
+const { entry, layout = 'vertical', size = 'md', headingLevel = 'h3', showDescription = layout === 'vertical' } = Astro.props;
 const cat = getCategory(entry.data.category);
 const Heading = headingLevel;
 const date = entry.data.updatedAt ?? entry.data.publishedAt;
+const kind = entry.collection === 'terms' ? 'term' : 'guide';
 ---
 
-<article class:list={['card', `card--${size}`]}>
-  {showThumb && <CardThumb category={cat.slug} seed={entry.id} kind={entry.collection === 'termini' ? 'term' : 'guide'} size={size} />}
+<article class:list={['card', `card--${layout}`, `card--${size}`]}>
+  {
+    layout !== 'text' && (
+      <div class="card-media">
+        <CardThumb category={cat.slug} seed={entry.id} kind={kind} size={layout === 'horizontal' ? 'sm' : size} />
+      </div>
+    )
+  }
   <div class="card-body">
     <p class="card-kicker">
-      <span class="card-type">{entryTypeLabel(entry)}</span>
-      <span aria-hidden="true">·</span>
-      <span>{cat.name}</span>
+      <span class="card-cat">{cat.short}</span>
+      {kind === 'term' && <span class="card-type">· {entryTypeLabel(entry)}</span>}
     </p>
     <Heading class="card-title">
       <a href={url(entryPath(entry))} class="card-link">{entry.data.title}</a>
     </Heading>
-    <p class="card-desc">{entry.data.description}</p>
-    <p class="card-meta">
-      <time datetime={isoDate(date)}>{formatDate(date)}</time> · {entryReadingTime(entry)} min di lettura
-    </p>
+    {showDescription && <p class="card-desc">{entry.data.description}</p>}
+    {
+      layout === 'vertical' && (
+        <p class="card-meta">
+          <time datetime={isoDate(date)}>{formatDate(date)}</time> · {entryReadingTime(entry)} min read
+        </p>
+      )
+    }
   </div>
 </article>
 
@@ -41,70 +58,96 @@ const date = entry.data.updatedAt ?? entry.data.publishedAt;
     display: flex;
     flex-direction: column;
     height: 100%;
+  }
+  .card--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .card-media {
     overflow: hidden;
-    border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
-    background: #fff;
-    transition: box-shadow 0.18s, border-color 0.18s, transform 0.18s;
+    border-radius: 0.375rem;
   }
-  .card:hover {
-    border-color: var(--color-line-strong);
-    box-shadow: 0 14px 32px -20px rgb(42 13 25 / 0.45);
+  .card--horizontal .card-media {
+    flex: none;
+    width: 7.5rem;
   }
-  .card:focus-within {
-    border-color: var(--color-bordeaux-700);
+  @media (min-width: 640px) {
+    .card--horizontal .card-media {
+      width: 9rem;
+    }
+  }
+  .card-media :global(.thumb-art) {
+    transition: transform 0.25s ease;
+  }
+  .card:hover .card-media :global(.thumb-art) {
+    transform: scale(1.03);
   }
   .card-body {
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 1.1rem 1.25rem 1.25rem;
+  }
+  .card--vertical .card-body {
+    padding-top: 0.85rem;
   }
   .card-kicker {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    font-size: 0.75rem;
+    gap: 0.3rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-ink-faint);
   }
-  .card-type {
+  .card-cat {
     color: var(--color-bordeaux-700);
   }
+  .card-type {
+    color: var(--color-ink-faint);
+  }
   .card-title {
-    margin-top: 0.45rem;
-    font-size: 1.25rem;
-    font-weight: 650;
+    margin-top: 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 800;
     line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .card--horizontal .card-title,
+  .card--text .card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
   }
   .card--lg .card-title {
-    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+    letter-spacing: -0.02em;
   }
   .card-link {
-    text-decoration: none;
     color: var(--color-ink);
+    text-decoration: none;
   }
   .card-link::after {
     content: '';
     position: absolute;
     inset: 0;
   }
-  .card-link:hover {
-    color: var(--color-bordeaux-700);
+  .card:hover .card-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-bordeaux-700);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
   .card-link:focus-visible {
     outline: none;
   }
   .card-link:focus-visible::after {
     outline: 3px solid var(--color-bordeaux-700);
-    outline-offset: -3px;
-    border-radius: 0.75rem;
+    outline-offset: 3px;
+    border-radius: 0.375rem;
   }
   .card-desc {
-    margin-top: 0.5rem;
-    font-size: 0.97rem;
+    margin-top: 0.45rem;
+    font-size: 0.95rem;
     line-height: 1.5;
     color: var(--color-ink-soft);
   }
@@ -113,8 +156,8 @@ const date = entry.data.updatedAt ?? entry.data.publishedAt;
   }
   .card-meta {
     margin-top: auto;
-    padding-top: 0.9rem;
-    font-size: 0.82rem;
+    padding-top: 0.7rem;
+    font-size: 0.8rem;
     color: var(--color-ink-faint);
   }
 </style>

@@ -9,33 +9,33 @@ const years = year > SITE.startYear ? `${SITE.startYear}–${year}` : `${SITE.st
 
 const columns = [
   {
-    title: 'Risorse',
+    title: 'Resources',
     links: [
-      { label: 'Dizionario A-Z', href: '/dizionario/' },
-      { label: 'Tutte le guide', href: '/guide/' },
-      { label: 'Cerca', href: '/cerca/' },
+      { label: 'Financial Dictionary', href: '/dictionary/' },
+      { label: 'All Guides', href: '/guides/' },
+      { label: 'Search', href: '/search/' },
       { label: 'Newsletter', href: '/newsletter/' },
-      { label: 'Feed RSS', href: '/rss.xml' },
-      { label: 'Mappa del sito', href: '/mappa-del-sito/' },
+      { label: 'RSS Feed', href: '/rss.xml' },
+      { label: 'Site Map', href: '/sitemap/' },
     ],
   },
   {
-    title: 'Abaco',
+    title: 'About Abaco',
     links: [
-      { label: 'Chi siamo', href: '/chi-siamo/' },
-      { label: 'Linee guida editoriali', href: '/linee-guida-editoriali/' },
-      { label: 'Autore', href: authorPath(SITE.author.slug) },
-      { label: 'Contatti', href: '/contatti/' },
+      { label: 'About Us', href: '/about/' },
+      { label: 'Editorial Guidelines', href: '/editorial-guidelines/' },
+      { label: 'Our Author', href: authorPath(SITE.author.slug) },
+      { label: 'Contact', href: '/contact/' },
     ],
   },
   {
-    title: 'Note legali',
+    title: 'Legal',
     links: [
-      { label: 'Disclaimer finanziario', href: '/disclaimer/' },
-      { label: 'Termini d’uso', href: '/termini-d-uso/' },
-      { label: 'Privacy policy', href: '/privacy/' },
-      { label: 'Cookie policy', href: '/cookie/' },
-      { label: 'Accessibilità', href: '/accessibilita/' },
+      { label: 'Financial Disclaimer', href: '/disclaimer/' },
+      { label: 'Terms of Use', href: '/terms-of-use/' },
+      { label: 'Privacy Policy', href: '/privacy-policy/' },
+      { label: 'Cookie Policy', href: '/cookie-policy/' },
+      { label: 'Accessibility', href: '/accessibility/' },
     ],
   },
 ];
@@ -44,12 +44,12 @@ const columns = [
 <footer class="site-footer on-dark">
   <div class="container-wide footer-grid">
     <div class="footer-brand">
-      <a href={url('/')} class="footer-logo" aria-label="Abaco, torna alla home"><Logo variant="light" showTagline /></a>
-      <p class="footer-claim">{SITE.tagline}. Un progetto indipendente e senza pubblicità.</p>
+      <a href={url('/')} class="footer-logo" aria-label="Abaco home"><Logo variant="light" showTagline /></a>
+      <p class="footer-claim">{SITE.tagline}. An independent, ad-free financial education project.</p>
     </div>
 
-    <nav class="footer-col" aria-labelledby="footer-argomenti">
-      <h2 id="footer-argomenti" class="footer-title">Argomenti</h2>
+    <nav class="footer-col" aria-labelledby="footer-topics">
+      <h2 id="footer-topics" class="footer-title">Topics</h2>
       <ul>
         {CATEGORIES.map((c) => <li><a href={url(categoryPath(c.slug))}>{c.name}</a></li>)}
       </ul>
@@ -75,13 +75,13 @@ const columns = [
 
   <div class="container-wide footer-bottom">
     <p class="footer-disclaimer">
-      <strong>Avvertenza.</strong>
-      {SITE.disclaimer} Le informazioni possono non essere aggiornate: verifica sempre presso le fonti ufficiali e, per decisioni personali, rivolgiti a un professionista abilitato.
-      <a href={url('/disclaimer/')}>Leggi il disclaimer completo</a>.
+      <strong>Disclaimer.</strong>
+      {SITE.disclaimer} Information may not be up to date: always check official sources and consult a licensed professional before making personal financial decisions.
+      <a href={url('/disclaimer/')}>Read the full disclaimer</a>.
     </p>
     <p class="footer-copy">
-      © {years} {SITE.name} · Progetto universitario a cura di {SITE.author.name} ·
-      <a href={SITE.repoUrl} rel="noopener">Codice sorgente su GitHub</a>
+      © {years} {SITE.name} · A university project by {SITE.author.name} ·
+      <a href={SITE.repoUrl} rel="noopener">Source code on GitHub</a>
     </p>
   </div>
 </footer>

@@ -3,15 +3,15 @@ import { getAllContent } from './content';
 
 export const PAGE_SIZE = 12;
 
-/** Dati per le pagine categoria (pagina 1 e successive). */
+/** Data for category pages (page 1 and following). */
 export async function categoryPages() {
   const all = await getAllContent();
-  const publishedSlugs = new Set(all.map((e) => `${e.collection === 'termini' ? 'term' : 'guide'}:${e.id}`));
+  const publishedSlugs = new Set(all.map((e) => `${e.collection === 'terms' ? 'term' : 'guide'}:${e.id}`));
   return CATEGORIES.flatMap((category) => {
-    // Le guide vengono prima dei termini; all'interno, dal più recente.
+    // Guides first, then terms; newest first within each group.
     const items = all
       .filter((e) => e.data.category === category.slug)
-      .sort((a, b) => (a.collection === b.collection ? 0 : a.collection === 'guide' ? -1 : 1));
+      .sort((a, b) => (a.collection === b.collection ? 0 : a.collection === 'guides' ? -1 : 1));
     const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
     return Array.from({ length: totalPages }, (_, i) => ({
       category,

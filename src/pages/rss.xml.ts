@@ -8,7 +8,7 @@ import { url } from '@/lib/url';
 export async function GET(context: APIContext) {
   const items = await getAllContent();
   return rss({
-    title: `${SITE.name} — educazione finanziaria`,
+    title: `${SITE.name} — financial education`,
     description: SITE.description,
     site: new URL(url('/'), context.site).toString(),
     items: items.map((e) => ({
@@ -19,7 +19,7 @@ export async function GET(context: APIContext) {
       categories: [entryTypeLabel(e), getCategory(e.data.category).name],
       author: SITE.author.name,
     })),
-    customData: `<language>it-it</language>`,
+    customData: `<language>en-us</language>`,
     trailingSlash: true,
   });
 }

@@ -1,19 +1,27 @@
 ---
+/**
+ * Breadcrumb trail.
+ * - variant "default": "Home › Section › Page" (institutional pages);
+ * - variant "topic": uppercase topic trail above article headlines
+ *   ("INVESTING › VALUATION & RATIOS"), without the current page.
+ */
 import type { Crumb } from '@/lib/schema';
 import { url } from '@/lib/url';
 
 interface Props {
   crumbs: Crumb[];
+  showCurrent?: boolean;
+  variant?: 'default' | 'topic';
 }
-const { crumbs } = Astro.props;
+const { crumbs, showCurrent = true, variant = 'default' } = Astro.props;
 ---
 
-<nav class="breadcrumb" aria-label="Percorso di navigazione">
+<nav class:list={['breadcrumb', `breadcrumb--${variant}`]} aria-label="Breadcrumb">
   <ol>
     {
       crumbs.map((c, i) => (
         <li>
-          {i < crumbs.length - 1 ? (
+          {i < crumbs.length - 1 || !showCurrent ? (
             <a href={url(c.path)}>{c.name}</a>
           ) : (
             <span aria-current="page">{c.name}</span>
@@ -62,5 +70,14 @@ const { crumbs } = Astro.props;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+  .breadcrumb--topic ol {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .breadcrumb--topic a {
+    color: var(--color-bordeaux-700);
   }
 </style>

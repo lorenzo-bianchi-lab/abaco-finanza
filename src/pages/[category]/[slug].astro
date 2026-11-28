@@ -5,7 +5,7 @@ import { getGuides } from '@/lib/content';
 export async function getStaticPaths() {
   const guides = await getGuides();
   return guides.map((entry) => ({
-    params: { categoria: entry.data.category, slug: entry.id },
+    params: { category: entry.data.category, slug: entry.id },
     props: { entry },
   }));
 }

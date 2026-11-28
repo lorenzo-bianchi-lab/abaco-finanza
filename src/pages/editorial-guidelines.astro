@@ -1,0 +1,73 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { SITE } from '@/site.config';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Editorial Guidelines"
+  description="How Abaco content is made: editorial process, use of AI, sourcing criteria, corrections policy and editorial independence."
+  path="/editorial-guidelines/"
+  eyebrow="Transparency"
+  lead="The rules we follow to write, verify and update every article. They apply to every page on the site."
+  updatedAt={new Date('2026-11-28')}
+>
+  <h2>1. Our Editorial Process</h2>
+  <ol>
+    <li><strong>Choosing topics.</strong> Topics follow a public editorial plan that prioritizes fundamental concepts and the most common questions, with a European perspective.</li>
+    <li><strong>Research.</strong> Facts, rules and data are checked against primary sources (see section 3).</li>
+    <li><strong>Writing.</strong> Every article follows a consistent structure: definition, key takeaways, how it works, examples, pros and cons, FAQs, the bottom line and sources.</li>
+    <li><strong>Checking the math.</strong> Worked examples are recalculated with a script before publication, and their assumptions (constant rates, no fees or taxes) are always stated.</li>
+    <li><strong>Review and publication.</strong> The author reviews and approves every article. Each page shows its publication date and, when changed, its update date.</li>
+  </ol>
+
+  <h2>2. How We Use Artificial Intelligence</h2>
+  <p>
+    We use generative AI tools to help with research, drafting and editing, and to build the site. We treat them as
+    assistants, not authors: every article is reviewed by the author, who is responsible for it, and must meet the same
+    rules on sources, data and verification as a text written entirely by hand. We never publish data, quotes or
+    references that have not been verified against a primary source.
+  </p>
+
+  <h2>3. Sourcing Standards</h2>
+  <ul>
+    <li>We cite <strong>primary sources only</strong>: central banks and supervisors (European Central Bank, Bank of Italy, Consob, ESMA, COVIP), statistical offices (Eurostat, Istat), public administrations, official legal texts, market operators and international organizations.</li>
+    <li>We do not use blogs, forums, encyclopedias or promotional material from sellers of the products we discuss as sources.</li>
+    <li>Each source lists the institution, the document title, a link and the date we consulted it. When a source is not in English, we say so.</li>
+    <li>We do not reproduce or paraphrase our sources: we use them to verify facts, then write in our own words.</li>
+  </ul>
+
+  <h2>4. Time-Sensitive Data</h2>
+  <p>
+    Tax rates, interest rates, thresholds and legal limits change. We always date them (“as of November 2026”) and,
+    where possible, explain the mechanism rather than a single number. If a figure has not yet completed editorial
+    verification, the page shows a “Fact check in progress” notice.
+  </p>
+
+  <h2>5. Corrections Policy</h2>
+  <p>
+    Mistakes can happen; leaving them uncorrected cannot. You can report an error through the
+    <a href={url('/contact/')}>contact page</a> or by opening a public issue on
+    <a href={SITE.issuesUrl} rel="noopener">GitHub</a>. We review every report and, when it is valid, we:
+  </p>
+  <ul>
+    <li>correct the text and update the page’s update date;</li>
+    <li>add a note at the end of the page describing any substantive correction (a figure, a calculation, a rule);</li>
+    <li>record the change in the project’s public history.</li>
+  </ul>
+
+  <h2>6. Independence</h2>
+  <ul>
+    <li>Abaco carries no advertising, sponsored content or affiliate links, and receives no payments from banks, brokers or issuers.</li>
+    <li>We do not recommend specific securities, funds, products, banks or platforms. When we need examples, we use fictional companies.</li>
+    <li>Worked examples are illustrative: they are neither forecasts nor promises of returns.</li>
+    <li>Any conflict of interest of the author on a topic would be disclosed on the page concerned.</li>
+  </ul>
+
+  <h2>7. Style and Accessibility</h2>
+  <p>
+    We write for readers without a finance background: short sentences, technical terms explained on first use and
+    concrete examples. The site is designed to meet WCAG 2.1 Level AA (see our
+    <a href={url('/accessibility/')}>accessibility statement</a>).
+  </p>
+</PageLayout>

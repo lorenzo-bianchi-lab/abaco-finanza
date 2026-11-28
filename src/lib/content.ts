@@ -2,11 +2,11 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { countWords, initialOf, readingTime } from './format';
 import { guidePath, termPath } from './url';
 
-export type TermEntry = CollectionEntry<'termini'>;
-export type GuideEntry = CollectionEntry<'guide'>;
+export type TermEntry = CollectionEntry<'terms'>;
+export type GuideEntry = CollectionEntry<'guides'>;
 export type AnyEntry = TermEntry | GuideEntry;
 
-/** Nasconde le bozze in produzione, le mostra in sviluppo. */
+/** Hides drafts in production, shows them in development. */
 const isVisible = ({ data }: { data: { draft: boolean } }) =>
   import.meta.env.PROD ? !data.draft : true;
 
@@ -15,12 +15,12 @@ const byDateDesc = (a: AnyEntry, b: AnyEntry) =>
   (a.data.updatedAt ?? a.data.publishedAt).getTime();
 
 export async function getTerms(): Promise<TermEntry[]> {
-  const terms = await getCollection('termini', isVisible);
-  return terms.sort((a, b) => a.data.title.localeCompare(b.data.title, 'it'));
+  const terms = await getCollection('terms', isVisible);
+  return terms.sort((a, b) => a.data.title.localeCompare(b.data.title, 'en'));
 }
 
 export async function getGuides(): Promise<GuideEntry[]> {
-  const guides = await getCollection('guide', isVisible);
+  const guides = await getCollection('guides', isVisible);
   return guides.sort(byDateDesc);
 }
 
@@ -30,7 +30,7 @@ export async function getAllContent(): Promise<AnyEntry[]> {
 }
 
 export function entryPath(entry: AnyEntry): string {
-  return entry.collection === 'termini'
+  return entry.collection === 'terms'
     ? termPath(entry.id)
     : guidePath(entry.data.category, entry.id);
 }
@@ -40,10 +40,10 @@ export function entryReadingTime(entry: AnyEntry): number {
 }
 
 export function entryTypeLabel(entry: AnyEntry): string {
-  return entry.collection === 'termini' ? 'Dizionario' : 'Guida';
+  return entry.collection === 'terms' ? 'Dictionary' : 'Guide';
 }
 
-/** Raggruppa i termini per iniziale (A-Z). */
+/** Groups terms by initial letter (A-Z). */
 export function groupByLetter(terms: TermEntry[]): Map<string, TermEntry[]> {
   const map = new Map<string, TermEntry[]>();
   for (const t of terms) {
@@ -54,7 +54,7 @@ export function groupByLetter(terms: TermEntry[]): Map<string, TermEntry[]> {
   return map;
 }
 
-/** Risolve gli slug di relatedTerms; ignora (e segnala) quelli non pubblicati. */
+/** Resolves relatedTerms slugs; skips (and logs) unpublished ones. */
 export async function resolveRelatedTerms(slugs: string[], selfId?: string): Promise<TermEntry[]> {
   const terms = await getTerms();
   const found: TermEntry[] = [];
@@ -62,12 +62,12 @@ export async function resolveRelatedTerms(slugs: string[], selfId?: string): Pro
     if (slug === selfId) continue;
     const t = terms.find((x) => x.id === slug);
     if (t) found.push(t);
-    else if (import.meta.env.DEV) console.warn(`[relatedTerms] termine non ancora pubblicato: ${slug}`);
+    else if (import.meta.env.DEV) console.warn(`[relatedTerms] term not published yet: ${slug}`);
   }
   return found;
 }
 
-/** Articoli correlati: stessa categoria o tag in comune, esclusa la pagina corrente. */
+/** Related articles: same category or shared tags, excluding the current page. */
 export async function getRelatedContent(entry: AnyEntry, limit = 3): Promise<AnyEntry[]> {
   const all = await getAllContent();
   const tags = new Set(entry.data.tags);
@@ -77,7 +77,7 @@ export async function getRelatedContent(entry: AnyEntry, limit = 3): Promise<Any
       let score = 0;
       if (e.data.category === entry.data.category) score += 2;
       score += e.data.tags.filter((t) => tags.has(t)).length;
-      if (e.collection === 'guide') score += 0.5;
+      if (e.collection === 'guides') score += 0.5;
       return { e, score };
     })
     .filter((x) => x.score > 0)

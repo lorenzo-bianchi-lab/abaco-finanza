@@ -1,7 +1,8 @@
 ---
 /**
- * Testata grafica delle card: motivo geometrico SVG originale generato dallo
- * slug (deterministico) + icona della categoria. Nessuna immagine esterna.
+ * Card / hero illustration: an original geometric SVG motif generated from the
+ * slug (deterministic) in the category's art palette, plus the category icon.
+ * Purely decorative: no external images.
  */
 import CategoryIcon from '@/components/ui/CategoryIcon.astro';
 
@@ -9,9 +10,22 @@ interface Props {
   category: string;
   seed: string;
   kind: 'term' | 'guide';
-  size?: 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'hero';
 }
 const { category, seed, kind, size = 'md' } = Astro.props;
+
+// Decorative art palettes per category (background, shapes, accent).
+const ART: Record<string, [string, string, string]> = {
+  investing: ['#f5e3e8', '#e9c3cd', '#7a1f3d'],
+  'personal-finance': ['#f6ead0', '#e2c48a', '#7d5614'],
+  economy: ['#e6edf0', '#bccbd2', '#364a53'],
+  markets: ['#ece9f3', '#cbc3de', '#4b3d6e'],
+  banking: ['#e9eef0', '#c4d0d6', '#2f4550'],
+  crypto: ['#f1e6ef', '#d9bfd4', '#6a2d5e'],
+  taxes: ['#f3efe6', '#ddd2b9', '#6b5528'],
+  'corporate-finance': ['#ecebe8', '#cfcbc3', '#3f3a35'],
+};
+const [bg, shape, accent] = ART[category] ?? ART.investing;
 
 let h = 0;
 for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -19,21 +33,35 @@ const rand = () => {
   h = (h * 1103515245 + 12345) >>> 0;
   return (h % 1000) / 1000;
 };
-// Barre "a grafico" stilizzate e grani di abaco: decorazione astratta.
-const bars = Array.from({ length: 9 }, (_, i) => ({ x: 14 + i * 34, hgt: 26 + Math.round(rand() * 70) }));
-const beads = Array.from({ length: 4 }, (_, i) => ({ cx: 40 + i * 70 + Math.round(rand() * 40), r: 4 + Math.round(rand() * 3) }));
-const palette = kind === 'term' ? { bg: '#f6ead0', bar: '#e2c48a', bead: '#7a1f3d' } : { bg: '#f5e3e8', bar: '#e9c3cd', bead: '#b7832f' };
+const bars = Array.from({ length: 11 }, (_, i) => ({ x: 8 + i * 29, hgt: 20 + Math.round(rand() * 80) }));
+const pts = Array.from({ length: 8 }, (_, i) => [20 + i * 40, 30 + Math.round(rand() * 45)]);
+const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ');
+const circle = { cx: 230 + Math.round(rand() * 70), cy: 20 + Math.round(rand() * 20), r: 34 + Math.round(rand() * 16) };
+const variant = kind === 'term' ? 'bars' : 'line';
 ---
 
 <div class:list={['thumb', `thumb--${size}`]} aria-hidden="true">
   <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" class="thumb-art">
-    <rect width="320" height="120" fill={palette.bg}></rect>
-    {bars.map((b) => <rect x={b.x} y={120 - b.hgt} width="20" height={b.hgt} rx="3" fill={palette.bar} />)}
-    <line x1="0" y1="42" x2="320" y2="42" stroke={palette.bead} stroke-opacity="0.25" stroke-width="1.5"></line>
-    {beads.map((b) => <circle cx={b.cx} cy={42} r={b.r} fill={palette.bead} fill-opacity="0.8" />)}
+    <rect width="320" height="120" fill={bg}></rect>
+    <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={shape} opacity="0.7"></circle>
+    {bars.map((b) => <rect x={b.x} y={120 - b.hgt} width="18" height={b.hgt} rx="2" fill={shape} opacity={variant === 'bars' ? 0.95 : 0.45} />)}
+    {
+      variant === 'line' && (
+        <path d={path} fill="none" stroke={accent} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85" />
+      )
+    }
+    {variant === 'line' && pts.map((p) => <circle cx={p[0]} cy={p[1]} r="3" fill={accent} />)}
+    {
+      variant === 'bars' && (
+        <g>
+          <line x1="0" y1="34" x2="320" y2="34" stroke={accent} stroke-opacity="0.3" stroke-width="1.5" />
+          {pts.slice(0, 4).map((p) => <circle cx={p[0] * 0.9 + 20} cy="34" r="5" fill={accent} opacity="0.85" />)}
+        </g>
+      )
+    }
   </svg>
-  <span class="thumb-icon">
-    <CategoryIcon category={category} size={size === 'lg' ? 30 : 22} />
+  <span class="thumb-icon" style={`color:${accent}`}>
+    <CategoryIcon category={category} size={size === 'hero' || size === 'lg' ? 28 : 20} />
   </span>
 </div>
 
@@ -41,32 +69,40 @@ const palette = kind === 'term' ? { bg: '#f6ead0', bar: '#e2c48a', bead: '#7a1f3
   .thumb {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 16 / 9;
     background: var(--color-cream);
   }
-  .thumb--lg {
-    aspect-ratio: 16 / 8;
+  .thumb--hero {
+    aspect-ratio: 21 / 9;
+  }
+  .thumb--sm {
+    aspect-ratio: 4 / 3;
   }
   .thumb-art {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
   }
   .thumb-icon {
     position: absolute;
-    left: 1rem;
-    bottom: 1rem;
+    left: 0.8rem;
+    bottom: 0.8rem;
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.6rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.45rem;
     background: #fff;
-    color: var(--color-bordeaux-700);
     box-shadow: 0 6px 16px -10px rgb(42 13 25 / 0.5);
   }
+  .thumb--sm .thumb-icon {
+    display: none;
+  }
+  .thumb--hero .thumb-icon,
   .thumb--lg .thumb-icon {
-    width: 3.5rem;
-    height: 3.5rem;
+    left: 1.1rem;
+    bottom: 1.1rem;
+    width: 3.2rem;
+    height: 3.2rem;
   }
 </style>

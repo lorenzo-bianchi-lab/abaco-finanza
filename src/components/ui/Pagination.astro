@@ -4,7 +4,7 @@ import { url } from '@/lib/url';
 interface Props {
   current: number;
   total: number;
-  /** Restituisce il percorso della pagina n. */
+  /** Returns the path of page n. */
   pathFor: (n: number) => string;
 }
 const { current, total, pathFor } = Astro.props;
@@ -13,26 +13,26 @@ const pages = Array.from({ length: total }, (_, i) => i + 1);
 
 {
   total > 1 && (
-    <nav class="pagination" aria-label="Paginazione">
+    <nav class="pagination" aria-label="Pagination">
       {current > 1 ? (
         <a class="pg-btn" href={url(pathFor(current - 1))} rel="prev">
-          ← Precedente
+          ← Previous
         </a>
       ) : (
-        <span class="pg-btn is-disabled" aria-hidden="true">← Precedente</span>
+        <span class="pg-btn is-disabled" aria-hidden="true">← Previous</span>
       )}
       <ol>
         {pages.map((n) =>
           n === current ? (
             <li>
               <span class="pg-num is-current" aria-current="page">
-                <span class="sr-only">Pagina </span>
+                <span class="sr-only">Page </span>
                 {n}
               </span>
             </li>
           ) : (
             <li>
-              <a class="pg-num" href={url(pathFor(n))} aria-label={`Pagina ${n}`}>
+              <a class="pg-num" href={url(pathFor(n))} aria-label={`Page ${n}`}>
                 {n}
               </a>
             </li>
@@ -41,10 +41,10 @@ const pages = Array.from({ length: total }, (_, i) => i + 1);
       </ol>
       {current < total ? (
         <a class="pg-btn" href={url(pathFor(current + 1))} rel="next">
-          Successiva →
+          Next →
         </a>
       ) : (
-        <span class="pg-btn is-disabled" aria-hidden="true">Successiva →</span>
+        <span class="pg-btn is-disabled" aria-hidden="true">Next →</span>
       )}
     </nav>
   )
@@ -72,7 +72,7 @@ const pages = Array.from({ length: total }, (_, i) => i + 1);
     min-height: 2.75rem;
     padding: 0 0.8rem;
     border: 1px solid var(--color-line);
-    border-radius: 999px;
+    border-radius: 0.375rem;
     color: var(--color-ink);
     text-decoration: none;
     font-weight: 600;

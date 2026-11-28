@@ -1,7 +1,7 @@
 /**
- * Tassonomia editoriale. Lo slug della categoria è anche il primo segmento
- * dell'URL delle guide: /[categoria]/[slug]/.
- * Le icone sono tracciati SVG originali (viewBox 0 0 24 24, stroke).
+ * Editorial taxonomy. The category slug is also the first URL segment of
+ * guides: /[category]/[slug]/.
+ * Icons are original SVG paths (viewBox 0 0 24 24, stroke).
  */
 export interface Subcategory {
   slug: string;
@@ -11,6 +11,7 @@ export interface Subcategory {
 export interface Category {
   slug: string;
   name: string;
+  /** Short label for the navigation bar. */
   short: string;
   description: string;
   icon: string;
@@ -19,114 +20,114 @@ export interface Category {
 
 export const CATEGORIES = [
   {
-    slug: 'investimenti',
-    name: 'Investimenti',
-    short: 'Investimenti',
+    slug: 'investing',
+    name: 'Investing',
+    short: 'Investing',
     description:
-      'Azioni, obbligazioni, fondi ed ETF: come funzionano gli strumenti, come si valutano e come si costruisce un portafoglio.',
+      'Stocks, bonds, funds and ETFs: how investment products work, how to value them and how to build a diversified portfolio.',
     icon: 'M4 19h16M6 16V10m4 6V6m4 10v-4m4 4V8',
     subcategories: [
-      { slug: 'azioni', name: 'Azioni' },
-      { slug: 'obbligazioni', name: 'Obbligazioni' },
-      { slug: 'fondi-ed-etf', name: 'Fondi ed ETF' },
-      { slug: 'portafoglio', name: 'Gestione del portafoglio' },
-      { slug: 'valutazione', name: 'Valutazione e indicatori' },
+      { slug: 'stocks', name: 'Stocks' },
+      { slug: 'bonds', name: 'Bonds' },
+      { slug: 'funds-and-etfs', name: 'Funds & ETFs' },
+      { slug: 'portfolio', name: 'Portfolio Management' },
+      { slug: 'valuation', name: 'Valuation & Ratios' },
     ],
   },
   {
-    slug: 'finanza-personale',
-    name: 'Finanza personale',
-    short: 'Finanza personale',
+    slug: 'personal-finance',
+    name: 'Personal Finance',
+    short: 'Personal Finance',
     description:
-      'Budget, risparmio, debiti, previdenza e assicurazioni: gli strumenti per gestire con consapevolezza le finanze di tutti i giorni.',
+      'Budgeting, saving, debt, retirement and insurance: practical tools to manage your everyday finances with confidence.',
     icon: 'M4 9h16v10H4zM8 9V6a4 4 0 0 1 8 0v3m-4 4v3',
     subcategories: [
-      { slug: 'risparmio', name: 'Risparmio e budget' },
-      { slug: 'previdenza', name: 'Previdenza e pensioni' },
-      { slug: 'credito', name: 'Prestiti e mutui' },
-      { slug: 'assicurazioni', name: 'Assicurazioni' },
+      { slug: 'saving', name: 'Saving & Budgeting' },
+      { slug: 'retirement', name: 'Retirement' },
+      { slug: 'credit', name: 'Loans & Mortgages' },
+      { slug: 'insurance', name: 'Insurance' },
     ],
   },
   {
-    slug: 'economia',
-    name: 'Economia',
-    short: 'Economia',
+    slug: 'economy',
+    name: 'Economy',
+    short: 'Economy',
     description:
-      'Inflazione, PIL, politica monetaria e fiscale: i concetti per leggere le notizie economiche e capire il ciclo.',
+      'Inflation, GDP, monetary and fiscal policy: the concepts you need to follow economic news and understand the business cycle.',
     icon: 'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0m9-9v18M3.6 9h16.8M3.6 15h16.8',
     subcategories: [
-      { slug: 'macroeconomia', name: 'Macroeconomia' },
-      { slug: 'politica-monetaria', name: 'Politica monetaria' },
-      { slug: 'politica-fiscale', name: 'Finanza pubblica' },
-      { slug: 'indicatori', name: 'Indicatori economici' },
+      { slug: 'macroeconomics', name: 'Macroeconomics' },
+      { slug: 'monetary-policy', name: 'Monetary Policy' },
+      { slug: 'fiscal-policy', name: 'Fiscal Policy' },
+      { slug: 'indicators', name: 'Economic Indicators' },
     ],
   },
   {
-    slug: 'mercati-e-trading',
-    name: 'Mercati e trading',
-    short: 'Mercati',
+    slug: 'markets',
+    name: 'Markets & Trading',
+    short: 'Markets',
     description:
-      'Come funzionano borse, indici, ordini e derivati, e quali rischi comporta l’operatività sui mercati.',
+      'How exchanges, indexes, orders and derivatives work, and the risks that come with trading in financial markets.',
     icon: 'M3 17l5-5 4 4 8-8m0 0h-5m5 0v5',
     subcategories: [
-      { slug: 'borsa', name: 'Borsa e indici' },
-      { slug: 'ordini', name: 'Ordini e operatività' },
-      { slug: 'derivati', name: 'Derivati' },
-      { slug: 'analisi', name: 'Analisi dei mercati' },
+      { slug: 'stock-markets', name: 'Exchanges & Indexes' },
+      { slug: 'orders', name: 'Orders & Execution' },
+      { slug: 'derivatives', name: 'Derivatives' },
+      { slug: 'analysis', name: 'Market Analysis' },
     ],
   },
   {
-    slug: 'banca-e-pagamenti',
-    name: 'Banca e pagamenti',
-    short: 'Banca',
+    slug: 'banking',
+    name: 'Banking & Payments',
+    short: 'Banking',
     description:
-      'Conti, carte, bonifici, tassi e tutele per i clienti bancari: come funziona il sistema dei pagamenti.',
+      'Accounts, cards, transfers, interest rates and consumer protection: how banks and the payment system work.',
     icon: 'M3 10l9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18',
     subcategories: [
-      { slug: 'conti-e-carte', name: 'Conti e carte' },
-      { slug: 'pagamenti', name: 'Pagamenti' },
-      { slug: 'tassi', name: 'Tassi e costi' },
-      { slug: 'tutele', name: 'Tutele del cliente' },
+      { slug: 'accounts-and-cards', name: 'Accounts & Cards' },
+      { slug: 'payments', name: 'Payments' },
+      { slug: 'rates-and-fees', name: 'Rates & Fees' },
+      { slug: 'consumer-protection', name: 'Consumer Protection' },
     ],
   },
   {
-    slug: 'criptovalute',
-    name: 'Criptovalute',
-    short: 'Cripto',
+    slug: 'crypto',
+    name: 'Crypto',
+    short: 'Crypto',
     description:
-      'Blockchain, bitcoin, stablecoin e regole europee sulle cripto-attività, con un’attenzione particolare ai rischi.',
+      'Blockchain, bitcoin, stablecoins and the EU rules on crypto-assets, with a clear focus on the risks involved.',
     icon: 'M7 4h10l4 8-4 8H7l-4-8zm2 8h6m-3-3v6',
     subcategories: [
-      { slug: 'fondamenti', name: 'Fondamenti' },
-      { slug: 'stablecoin', name: 'Stablecoin' },
-      { slug: 'regolamentazione', name: 'Regolamentazione' },
+      { slug: 'basics', name: 'Crypto Basics' },
+      { slug: 'stablecoins', name: 'Stablecoins' },
+      { slug: 'regulation', name: 'Regulation' },
     ],
   },
   {
-    slug: 'fisco',
-    name: 'Fisco',
-    short: 'Fisco',
+    slug: 'taxes',
+    name: 'Taxes',
+    short: 'Taxes',
     description:
-      'Tassazione di redditi, rendite finanziarie e immobili in Italia: concetti, adempimenti e scadenze principali.',
+      'How income, investment returns and property are taxed, with a European focus and clear explanations of Italian rules.',
     icon: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5m-5 4h5',
     subcategories: [
-      { slug: 'redditi', name: 'Imposte sui redditi' },
-      { slug: 'investimenti', name: 'Fisco e investimenti' },
-      { slug: 'dichiarazione', name: 'Dichiarazione dei redditi' },
+      { slug: 'income-tax', name: 'Income Tax' },
+      { slug: 'investment-tax', name: 'Investment Taxes' },
+      { slug: 'tax-returns', name: 'Tax Returns' },
     ],
   },
   {
-    slug: 'finanza-aziendale',
-    name: 'Finanza aziendale',
-    short: 'Finanza aziendale',
+    slug: 'corporate-finance',
+    name: 'Corporate Finance',
+    short: 'Corporate Finance',
     description:
-      'Bilancio, indicatori, valutazione d’impresa e struttura del capitale: la finanza vista dal lato delle aziende.',
+      'Financial statements, ratios, company valuation and capital structure: finance seen from the company’s side.',
     icon: 'M4 21V8l8-5 8 5v13M9 21v-6h6v6M9 11h.01M15 11h.01',
     subcategories: [
-      { slug: 'bilancio', name: 'Bilancio' },
-      { slug: 'indici', name: 'Indici di bilancio' },
-      { slug: 'valutazione', name: 'Valutazione d’impresa' },
-      { slug: 'capitale', name: 'Struttura del capitale' },
+      { slug: 'financial-statements', name: 'Financial Statements' },
+      { slug: 'ratios', name: 'Financial Ratios' },
+      { slug: 'valuation', name: 'Company Valuation' },
+      { slug: 'capital-structure', name: 'Capital Structure' },
     ],
   },
 ] as const satisfies readonly Category[];
@@ -137,6 +138,6 @@ export const CATEGORY_SLUGS = CATEGORIES.map((c) => c.slug) as [CategorySlug, ..
 
 export function getCategory(slug: string): Category {
   const cat = CATEGORIES.find((c) => c.slug === slug);
-  if (!cat) throw new Error(`Categoria sconosciuta: ${slug}`);
+  if (!cat) throw new Error(`Unknown category: ${slug}`);
   return cat;
 }

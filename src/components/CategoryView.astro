@@ -1,11 +1,15 @@
 ---
+/**
+ * Category landing page: hero with topic links, latest articles (paginated),
+ * then one section per topic (subcategory) with published and planned articles.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import ArticleCard from '@/components/cards/ArticleCard.astro';
 import CategoryIcon from '@/components/ui/CategoryIcon.astro';
 import Pagination from '@/components/ui/Pagination.astro';
 import type { Category } from '@/data/categories';
-import type { AnyEntry } from '@/lib/content';
+import { entryPath, getAllContent, type AnyEntry } from '@/lib/content';
 import plan from '@/data/content-plan.json';
 import { breadcrumbLd } from '@/lib/schema';
 import { categoryPath, url } from '@/lib/url';
@@ -23,81 +27,130 @@ const path = categoryPath(category.slug, page);
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: category.name, path: categoryPath(category.slug) },
-  ...(page > 1 ? [{ name: `Pagina ${page}`, path }] : []),
+  ...(page > 1 ? [{ name: `Page ${page}`, path }] : []),
 ];
-const planned = plan.items.filter(
-  (i) => i.category === category.slug && !publishedSlugs.has(`${i.type}:${i.slug}`),
-);
-const title = page > 1 ? `${category.name} — pagina ${page}` : category.name;
+const all = (await getAllContent()).filter((e) => e.data.category === category.slug);
+const topics = category.subcategories.map((s) => ({
+  sub: s,
+  items: all.filter((e) => e.data.subcategory === s.slug),
+  planned: plan.items.filter(
+    (i) => i.category === category.slug && i.subcategory === s.slug && !publishedSlugs.has(`${i.type}:${i.slug}`),
+  ),
+}));
+const plannedCount = topics.reduce((n, t) => n + t.planned.length, 0);
+const title = page > 1 ? `${category.name}: Page ${page}` : category.name;
+const [lead, ...rest] = entries;
 ---
 
-<BaseLayout
-  title={title}
-  description={`${category.name}: ${category.description}`.slice(0, 158)}
-  path={path}
-  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
->
+<BaseLayout title={title} description={category.description.slice(0, 158)} path={path} jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
   <div class="cat-hero">
     <div class="container-wide">
       <Breadcrumb crumbs={crumbs} />
       <div class="cat-hero-inner">
-        <span class="cat-hero-icon"><CategoryIcon category={category.slug} size={34} /></span>
+        <span class="cat-hero-icon"><CategoryIcon category={category.slug} size={30} /></span>
         <div>
-          <p class="eyebrow">Argomento</p>
           <h1 class="cat-title">{title}</h1>
           <p class="cat-desc">{category.description}</p>
           <p class="cat-count">
-            {totalCount > 0 ? `${totalCount} ${totalCount === 1 ? 'contenuto pubblicato' : 'contenuti pubblicati'}` : 'Contenuti in preparazione'}
-            {planned.length > 0 && ` · ${planned.length} in programma`}
+            {totalCount > 0 ? `${totalCount} ${totalCount === 1 ? 'article' : 'articles'}` : 'Articles coming soon'}
+            {plannedCount > 0 && ` · ${plannedCount} in the works`}
           </p>
         </div>
       </div>
+      {
+        page === 1 && (
+          <nav class="topic-pills" aria-label={`${category.name} topics`}>
+            <ul>
+              {category.subcategories.map((s) => (
+                <li>
+                  <a href={`#${s.slug}`}>{s.name}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
     </div>
   </div>
 
   <div class="container-wide cat-body">
     {
       entries.length > 0 ? (
-        <section aria-labelledby="tutti">
-          <h2 id="tutti" class="section-title">
-            {page > 1 ? `Tutti i contenuti — pagina ${page}` : 'Tutti i contenuti'}
-          </h2>
-          <div class="cat-grid">
-            {entries.map((e) => (
-              <ArticleCard entry={e} />
-            ))}
+        <section aria-labelledby="latest">
+          <div class="section-rule">
+            <h2 id="latest" class="section-title">
+              {page > 1 ? `Latest in ${category.name}: Page ${page}` : `Latest in ${category.name}`}
+            </h2>
           </div>
+          {page === 1 && lead ? (
+            <div class="lead-grid">
+              <div class="lead-main">
+                <ArticleCard entry={lead} size="lg" />
+              </div>
+              {rest.length > 0 && (
+                <div class="lead-list">
+                  {rest.slice(0, 4).map((e) => (
+                    <ArticleCard entry={e} layout="horizontal" />
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : null}
+          {(page > 1 || rest.length > 4) && (
+            <div class="cat-grid">
+              {(page > 1 ? entries : rest.slice(4)).map((e) => (
+                <ArticleCard entry={e} />
+              ))}
+            </div>
+          )}
           <Pagination current={page} total={totalPages} pathFor={(n) => categoryPath(category.slug, n)} />
         </section>
       ) : (
-        <section class="cat-empty" aria-labelledby="tutti">
-          <h2 id="tutti" class="section-title">
-            Contenuti in preparazione
+        <section class="cat-empty" aria-labelledby="latest">
+          <h2 id="latest" class="section-title">
+            Articles coming soon
           </h2>
           <p>
-            Questa sezione è in costruzione. Nel frattempo puoi esplorare il <a class="link" href={url('/dizionario/')}>dizionario</a> o le <a class="link" href={url('/guide/')}>guide già pubblicate</a>.
+            This section is being written. In the meantime, browse the <a class="link" href={url('/dictionary/')}>financial dictionary</a> or the <a class="link" href={url('/guides/')}>published guides</a>.
           </p>
         </section>
       )
     }
 
     {
-      page === 1 && planned.length > 0 && (
-        <section class="cat-planned" aria-labelledby="in-programma">
-          <h2 id="in-programma" class="section-title">
-            In programma
-          </h2>
-          <p class="planned-note">
-            Gli argomenti che stiamo preparando per questa sezione, dal nostro <a class="link" href={url('/linee-guida-editoriali/')}>piano editoriale</a>.
-          </p>
-          <ul class="planned-list">
-            {planned.map((i) => (
-              <li>
-                <span class="planned-type">{i.type === 'term' ? 'Dizionario' : 'Guida'}</span>
-                <span>{i.title}</span>
-              </li>
+      page === 1 && (
+        <section class="topics" aria-labelledby="explore-topics">
+          <div class="section-rule">
+            <h2 id="explore-topics" class="section-title">
+              Explore {category.name} by Topic
+            </h2>
+          </div>
+          <div class="topics-grid">
+            {topics.map(({ sub, items, planned }) => (
+              <section class="topic" aria-labelledby={sub.slug}>
+                <h3 id={sub.slug} class="topic-title">
+                  {sub.name}
+                </h3>
+                <ul class="topic-list">
+                  {items.map((e) => (
+                    <li>
+                      <a href={url(entryPath(e))}>{e.data.title}</a>
+                    </li>
+                  ))}
+                  {planned.slice(0, 6).map((i) => (
+                    <li class="planned">
+                      <span>{i.title}</span>
+                      <span class="badge">coming soon</span>
+                    </li>
+                  ))}
+                  {items.length === 0 && planned.length === 0 && <li class="planned">More articles coming soon.</li>}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
+          <p class="planned-note">
+            Planned articles come from our public <a class="link" href={url('/editorial-guidelines/')}>editorial plan</a>.
+          </p>
         </section>
       )
     }
@@ -106,32 +159,31 @@ const title = page > 1 ? `${category.name} — pagina ${page}` : category.name;
 
 <style>
   .cat-hero {
-    padding: 1.5rem 0 2.5rem;
-    background: var(--color-cream);
+    padding: 1.5rem 0 2rem;
     border-bottom: 1px solid var(--color-line);
   }
   .cat-hero-inner {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.1rem;
     align-items: flex-start;
-    margin-top: 1.75rem;
-    max-width: 52rem;
+    max-width: 54rem;
+    margin-top: 1.5rem;
   }
   .cat-hero-icon {
     flex: none;
     display: grid;
     place-items: center;
-    width: 4rem;
-    height: 4rem;
-    border-radius: 0.9rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.5rem;
     background: var(--color-bordeaux-700);
     color: #fff;
   }
   .cat-title {
-    margin-top: 0.3rem;
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
   }
   .cat-desc {
     margin-top: 0.6rem;
@@ -140,22 +192,56 @@ const title = page > 1 ? `${category.name} — pagina ${page}` : category.name;
     color: var(--color-ink-soft);
   }
   .cat-count {
-    margin-top: 0.8rem;
+    margin-top: 0.7rem;
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--color-bordeaux-700);
   }
+  .topic-pills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .topic-pills a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.4rem;
+    padding: 0.3rem 0.95rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .topic-pills a:hover {
+    border-color: var(--color-ink);
+    background: var(--color-cream);
+  }
   .cat-body {
     padding-top: 2.5rem;
   }
-  .section-title {
-    font-size: 1.6rem;
-    font-weight: 650;
+  .lead-grid {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .lead-grid {
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.5rem;
+    }
+  }
+  .lead-list {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
   }
   .cat-grid {
     display: grid;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
+    gap: 1.75rem 1.5rem;
+    margin-top: 2rem;
   }
   @media (min-width: 640px) {
     .cat-grid {
@@ -172,42 +258,60 @@ const title = page > 1 ? `${category.name} — pagina ${page}` : category.name;
     max-width: 45rem;
     color: var(--color-ink-soft);
   }
-  .cat-planned {
-    margin-top: 3.5rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--color-line);
+  .topics {
+    margin-top: 4rem;
   }
-  .planned-note {
-    margin-top: 0.5rem;
-    font-size: 0.97rem;
-    color: var(--color-ink-soft);
-  }
-  .planned-list {
+  .topics-grid {
     display: grid;
-    gap: 0.6rem 2rem;
-    margin-top: 1.25rem;
+    gap: 2rem 2.5rem;
+    margin-top: 1.5rem;
   }
   @media (min-width: 768px) {
-    .planned-list {
+    .topics-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  .planned-list li {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.6rem 0;
-    border-bottom: 1px dashed var(--color-line);
-    font-size: 1rem;
-    color: var(--color-ink-soft);
+  .topic-title {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 1.2rem;
+    font-weight: 800;
   }
-  .planned-type {
-    flex: none;
-    min-width: 5.5rem;
-    font-size: 0.72rem;
+  .topic-list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.98rem;
+  }
+  .topic-list a {
+    font-weight: 650;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-bordeaux-200);
+    text-underline-offset: 4px;
+  }
+  .topic-list a:hover {
+    color: var(--color-bordeaux-700);
+    text-decoration-color: currentColor;
+  }
+  .planned {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-ink-faint);
+  }
+  .badge {
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line-strong);
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
+  .planned-note {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
     color: var(--color-ink-faint);
   }
 </style>

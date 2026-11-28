@@ -1,5 +1,5 @@
 /**
- * Generatori di dati strutturati JSON-LD (schema.org).
+ * JSON-LD structured data generators (schema.org).
  */
 import { SITE } from '@/site.config';
 import { absoluteUrl, authorPath } from './url';
@@ -37,7 +37,7 @@ export function websiteLd(site: Site) {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: absoluteUrl('/cerca/', site) + '?q={search_term_string}',
+        urlTemplate: absoluteUrl('/search/', site) + '?q={search_term_string}',
       },
       'query-input': 'required name=search_term_string',
     },
@@ -52,7 +52,7 @@ export function personLd(site: Site) {
     name: SITE.author.name,
     url: absoluteUrl(authorPath(SITE.author.slug), site),
     alumniOf: [
-      { '@type': 'CollegeOrUniversity', name: 'Università Bocconi' },
+      { '@type': 'CollegeOrUniversity', name: 'Bocconi University' },
       { '@type': 'CollegeOrUniversity', name: 'ESCP Business School' },
     ],
   };
@@ -113,8 +113,8 @@ export function definedTermLd(t: { name: string; description: string; path: stri
     ...(t.aka.length ? { alternateName: t.aka } : {}),
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
-      name: `Dizionario di ${SITE.name}`,
-      url: absoluteUrl('/dizionario/', site),
+      name: `${SITE.name} Financial Dictionary`,
+      url: absoluteUrl('/dictionary/', site),
     },
   };
 }

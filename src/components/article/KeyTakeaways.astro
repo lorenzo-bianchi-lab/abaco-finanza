@@ -1,21 +1,18 @@
 ---
 /**
- * "Punti chiave": riquadro con 3-5 punti. Nei file MDX si usa così,
- * subito dopo la sezione "Che cos'è":
+ * "Key Takeaways" box with 3-5 bullet points. In MDX files, place it right
+ * after the "What Is ...?" section:
  *   <KeyTakeaways items={frontmatter.keyTakeaways} />
  */
 interface Props {
   items: readonly string[];
   title?: string;
 }
-const { items, title = 'Punti chiave' } = Astro.props;
+const { items, title = 'Key Takeaways' } = Astro.props;
 ---
 
-<aside class="key-takeaways not-prose" aria-labelledby="punti-chiave">
-  <h2 id="punti-chiave" class="kt-title">
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
-    {title}
-  </h2>
+<aside class="key-takeaways" aria-labelledby="key-takeaways">
+  <h2 id="key-takeaways" class="kt-title">{title}</h2>
   <ul>
     {items.map((item) => <li>{item}</li>)}
   </ul>
@@ -24,31 +21,25 @@ const { items, title = 'Punti chiave' } = Astro.props;
 <style>
   .key-takeaways {
     margin: 2rem 0;
-    padding: 1.5rem 1.5rem 1.25rem;
-    background: var(--color-cream);
-    border: 1px solid var(--color-line);
-    border-top: 4px solid var(--color-bordeaux-700);
+    padding: 1.5rem 1.75rem 1.4rem;
+    background: var(--color-bordeaux-50);
     border-radius: 0.5rem;
   }
   .kt-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.75rem;
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-bordeaux-700);
+    margin: 0 0 0.6rem !important;
+    font-size: 1.3rem !important;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
   }
   ul {
-    margin: 0;
+    margin: 0 !important;
     padding-left: 1.25rem;
     list-style: disc;
   }
   li {
-    margin: 0.5rem 0;
+    margin: 0.55rem 0 0 !important;
+    font-size: 1.05rem;
     line-height: 1.55;
   }
   li::marker {

@@ -1,0 +1,79 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Privacy Policy"
+  description="How Abaco handles personal data: no trackers, no third-party cookies and no forms that collect data."
+  path="/privacy-policy/"
+  eyebrow="Legal"
+  lead="Abaco is designed to collect as little as possible: no trackers, no third-party cookies, no forms that collect data."
+  updatedAt={new Date('2026-11-28')}
+  draftLegal
+>
+  <h2>1. Data Controller</h2>
+  <p>
+    Controller: [TO BE COMPLETED: full name or legal name]<br />
+    Address: [TO BE COMPLETED]<br />
+    Privacy contact email: [TO BE COMPLETED]
+  </p>
+
+  <h2>2. What Data We Process</h2>
+  <h3>Browsing data</h3>
+  <p>
+    The site is hosted on GitHub Pages, a service of GitHub, Inc. As stated in the
+    <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Pages documentation</a>,
+    when a page is visited, the visitor’s IP address is logged and stored by GitHub for security purposes. The owner of
+    Abaco has no access to these logs and does not use them. For details, see the
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>.
+  </p>
+  <h3>Data you send us</h3>
+  <p>
+    If you email the editorial team, we will process your address and the content of your message only to reply and to
+    handle your report. If you open a public issue on GitHub, the data you publish is processed by GitHub under its own
+    privacy statement and is publicly visible.
+  </p>
+  <h3>What we don’t collect</h3>
+  <ul>
+    <li>No analytics and no tracking pixels.</li>
+    <li>No cookies, first-party or third-party (see the <a href={url('/cookie-policy/')}>cookie policy</a>).</li>
+    <li>No forms that send data: the newsletter box is only a visual preview and transmits nothing.</li>
+    <li>Fonts are hosted on the site itself: your browser does not contact external services to load them.</li>
+    <li>Site search runs in your browser: your queries are not sent to external servers.</li>
+  </ul>
+
+  <h2>3. Purposes and Legal Basis</h2>
+  <p>
+    Replying to requests sent by email (legal basis: steps taken at the request of the data subject and legitimate
+    interest in handling reports). [TO BE COMPLETED: legal bases and retention periods to be checked with a qualified
+    professional.]
+  </p>
+
+  <h2>4. Retention</h2>
+  <p>
+    Emails are kept for as long as needed to handle the request, and in any case no longer than [TO BE COMPLETED:
+    period].
+  </p>
+
+  <h2>5. Transfers Outside the European Union</h2>
+  <p>
+    GitHub, Inc. is based in the United States. [TO BE COMPLETED: safeguards applicable to the transfer of browsing data,
+    to be checked with a qualified professional.]
+  </p>
+
+  <h2>6. Your Rights</h2>
+  <p>
+    Under Articles 15 to 22 of Regulation (EU) 2016/679 (GDPR), you may request access to your data, rectification,
+    erasure and restriction of processing, and you may object to processing, by writing to the address in section 1. You
+    also have the right to lodge a complaint with the Italian Data Protection Authority
+    (<a href="https://www.garanteprivacy.it/" rel="noopener">Garante per la protezione dei dati personali</a>) or with the
+    supervisory authority of your country of residence.
+  </p>
+
+  <h2>7. Changes</h2>
+  <p>
+    This policy may be updated, for example when the newsletter launches. The date of the last update is shown at the
+    top.
+  </p>
+</PageLayout>

@@ -3,37 +3,30 @@ interface Props {
   text: string;
 }
 const { text } = Astro.props;
-const paragraphs = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const paragraphs = text
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
 ---
 
-<section class="bottom-line" aria-labelledby="in-sintesi">
-  <h2 id="in-sintesi">In sintesi</h2>
+<section class="bottom-line" aria-labelledby="the-bottom-line">
+  <h2 id="the-bottom-line">The Bottom Line</h2>
   {paragraphs.map((p) => <p>{p}</p>)}
 </section>
 
 <style>
   .bottom-line {
     margin-top: 3rem;
-    padding: 1.75rem 1.75rem 1.5rem;
-    border-radius: 0.6rem;
-    background: var(--color-bordeaux-950);
-    color: #f3e9ec;
   }
   h2 {
-    color: #fff;
-    font-size: 1.6rem;
-    font-weight: 650;
-  }
-  h2::after {
-    content: '';
-    display: block;
-    width: 3rem;
-    height: 3px;
-    margin-top: 0.6rem;
-    background: var(--color-brass-300);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
   p {
-    margin-top: 1rem;
-    line-height: 1.65;
+    margin-top: 0.9rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: #262223;
   }
 </style>

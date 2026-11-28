@@ -1,0 +1,34 @@
+---
+/**
+ * Article lead image: an original, deterministic SVG illustration generated
+ * from the article slug and category (no stock photos, no third-party art).
+ */
+import CardThumb from '@/components/cards/CardThumb.astro';
+
+interface Props {
+  category: string;
+  seed: string;
+  kind: 'term' | 'guide';
+  title: string;
+}
+const { category, seed, kind, title } = Astro.props;
+---
+
+<figure class="hero">
+  <CardThumb category={category} seed={seed} kind={kind} size="hero" />
+  <figcaption>Illustration: Abaco · {title}</figcaption>
+</figure>
+
+<style>
+  .hero {
+    margin: 1.75rem 0 0;
+  }
+  .hero :global(.thumb) {
+    border-radius: 0.5rem;
+  }
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--color-ink-faint);
+  }
+</style>

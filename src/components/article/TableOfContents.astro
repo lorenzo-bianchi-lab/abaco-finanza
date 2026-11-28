@@ -1,8 +1,8 @@
 ---
 /**
- * Indice della pagina: sticky nella colonna laterale su desktop,
- * pannello richiudibile (<details>) su mobile. Nessun JS necessario;
- * un piccolo script evidenzia la sezione corrente.
+ * Table of contents: sticky in the right rail on desktop, collapsible
+ * (<details>) on mobile. Works without JS; a small script highlights the
+ * current section.
  */
 export interface TocItem {
   slug: string;
@@ -20,12 +20,12 @@ const { items, variant } = Astro.props;
   variant === 'mobile' ? (
     <details class="toc-mobile">
       <summary>
-        <span>In questa pagina</span>
+        <span>Table of Contents</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M6 9l6 6 6-6" />
         </svg>
       </summary>
-      <nav aria-label="Indice della pagina">
+      <nav aria-label="Table of contents">
         <ol>
           {items.map((h) => (
             <li class={h.depth > 2 ? 'sub' : ''}>
@@ -36,8 +36,8 @@ const { items, variant } = Astro.props;
       </nav>
     </details>
   ) : (
-    <nav class="toc-sidebar" aria-label="Indice della pagina" data-toc>
-      <p class="toc-title">In questa pagina</p>
+    <nav class="toc-sidebar" aria-label="Table of contents" data-toc>
+      <p class="toc-title">Table of Contents</p>
       <ol>
         {items.map((h) => (
           <li class={h.depth > 2 ? 'sub' : ''}>
@@ -76,8 +76,8 @@ const { items, variant } = Astro.props;
 <style>
   .toc-sidebar {
     position: sticky;
-    top: 5.5rem;
-    max-height: calc(100vh - 7rem);
+    top: 8.5rem;
+    max-height: calc(100vh - 10rem);
     overflow-y: auto;
     padding-left: 1rem;
     border-left: 1px solid var(--color-line);
@@ -85,11 +85,9 @@ const { items, variant } = Astro.props;
   }
   .toc-title {
     margin-bottom: 0.6rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-ink-faint);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-ink);
   }
   .toc-sidebar li + li,
   .toc-mobile li + li {
@@ -124,9 +122,8 @@ const { items, variant } = Astro.props;
   }
   .toc-mobile {
     margin: 1.5rem 0 0;
-    border: 1px solid var(--color-line);
-    border-radius: 0.5rem;
-    background: var(--color-cream);
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
     font-size: 0.95rem;
   }
   .toc-mobile summary {
@@ -134,8 +131,8 @@ const { items, variant } = Astro.props;
     align-items: center;
     justify-content: space-between;
     min-height: 3rem;
-    padding: 0.6rem 1rem;
-    font-weight: 600;
+    padding: 0.6rem 0;
+    font-weight: 800;
     cursor: pointer;
     list-style: none;
   }
@@ -146,6 +143,6 @@ const { items, variant } = Astro.props;
     transform: rotate(180deg);
   }
   .toc-mobile nav {
-    padding: 0 1rem 1rem 1.5rem;
+    padding: 0 0 1rem 0.5rem;
   }
 </style>

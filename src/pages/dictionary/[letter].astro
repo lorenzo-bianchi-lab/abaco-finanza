@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   const dict = await buildDictionary();
   const available = [...dict.keys()];
   return [...dict.values()].map((group) => ({
-    params: { lettera: group.letter.toLowerCase() },
+    params: { letter: group.letter.toLowerCase() },
     props: { group, available },
   }));
 }
@@ -25,17 +25,17 @@ const L = group.letter;
 const path = letterPath(L);
 const crumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Dizionario', path: '/dizionario/' },
+  { name: 'Dictionary', path: '/dictionary/' },
   { name: L, path },
 ];
 const sample = group.terms.slice(0, 3).map((t) => t.data.title).join(', ');
 const description = group.terms.length
-  ? `Termini di finanza che iniziano con la lettera ${L}${sample ? `: ${sample}` : ''}. Definizioni, esempi e formule.`.slice(0, 158)
-  : `Voci del dizionario finanziario di Abaco che iniziano con la lettera ${L}: in preparazione.`;
+  ? `Financial terms beginning with ${L}${sample ? `: ${sample}` : ''}. Definitions, examples and formulas.`.slice(0, 158)
+  : `Financial dictionary terms beginning with ${L}: coming soon to Abaco.`;
 ---
 
 <BaseLayout
-  title={`Dizionario: lettera ${L}`}
+  title={`Terms Beginning With ${L}`}
   description={description}
   path={path}
   noindex={group.terms.length === 0}
@@ -44,51 +44,41 @@ const description = group.terms.length
   <div class="dict-hero">
     <div class="container-wide">
       <Breadcrumb crumbs={crumbs} />
-      <p class="eyebrow letter-eyebrow">Dizionario A-Z</p>
-      <h1 class="letter-title">Termini con la lettera <span>{L}</span></h1>
+      <h1 class="letter-title">Terms Beginning With <span>{L}</span></h1>
       <LetterNav available={new Set(available)} current={L} />
     </div>
   </div>
-  <div class="container-wide letter-body">
-    {
-      group.terms.length === 0 && (
-        <p class="letter-empty">
-          Nessuna voce ancora pubblicata per questa lettera. Torna al <a class="link" href={url('/dizionario/')}>dizionario completo</a>.
-        </p>
-      )
-    }
-    <LetterGroupList group={group} />
+  <div class="container-wide">
+    <div class="letter-body">
+      {
+        group.terms.length === 0 && (
+          <p class="letter-empty">
+            No terms published for this letter yet. Go back to the <a class="link" href={url('/dictionary/')}>full dictionary</a>.
+          </p>
+        )
+      }
+      <LetterGroupList group={group} />
+    </div>
   </div>
 </BaseLayout>
 
 <style>
   .dict-hero {
     padding: 1.5rem 0 2rem;
-    background: var(--color-cream);
     border-bottom: 1px solid var(--color-line);
   }
-  .letter-eyebrow {
-    margin-top: 1.75rem;
-  }
   .letter-title {
-    margin: 0.4rem 0 1.5rem;
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-    font-weight: 650;
+    margin: 1.5rem 0;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
   .letter-title span {
     color: var(--color-bordeaux-700);
   }
   .letter-body {
     max-width: 52rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding-top: 2rem;
-  }
-  @media (min-width: 640px) {
-    .letter-body {
-      margin-left: 0;
-      max-width: 52rem;
-    }
+    padding-top: 1.5rem;
   }
   .letter-empty {
     margin-bottom: 1rem;

@@ -11,33 +11,34 @@ const guides = await getGuides();
 const groups = CATEGORIES.map((c) => ({ c, items: guides.filter((g) => g.data.category === c.slug) })).filter((g) => g.items.length);
 const crumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Guide', path: '/guide/' },
+  { name: 'Guides', path: '/guides/' },
 ];
 ---
 
 <BaseLayout
-  title="Tutte le guide"
-  description="Le guide di Abaco: approfondimenti pratici su investimenti, finanza personale, economia e bilanci, con esempi numerici e fonti ufficiali."
-  path="/guide/"
+  title="All Guides"
+  description="Abaco guides: step-by-step explainers on investing, personal finance, the economy and financial statements, with worked examples and official sources."
+  path="/guides/"
   jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
 >
   <div class="container-wide guides-shell">
     <Breadcrumb crumbs={crumbs} />
     <header class="guides-header">
-      <p class="eyebrow">Guide</p>
-      <h1>Tutte le guide</h1>
+      <h1>All Guides</h1>
       <p class="lead">
-        Approfondimenti passo per passo per capire come funzionano strumenti, mercati e regole.
-        {`${guides.length} ${guides.length === 1 ? 'guida pubblicata' : 'guide pubblicate'}.`}
+        Step-by-step explainers on how financial products, markets and rules work.
+        {`${guides.length} ${guides.length === 1 ? 'guide' : 'guides'} published.`}
       </p>
     </header>
     {
       groups.map(({ c, items }) => (
         <section class="guide-group" aria-labelledby={`g-${c.slug}`}>
-          <div class="group-head">
-            <h2 id={`g-${c.slug}`}>{c.name}</h2>
+          <div class="section-rule">
+            <h2 id={`g-${c.slug}`} class="section-title">
+              {c.name}
+            </h2>
             <a class="link" href={url(categoryPath(c.slug))}>
-              Vai alla sezione →
+              Explore {c.name} →
             </a>
           </div>
           <div class="guide-grid">
@@ -60,39 +61,22 @@ const crumbs = [
     margin-top: 1.5rem;
   }
   h1 {
-    margin-top: 0.4rem;
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-    font-weight: 650;
+    font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
   .lead {
     margin-top: 0.75rem;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     color: var(--color-ink-soft);
   }
   .guide-group {
     margin-top: 3rem;
   }
-  .group-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid var(--color-line);
-  }
-  .group-head h2 {
-    font-size: 1.5rem;
-    font-weight: 650;
-  }
-  .group-head .link {
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
   .guide-grid {
     display: grid;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
+    gap: 1.75rem 1.5rem;
+    margin-top: 1.5rem;
   }
   @media (min-width: 640px) {
     .guide-grid {

@@ -17,7 +17,7 @@ const { category, count } = Astro.props;
   </h3>
   <p class="cat-desc">{category.description}</p>
   <p class="cat-count">
-    {count > 0 ? `${count} ${count === 1 ? 'contenuto' : 'contenuti'}` : 'In preparazione'}
+    {count > 0 ? `${count} ${count === 1 ? 'article' : 'articles'}` : 'Coming soon'}
   </p>
 </article>
 
@@ -29,7 +29,7 @@ const { category, count } = Astro.props;
     height: 100%;
     padding: 1.25rem;
     border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
+    border-radius: 0.5rem;
     background: #fff;
     transition: border-color 0.18s, box-shadow 0.18s;
   }
@@ -48,8 +48,8 @@ const { category, count } = Astro.props;
   }
   .cat-title {
     margin-top: 0.9rem;
-    font-size: 1.2rem;
-    font-weight: 650;
+    font-size: 1.15rem;
+    font-weight: 800;
   }
   .cat-title a {
     color: var(--color-ink);
@@ -66,7 +66,7 @@ const { category, count } = Astro.props;
   .cat-title a:focus-visible::after {
     outline: 3px solid var(--color-bordeaux-700);
     outline-offset: -3px;
-    border-radius: 0.75rem;
+    border-radius: 0.5rem;
   }
   .cat-card:hover .cat-title a {
     color: var(--color-bordeaux-700);

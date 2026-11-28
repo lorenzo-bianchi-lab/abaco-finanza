@@ -1,10 +1,10 @@
 /**
- * Plugin hast per Sätteri (motore Markdown predefinito di Astro 7).
+ * hast plugin for Sätteri (Astro 7's default Markdown engine).
  *
- * Nei contenuti Markdown/MDX i link interni si scrivono a partire dalla radice
- * del sito (es. "/termini/etf/"). In produzione il sito vive sotto un
- * sottopercorso (base, es. "/abaco-finanza"): qui aggiungiamo il prefisso a
- * tutti gli href che iniziano con "/".
+ * In Markdown/MDX content, internal links are written from the site root
+ * (e.g. "/terms/etf/"). In production the site lives under a sub-path
+ * (base, e.g. "/abaco-finanza"): this plugin prefixes every href that starts
+ * with "/".
  *
  * @param {string} base
  */

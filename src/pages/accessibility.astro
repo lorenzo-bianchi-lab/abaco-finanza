@@ -1,0 +1,52 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Accessibility Statement"
+  description="Abaco's commitment to accessibility: WCAG 2.1 Level AA target, measures taken, known limitations and how to report a problem."
+  path="/accessibility/"
+  eyebrow="Accessibility"
+  lead="We want Abaco to be readable and usable by everyone, on any device and with any assistive technology."
+  updatedAt={new Date('2026-11-28')}
+  draftLegal
+>
+  <h2>Our Goal</h2>
+  <p>
+    The site is designed to meet the
+    <a href="https://www.w3.org/TR/WCAG21/" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.1</a> at Level
+    AA. Abaco is a university project and is not among the organizations legally required to publish an accessibility
+    statement: this statement is voluntary and describes the current state. [TO BE COMPLETED: confirm the regulatory
+    framework with a qualified professional.]
+  </p>
+
+  <h2>Conformance Status</h2>
+  <p>
+    <strong>Partially conformant</strong>, based on a self-assessment carried out on November 28, 2026, with automated
+    checks (Lighthouse) and manual checks of keyboard navigation, heading structure and color contrast. No testing with
+    users of assistive technologies has been carried out yet.
+  </p>
+
+  <h2>Measures Taken</h2>
+  <ul>
+    <li>Text contrast of at least 4.5:1 for normal text, verified with a script against the site’s colors.</li>
+    <li>Full keyboard navigation, with a clearly visible focus indicator and a “Skip to content” link.</li>
+    <li>One main heading per page and a consistent heading hierarchy.</li>
+    <li>Menus, table of contents and FAQs built with native elements or appropriate ARIA attributes.</li>
+    <li>Math formulas paired with a MathML version that screen readers can read.</li>
+    <li>Text can be resized up to 200% without loss of content; the “reduce motion” preference is respected.</li>
+  </ul>
+
+  <h2>Known Limitations</h2>
+  <ul>
+    <li>Site search requires JavaScript; the <a href={url('/dictionary/')}>A–Z dictionary</a> and the <a href={url('/sitemap/')}>site map</a> are available as alternatives.</li>
+    <li>Some comparison tables require horizontal scrolling on small screens.</li>
+  </ul>
+
+  <h2>Feedback</h2>
+  <p>
+    If you encounter a barrier, please tell us through the <a href={url('/contact/')}>contact page</a>, including the page
+    and the problem: we will reply and, where possible, fix the site.
+  </p>
+</PageLayout>

@@ -1,10 +1,10 @@
 ---
 /**
- * Formula renderizzata con KaTeX al momento della build (nessun JS nel browser).
- *   <Formula tex="P/E = \frac{\text{Prezzo}}{\text{EPS}}" caption="Rapporto prezzo/utili">
- *     - **Prezzo**: prezzo di mercato di un'azione
+ * Formula rendered with KaTeX at build time (no JS in the browser).
+ *   <Formula tex="P/E = \frac{\text{Price}}{\text{EPS}}" caption="P/E ratio">
+ *     - **Price**: market price per share
  *   </Formula>
- * Lo slot (facoltativo) contiene la legenda delle variabili.
+ * The (optional) slot holds the legend of the variables.
  */
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
@@ -12,7 +12,7 @@ import 'katex/dist/katex.min.css';
 interface Props {
   tex: string;
   caption?: string;
-  /** Testo alternativo leggibile dagli screen reader (consigliato). */
+  /** Plain-language alternative read by screen readers (recommended). */
   label?: string;
 }
 const { tex, caption, label } = Astro.props;
@@ -31,7 +31,7 @@ const hasLegend = Astro.slots.has('default');
   {
     hasLegend && (
       <div class="formula-legend">
-        <p class="formula-legend-title">Dove:</p>
+        <p class="formula-legend-title">where:</p>
         <slot />
       </div>
     )
@@ -48,12 +48,9 @@ const hasLegend = Astro.slots.has('default');
   }
   .formula-caption {
     margin-bottom: 0.25rem;
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-ink-soft);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-ink);
   }
   .formula-math {
     overflow-x: auto;

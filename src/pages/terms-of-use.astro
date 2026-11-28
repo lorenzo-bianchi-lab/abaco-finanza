@@ -1,0 +1,57 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { SITE } from '@/site.config';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Terms of Use"
+  description="The terms for using Abaco: educational purpose of the content, intellectual property, quoting, links and limitation of liability."
+  path="/terms-of-use/"
+  eyebrow="Legal"
+  lead="By using the site you accept these terms. They are short and written in plain English, like the rest of Abaco."
+  updatedAt={new Date('2026-11-28')}
+  draftLegal
+>
+  <h2>1. Who Runs the Site</h2>
+  <p>
+    Abaco is a university project by {SITE.author.name}. Owner: [TO BE COMPLETED: identification details and contact
+    information].
+  </p>
+
+  <h2>2. Purpose of the Content</h2>
+  <p>
+    The content is for educational and informational purposes only and does not constitute financial, legal or tax
+    advice. The <a href={url('/disclaimer/')}>financial disclaimer</a> applies and is an integral part of these terms.
+  </p>
+
+  <h2>3. Intellectual Property</h2>
+  <p>
+    Texts, graphics, the logo and the “Abaco” name are original works of the project. Unless stated otherwise, all rights
+    are reserved. [TO BE COMPLETED: consider an open license for the texts (for example Creative Commons) and a license
+    for the source code.]
+  </p>
+  <p>You may quote short excerpts, crediting the source (“Abaco”) with a link to the original page.</p>
+
+  <h2>4. Acceptable Use</h2>
+  <ul>
+    <li>You may read, print and share links to the pages for personal and educational use.</li>
+    <li>You may not republish the content in full, present it as your own, or use it to suggest an affiliation with Abaco.</li>
+    <li>You may not interfere with the operation of the site.</li>
+  </ul>
+
+  <h2>5. Links to Other Websites</h2>
+  <p>
+    The site links to external sources, mostly official institutions. We do not control these websites and are not
+    responsible for their content or privacy practices.
+  </p>
+
+  <h2>6. Availability and Changes</h2>
+  <p>
+    The site is provided “as is”, without any guarantee of continuous availability. Content and terms may change; the
+    date of the last update is shown at the top.
+  </p>
+
+  <h2>7. Governing Law</h2>
+  <p>[TO BE COMPLETED: governing law and jurisdiction, to be defined with a qualified professional.]</p>
+</PageLayout>

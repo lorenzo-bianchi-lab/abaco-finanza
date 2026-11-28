@@ -16,8 +16,8 @@ const crumbs = [
 ---
 
 <BaseLayout
-  title={`${SITE.author.name}, autore`}
-  description={`${SITE.author.name} cura i contenuti di ${SITE.name}, portale di educazione finanziaria nato come progetto universitario.`}
+  title={`${SITE.author.name}, Author`}
+  description={`${SITE.author.name} writes and edits ${SITE.name}, a financial education site that started as a university project.`}
   path={path}
   ogType="profile"
   jsonLd={[personLd(Astro.site), breadcrumbLd(crumbs, Astro.site)]}
@@ -27,39 +27,49 @@ const crumbs = [
     <header class="author-header">
       <span class="avatar" aria-hidden="true">LB</span>
       <div>
-        <p class="eyebrow">Autore</p>
+        <p class="eyebrow">Author</p>
         <h1>{SITE.author.name}</h1>
-        <p class="role">Ideatore e curatore di {SITE.name}</p>
+        <p class="role">Founder and editor of {SITE.name}</p>
       </div>
     </header>
 
     <div class="prose-abaco author-bio">
+      <h2>Experience</h2>
       <p>
-        {SITE.author.name} ha conseguito la laurea all’Università Bocconi e un master presso ESCP Business School. Ha
-        ideato {SITE.name} come progetto universitario con un obiettivo preciso: spiegare in italiano, con rigore e senza
-        gergo inutile, i concetti di base della finanza.
+        {SITE.author.name} holds a degree from Bocconi University and a master’s degree from ESCP Business School. He
+        created {SITE.name} as a university project with a simple goal: to explain the building blocks of finance in
+        plain English, with rigor and without unnecessary jargon.
       </p>
       <p>
-        Cura personalmente la scelta degli argomenti, la scrittura e la revisione dei contenuti. Per la stesura si avvale
-        anche di strumenti di intelligenza artificiale, sempre sotto la sua revisione e secondo il processo descritto nelle
-        <a href={url('/linee-guida-editoriali/')}>linee guida editoriali</a>.
+        He chooses the topics, writes and edits every article. He also uses artificial intelligence tools in the
+        drafting process, always under his review and according to the process described in our
+        <a href={url('/editorial-guidelines/')}>editorial guidelines</a>.
       </p>
       <p class="note">
-        [DA COMPLETARE: eventuali dettagli su corso di laurea, master e interessi di ricerca, da indicare a cura
-        dell’autore.]
+        [TO BE COMPLETED: further details on degree programs, areas of interest and professional experience, to be
+        provided by the author.]
       </p>
+      <h2>Education</h2>
+      <ul>
+        <li>Bocconi University</li>
+        <li>ESCP Business School, master’s program</li>
+      </ul>
       <p>
-        Per segnalazioni e correzioni: <a href={url('/contatti/')}>pagina contatti</a>.
+        To report an error or suggest a topic, see the <a href={url('/contact/')}>contact page</a>.
       </p>
     </div>
 
     {
       items.length > 0 && (
-        <section class="author-items" aria-labelledby="contenuti-autore">
-          <h2 id="contenuti-autore">Contenuti a cura di {SITE.author.name}</h2>
+        <section class="author-items" aria-labelledby="author-articles">
+          <div class="section-rule">
+            <h2 id="author-articles" class="section-title">
+              Articles by {SITE.author.name}
+            </h2>
+          </div>
           <div class="grid">
             {items.map((e) => (
-              <ArticleCard entry={e} showThumb={false} />
+              <ArticleCard entry={e} />
             ))}
           </div>
         </section>
@@ -87,22 +97,22 @@ const crumbs = [
     border-radius: 999px;
     background: var(--color-bordeaux-700);
     color: #fff;
-    font-family: var(--font-serif);
-    font-size: 1.9rem;
-    font-weight: 650;
+    font-size: 1.8rem;
+    font-weight: 800;
     box-shadow: 0 0 0 6px var(--color-bordeaux-50);
   }
   h1 {
     margin-top: 0.3rem;
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.6rem);
-    font-weight: 650;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
   .role {
     margin-top: 0.3rem;
     color: var(--color-ink-soft);
   }
   .author-bio {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
   }
   .note {
     color: var(--color-ink-faint);
@@ -111,14 +121,10 @@ const crumbs = [
   .author-items {
     margin-top: 3.5rem;
   }
-  .author-items h2 {
-    font-size: 1.5rem;
-    font-weight: 650;
-  }
   .grid {
     display: grid;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
+    gap: 1.75rem 1.5rem;
+    margin-top: 1.5rem;
   }
   @media (min-width: 640px) {
     .grid {
@@ -127,7 +133,7 @@ const crumbs = [
   }
   @media (min-width: 1024px) {
     .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

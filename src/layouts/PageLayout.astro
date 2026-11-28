@@ -1,5 +1,5 @@
 ---
-/** Layout per pagine istituzionali e legali (testo lungo, una colonna). */
+/** Layout for institutional and legal pages (long text, single column). */
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import { formatDate, isoDate } from '@/lib/format';
@@ -12,7 +12,7 @@ interface Props {
   lead?: string;
   eyebrow?: string;
   updatedAt?: Date;
-  /** Pagina legale in bozza: mostra l'avviso [DA COMPLETARE]. */
+  /** Draft legal page: shows the [TO BE COMPLETED] notice. */
   draftLegal?: boolean;
   noindex?: boolean;
 }
@@ -33,7 +33,7 @@ const crumbs = [
       {
         updatedAt && (
           <p class="page-updated">
-            Ultimo aggiornamento: <time datetime={isoDate(updatedAt)}>{formatDate(updatedAt)}</time>
+            Last updated <time datetime={isoDate(updatedAt)}>{formatDate(updatedAt)}</time>
           </p>
         )
       }
@@ -41,9 +41,9 @@ const crumbs = [
     {
       draftLegal && (
         <div class="draft-legal" role="note">
-          <strong>Bozza in revisione.</strong> Questo testo è una bozza preparata per un progetto universitario e deve
-          essere revisionato da un professionista prima di un uso pubblico definitivo. I campi indicati come
-          <code>[DA COMPLETARE]</code> riguardano i dati del titolare, ancora da definire.
+          <strong>Draft under review.</strong> This text is a draft prepared for a university project and must be
+          reviewed by a qualified professional before final public use. Fields marked
+          <code>[TO BE COMPLETED]</code> concern the site owner’s details, which are still to be defined.
         </div>
       )
     }
@@ -63,9 +63,9 @@ const crumbs = [
   }
   .page-title {
     margin-top: 0.5rem;
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
   .page-lead {
     margin-top: 1rem;

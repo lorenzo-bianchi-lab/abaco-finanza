@@ -9,7 +9,7 @@ interface Props {
 const { available, current } = Astro.props;
 ---
 
-<nav class="letter-nav" aria-label="Dizionario per lettera">
+<nav class="letter-nav" aria-label="Browse the dictionary by letter">
   <ul>
     {
       ALPHABET.map((l) => (
@@ -18,7 +18,7 @@ const { available, current } = Astro.props;
             <a
               href={url(letterPath(l))}
               aria-current={current === l ? 'page' : undefined}
-              aria-label={`Lettera ${l}`}
+              aria-label={`Terms beginning with ${l}`}
             >
               {l}
             </a>
@@ -52,7 +52,7 @@ const { available, current } = Astro.props;
     display: grid;
     place-items: center;
     height: 2.75rem;
-    border-radius: 0.4rem;
+    border-radius: 0.25rem;
     font-weight: 700;
     font-size: 1rem;
   }

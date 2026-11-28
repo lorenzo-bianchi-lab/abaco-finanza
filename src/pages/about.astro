@@ -1,0 +1,62 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { SITE } from '@/site.config';
+import { authorPath, url } from '@/lib/url';
+---
+
+<PageLayout
+  title="About Abaco"
+  description="Abaco is an independent financial education site that started as a university project: why it exists, who runs it and how it works."
+  path="/about/"
+  eyebrow="About us"
+  lead="Abaco explains finance in plain English, clearly and verifiably. It is an independent project, with no advertising and nothing to sell."
+  updatedAt={new Date('2026-11-28')}
+>
+  <h2>Why Abaco Exists</h2>
+  <p>
+    Financial decisions, from opening a bank account to joining a pension fund, affect everyone, yet the language of
+    finance often stays opaque. Abaco exists to close that gap: a <a href={url('/dictionary/')}>financial dictionary</a>
+    of essential terms and a library of practical <a href={url('/guides/')}>guides</a> that explain how products,
+    markets and rules work, with worked examples and references to official sources.
+  </p>
+  <p>
+    The name comes from the Italian word for abacus, the counting tool that merchants and bankers relied on for
+    centuries, and from the medieval Italian <em>abacus schools</em> where the arithmetic of trade was taught. The idea is
+    the same: learning to do the math, one concept at a time.
+  </p>
+
+  <h2>Who Runs It</h2>
+  <p>
+    Abaco is a university project created and edited by <a href={url(authorPath(SITE.author.slug))}>{SITE.author.name}</a>
+    (Bocconi University; master’s program at ESCP Business School). Every article carries the byline “{SITE.byline}”:
+    there are no other writers or reviewers beyond those named.
+  </p>
+
+  <h2>What We Do and What We Don’t</h2>
+  <ul>
+    <li><strong>We explain</strong> concepts, mechanisms, benefits and risks, with verified examples.</li>
+    <li><strong>We cite</strong> primary sources only: central banks, regulators, statistical offices and official legal texts.</li>
+    <li><strong>We don’t give advice</strong> on specific securities, funds, banks or platforms, and we don’t forecast markets.</li>
+    <li><strong>We don’t sell anything</strong>: no ads, affiliate links, sponsored content or commercial partners.</li>
+    <li><strong>We don’t track readers</strong>: no analytics and no third-party cookies.</li>
+  </ul>
+
+  <h2>A European Perspective</h2>
+  <p>
+    Most of our content applies everywhere, but our examples use euros and we pay particular attention to European rules
+    and institutions, and to the Italian system, explained for an international audience.
+  </p>
+
+  <h2>How We Work</h2>
+  <p>
+    Our editorial process, our use of artificial intelligence, our sourcing criteria and our corrections policy are
+    described in the <a href={url('/editorial-guidelines/')}>editorial guidelines</a>. The site’s source code and its full
+    change history are public on <a href={SITE.repoUrl} rel="noopener">GitHub</a>.
+  </p>
+
+  <h2>A Work in Progress</h2>
+  <p>
+    Abaco is in its first phase: the editorial plan includes 100 dictionary terms and guides that will be published
+    gradually. If you spot a mistake or want to suggest a topic, <a href={url('/contact/')}>get in touch</a>.
+  </p>
+</PageLayout>

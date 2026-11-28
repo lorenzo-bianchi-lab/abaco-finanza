@@ -1,28 +1,29 @@
 /**
- * Configurazione centrale del sito. Ogni dato "anagrafico" del progetto
- * (nome, autore, URL, repository) si modifica SOLO qui.
+ * Central site configuration. Every "registry" detail of the project
+ * (name, author, URLs, repository) is edited ONLY here.
  */
 export const SITE = {
   name: 'Abaco',
-  tagline: 'Capire la finanza, un concetto alla volta',
+  tagline: 'Finance, explained one concept at a time',
   description:
-    "Abaco è un portale indipendente di educazione finanziaria: dizionario dei termini e guide pratiche su investimenti, risparmio, economia e fisco, spiegati in modo chiaro.",
-  locale: 'it-IT',
-  lang: 'it',
+    'Abaco is an independent financial education site: a dictionary of financial terms and practical guides on investing, saving, the economy and taxes, explained clearly.',
+  locale: 'en-US',
+  lang: 'en',
+  ogLocale: 'en_US',
   author: {
     name: 'Lorenzo Bianchi',
     slug: 'lorenzo-bianchi',
   },
-  /** Byline standard: non inventare autori o revisori. */
-  byline: 'A cura di Lorenzo Bianchi · Redazione Abaco',
+  /** Standard byline: never invent authors or reviewers. */
+  byline: 'By Lorenzo Bianchi · Abaco Editorial',
   repoUrl: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza',
   issuesUrl: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza/issues',
-  /** Email di contatto: da definire con il titolare. null = non mostrare link mailto. */
+  /** Editorial contact email: to be defined by the site owner. null = no mailto link. */
   contactEmail: null as string | null,
-  /** Anno di avvio del progetto (copyright). */
+  /** Year the project started (copyright line). */
   startYear: 2026,
   disclaimer:
-    'Contenuto a scopo esclusivamente educativo e informativo: non costituisce consulenza finanziaria, legale o fiscale né sollecitazione all’investimento.',
+    'This content is for educational and informational purposes only and does not constitute financial, legal or tax advice, nor a solicitation to invest.',
 } as const;
 
 export type Site = typeof SITE;

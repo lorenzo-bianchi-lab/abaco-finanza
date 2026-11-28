@@ -1,4 +1,4 @@
-const dateFmt = new Intl.DateTimeFormat('it-IT', {
+const dateFmt = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
@@ -14,8 +14,8 @@ export function isoDate(d: Date): string {
 }
 
 /**
- * Conta le parole del corpo testuale (esclusi tag MDX, import, codice e
- * sintassi Markdown) e stima il tempo di lettura a 200 parole/minuto.
+ * Counts body words (excluding MDX tags, imports, code and Markdown syntax)
+ * and estimates reading time at 230 words per minute.
  */
 export function countWords(body = ''): number {
   const text = body
@@ -29,10 +29,10 @@ export function countWords(body = ''): number {
 }
 
 export function readingTime(words: number): number {
-  return Math.max(1, Math.round(words / 200));
+  return Math.max(1, Math.round(words / 230));
 }
 
-/** Prima lettera "normalizzata" per il dizionario A-Z (accenti rimossi). */
+/** Normalized first letter for the A-Z dictionary (accents removed). */
 export function initialOf(title: string): string {
   const first = title
     .normalize('NFD')

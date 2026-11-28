@@ -27,7 +27,7 @@ const H = headingLevel;
       <li class="term-ref">
         <span class="ref-label">{r.label}</span>
         <span aria-hidden="true">→</span>
-        <span class="sr-only">vedi</span>
+        <span class="sr-only">see</span>
         <a href={url(termPath(r.target.id))}>{r.target.data.title}</a>
       </li>
     ))
@@ -36,7 +36,7 @@ const H = headingLevel;
     group.planned.map((p) => (
       <li class="term-planned">
         <span>{p.title}</span>
-        <span class="badge">in arrivo</span>
+        <span class="badge">coming soon</span>
       </li>
     ))
   }
@@ -52,12 +52,17 @@ const H = headingLevel;
     border-bottom: 1px solid var(--color-line);
   }
   .term-name {
-    font-size: 1.2rem;
-    font-weight: 650;
+    font-size: 1.15rem;
+    font-weight: 800;
   }
   .term-name a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-bordeaux-700);
+    text-underline-offset: 4px;
+  }
+  .term-name a:hover {
     color: var(--color-bordeaux-700);
-    text-decoration: none;
   }
   .term-name a:hover {
     text-decoration: underline;

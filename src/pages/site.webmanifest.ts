@@ -5,9 +5,9 @@ import { url } from '@/lib/url';
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
-      name: `${SITE.name} — educazione finanziaria`,
+      name: `${SITE.name} — financial education`,
       short_name: SITE.name,
-      lang: 'it',
+      lang: 'en',
       start_url: url('/'),
       display: 'browser',
       background_color: '#ffffff',

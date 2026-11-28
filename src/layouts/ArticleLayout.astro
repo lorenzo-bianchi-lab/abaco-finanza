@@ -1,17 +1,21 @@
 ---
 /**
- * Template comune per voci di dizionario e guide.
- * Ordine: intestazione → corpo MDX (che include i Punti chiave) → FAQ →
- * In sintesi → Fonti → Termini correlati → Disclaimer → Articoli correlati.
+ * Shared template for dictionary terms and guides, following the anatomy of a
+ * large finance-reference portal:
+ * topic breadcrumb → headline → byline → lead illustration → body (with Key
+ * Takeaways, Pros & Cons, callouts, formulas) → FAQs → The Bottom Line →
+ * Article Sources → Related Terms → disclaimer → Related Articles.
  */
 import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import ArticleHeader from '@/components/article/ArticleHeader.astro';
+import HeroFigure from '@/components/article/HeroFigure.astro';
 import TableOfContents, { type TocItem } from '@/components/article/TableOfContents.astro';
 import KeyTakeaways from '@/components/article/KeyTakeaways.astro';
 import Callout from '@/components/article/Callout.astro';
 import Formula from '@/components/article/Formula.astro';
+import ProsCons from '@/components/article/ProsCons.astro';
 import FAQ from '@/components/article/FAQ.astro';
 import BottomLine from '@/components/article/BottomLine.astro';
 import Sources from '@/components/article/Sources.astro';
@@ -20,52 +24,50 @@ import Disclaimer from '@/components/article/Disclaimer.astro';
 import ArticleCard from '@/components/cards/ArticleCard.astro';
 import NewsletterBox from '@/components/ui/NewsletterBox.astro';
 import { getCategory } from '@/data/categories';
-import {
-  entryPath,
-  entryReadingTime,
-  getRelatedContent,
-  resolveRelatedTerms,
-  type AnyEntry,
-} from '@/lib/content';
-import { countWords, initialOf } from '@/lib/format';
+import { entryPath, entryReadingTime, getRelatedContent, getTerms, resolveRelatedTerms, type AnyEntry } from '@/lib/content';
+import { countWords } from '@/lib/format';
 import { articleLd, breadcrumbLd, definedTermLd, faqLd, type Crumb } from '@/lib/schema';
-import { categoryPath, letterPath } from '@/lib/url';
+import { categoryPath, url } from '@/lib/url';
 
 interface Props {
   entry: AnyEntry;
 }
 const { entry } = Astro.props;
 const { data } = entry;
-const isTerm = entry.collection === 'termini';
+const isTerm = entry.collection === 'terms';
 const cat = getCategory(data.category);
+const sub = cat.subcategories.find((s) => s.slug === data.subcategory);
 const path = entryPath(entry);
 
 const { Content, headings } = await render(entry);
 const hasInlineTakeaways = (entry.body ?? '').includes('<KeyTakeaways');
-const relatedTerms = await resolveRelatedTerms(data.relatedTerms, isTerm ? entry.id : undefined);
-const related = await getRelatedContent(entry, 3);
+// Related Terms: the listed ones that are published, topped up with other published terms of the same topic.
+const listedTerms = await resolveRelatedTerms(data.relatedTerms, isTerm ? entry.id : undefined);
+const fillTerms = (await getTerms()).filter(
+  (t) => !(isTerm && t.id === entry.id) && !listedTerms.includes(t) && (t.data.category === data.category || t.data.tags.some((g) => data.tags.includes(g))),
+);
+const relatedTerms = [...listedTerms, ...fillTerms].slice(0, 4);
+const related = await getRelatedContent(entry, 4);
+const aka = 'aka' in data ? data.aka : [];
 
 const tocItems: TocItem[] = [
   ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text, depth: h.depth })),
-  ...(data.faq.length ? [{ slug: 'domande-frequenti', text: 'Domande frequenti', depth: 2 }] : []),
-  { slug: 'in-sintesi', text: 'In sintesi', depth: 2 },
-  { slug: 'fonti', text: 'Fonti', depth: 2 },
+  ...(data.faq.length ? [{ slug: 'faq', text: 'FAQs', depth: 2 }] : []),
+  { slug: 'the-bottom-line', text: 'The Bottom Line', depth: 2 },
 ];
 
-const crumbs: Crumb[] = isTerm
+// Visual trail shows the parent topics; JSON-LD also includes the page itself.
+const trail: Crumb[] = isTerm
   ? [
-      { name: 'Home', path: '/' },
-      { name: 'Dizionario', path: '/dizionario/' },
-      { name: initialOf(data.title), path: letterPath(initialOf(data.title)) },
-      { name: data.title, path },
+      { name: 'Dictionary', path: '/dictionary/' },
+      { name: cat.name, path: categoryPath(cat.slug) },
     ]
   : [
-      { name: 'Home', path: '/' },
       { name: cat.name, path: categoryPath(cat.slug) },
-      { name: data.title, path },
+      ...(sub ? [{ name: sub.name, path: `${categoryPath(cat.slug)}#${sub.slug}` }] : []),
     ];
+const crumbsLd: Crumb[] = [{ name: 'Home', path: '/' }, ...trail.filter((c) => !c.path.includes('#')), { name: data.title, path }];
 
-const words = countWords(entry.body);
 const jsonLd = [
   articleLd(
     {
@@ -76,14 +78,12 @@ const jsonLd = [
       updatedAt: data.updatedAt,
       section: cat.name,
       keywords: data.tags,
-      wordCount: words,
+      wordCount: countWords(entry.body),
     },
     Astro.site,
   ),
-  breadcrumbLd(crumbs, Astro.site),
-  ...(isTerm
-    ? [definedTermLd({ name: data.title, description: data.description, path, aka: 'aka' in data ? data.aka : [] }, Astro.site)]
-    : []),
+  breadcrumbLd(crumbsLd, Astro.site),
+  ...(isTerm ? [definedTermLd({ name: data.title, description: data.description, path, aka }, Astro.site)] : []),
   ...(data.faq.length ? [faqLd(data.faq)] : []),
 ];
 ---
@@ -98,24 +98,25 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <div class="container-wide article-shell">
-    <Breadcrumb crumbs={crumbs} />
-
     <div class="article-grid">
       <article class="article-main" data-pagefind-body>
-        <span hidden data-pagefind-meta="tipo">{isTerm ? 'Dizionario' : 'Guida'}</span>
-        <span hidden data-pagefind-filter="Categoria">{cat.name}</span>
-        <span hidden data-pagefind-filter="Tipo">{isTerm ? 'Dizionario' : 'Guida'}</span>
+        <span hidden data-pagefind-meta="type">{isTerm ? 'Dictionary' : 'Guide'}</span>
+        <span hidden data-pagefind-filter="Topic">{cat.name}</span>
+        <span hidden data-pagefind-filter="Type">{isTerm ? 'Dictionary' : 'Guide'}</span>
+
+        <div data-pagefind-ignore><Breadcrumb crumbs={trail} showCurrent={false} variant="topic" /></div>
 
         <ArticleHeader
           title={data.title}
-          summary={data.description}
-          eyebrow={isTerm ? `Dizionario · ${cat.name}` : `Guida · ${cat.name}`}
-          eyebrowHref={isTerm ? '/dizionario/' : categoryPath(cat.slug)}
           publishedAt={data.publishedAt}
           updatedAt={data.updatedAt}
           readingTime={entryReadingTime(entry)}
-          aka={'aka' in data ? data.aka : []}
+          aka={aka}
         />
+
+        <div data-pagefind-ignore>
+          <HeroFigure category={cat.slug} seed={entry.id} kind={isTerm ? 'term' : 'guide'} title={data.title} />
+        </div>
 
         <div class="toc-mobile-wrap" data-pagefind-ignore>
           <TableOfContents items={tocItems} variant="mobile" />
@@ -124,40 +125,47 @@ const jsonLd = [
         {
           data.needsFactCheck && (
             <div class="factcheck" role="note" data-pagefind-ignore>
-              <strong>Dati in corso di verifica.</strong> Alcune informazioni di questa pagina che cambiano nel tempo
-              (ad esempio aliquote, soglie o tassi) sono in attesa di una verifica redazionale. Controlla sempre le
-              fonti ufficiali indicate in fondo.
+              <strong>Fact check in progress.</strong> Some time-sensitive figures on this page (such as tax rates,
+              thresholds or interest rates) are awaiting editorial verification. Always check the official sources
+              listed under Article Sources.
             </div>
           )
         }
 
         <div class="prose-abaco article-body">
           {!hasInlineTakeaways && <KeyTakeaways items={data.keyTakeaways} />}
-          <Content components={{ KeyTakeaways, Callout, Formula }} />
+          <Content components={{ KeyTakeaways, Callout, Formula, ProsCons }} />
         </div>
 
-        <div class="article-end">
-          {data.faq.length > 0 && <FAQ items={data.faq} />}
-          <BottomLine text={data.bottomLine} />
-          <div data-pagefind-ignore>
-            <Sources items={data.sources} />
-            <RelatedTerms terms={relatedTerms} />
-            <Disclaimer />
-          </div>
+        {data.faq.length > 0 && <FAQ items={data.faq} />}
+        <BottomLine text={data.bottomLine} />
+        <div data-pagefind-ignore>
+          <Sources items={data.sources} />
+          <RelatedTerms terms={relatedTerms} />
+          <Disclaimer />
         </div>
       </article>
 
       <aside class="article-aside" data-pagefind-ignore>
-        <TableOfContents items={tocItems} variant="sidebar" />
+        <div class="aside-sticky">
+          <TableOfContents items={tocItems} variant="sidebar" />
+          <div class="aside-box">
+            <p class="aside-title">Financial Dictionary</p>
+            <p class="aside-text">Clear definitions with examples, formulas and FAQs.</p>
+            <a class="link aside-link" href={url('/dictionary/')}>Browse terms A–Z →</a>
+          </div>
+        </div>
       </aside>
     </div>
 
     {
       related.length > 0 && (
-        <section class="related" aria-labelledby="da-leggere" data-pagefind-ignore>
-          <h2 id="da-leggere" class="section-title">
-            Continua a leggere
-          </h2>
+        <section class="related" aria-labelledby="related-articles" data-pagefind-ignore>
+          <div class="section-rule">
+            <h2 id="related-articles" class="section-title">
+              Related Articles
+            </h2>
+          </div>
           <div class="related-grid">
             {related.map((e) => (
               <ArticleCard entry={e} />
@@ -175,12 +183,11 @@ const jsonLd = [
 
 <style>
   .article-shell {
-    padding-top: 1.5rem;
+    padding-top: 1.75rem;
   }
   .article-grid {
     display: grid;
     gap: 3rem;
-    margin-top: 1.5rem;
   }
   .article-main {
     min-width: 0;
@@ -191,7 +198,7 @@ const jsonLd = [
   }
   @media (min-width: 1024px) {
     .article-grid {
-      grid-template-columns: minmax(0, 45rem) 16rem;
+      grid-template-columns: minmax(0, 45rem) 17rem;
       justify-content: space-between;
     }
     .article-aside {
@@ -203,10 +210,41 @@ const jsonLd = [
   }
   @media (min-width: 1280px) {
     .article-grid {
-      grid-template-columns: minmax(0, 45rem) 17rem;
+      grid-template-columns: minmax(0, 45rem) 18rem;
       justify-content: center;
-      gap: 6rem;
+      gap: 5.5rem;
     }
+  }
+  .aside-sticky {
+    position: sticky;
+    top: 8.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .aside-sticky :global(.toc-sidebar) {
+    position: static;
+    max-height: none;
+  }
+  .aside-box {
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--color-cream);
+  }
+  .aside-title {
+    font-weight: 800;
+  }
+  .aside-text {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .aside-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
   }
   .factcheck {
     margin-top: 1.5rem;
@@ -224,23 +262,22 @@ const jsonLd = [
   .article-body :global(> :first-child) {
     margin-top: 0;
   }
-  .section-title {
-    font-size: 1.6rem;
-    font-weight: 650;
-  }
   .related {
     margin-top: 4.5rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--color-line);
   }
   .related-grid {
     display: grid;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
+    gap: 1.75rem 1.5rem;
+    margin-top: 1.5rem;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .related-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .related-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
   .article-newsletter {

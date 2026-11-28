@@ -14,8 +14,8 @@ export interface LetterGroup {
 }
 
 /**
- * Struttura del dizionario A-Z: voci pubblicate, rimandi dai sinonimi
- * (es. "P/E → Rapporto prezzo/utili") e voci in programma.
+ * A-Z dictionary structure: published entries, cross-references from synonyms
+ * (e.g. "PE ratio → Price-to-Earnings (P/E) Ratio") and planned entries.
  */
 export async function buildDictionary(): Promise<Map<string, LetterGroup>> {
   const terms = await getTerms();
@@ -39,8 +39,8 @@ export async function buildDictionary(): Promise<Map<string, LetterGroup>> {
     get(initialOf(item.title)).planned.push({ title: item.title, slug: item.slug });
   }
   for (const g of groups.values()) {
-    g.refs.sort((a, b) => a.label.localeCompare(b.label, 'it'));
-    g.planned.sort((a, b) => a.title.localeCompare(b.title, 'it'));
+    g.refs.sort((a, b) => a.label.localeCompare(b.label, 'en'));
+    g.planned.sort((a, b) => a.title.localeCompare(b.title, 'en'));
   }
   return new Map(ALPHABET.filter((l) => groups.has(l)).map((l) => [l, groups.get(l)!]));
 }

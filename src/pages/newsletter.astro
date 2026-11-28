@@ -5,30 +5,30 @@ import { url } from '@/lib/url';
 
 <PageLayout
   title="Newsletter"
-  description="La newsletter di Abaco è in arrivo: un concetto di finanza spiegato bene e una guida pratica, senza pubblicità né tracciamento."
+  description="The Abaco newsletter is coming soon: one financial concept explained clearly and one practical guide, with no ads and no tracking."
   path="/newsletter/"
-  eyebrow="In arrivo"
-  lead="Stiamo preparando una newsletter semplice: un concetto di finanza alla settimana, spiegato bene. Il servizio non è ancora attivo."
+  eyebrow="Coming soon"
+  lead="We are preparing a simple newsletter: one financial concept a week, explained clearly. The service is not active yet."
   updatedAt={new Date('2026-11-28')}
 >
-  <h2>Come funzionerà</h2>
+  <h2>How It Will Work</h2>
   <ul>
-    <li><strong>Un termine del dizionario</strong> spiegato in poche righe, con un esempio.</li>
-    <li><strong>Una guida pratica</strong> pubblicata o aggiornata di recente.</li>
-    <li><strong>Nessuna pubblicità</strong> e nessuna promozione di prodotti finanziari.</li>
+    <li><strong>One dictionary term</strong> explained in a few lines, with an example.</li>
+    <li><strong>One practical guide</strong>, recently published or updated.</li>
+    <li><strong>No advertising</strong> and no promotion of financial products.</li>
   </ul>
 
-  <h2>I tuoi dati</h2>
+  <h2>Your Data</h2>
   <p>
-    Oggi i riquadri “Newsletter” presenti nel sito sono solo un’anteprima grafica: <strong>non inviano e non salvano
-    alcun dato</strong>. Quando il servizio sarà attivo, l’iscrizione richiederà una conferma esplicita, sarà possibile
-    cancellarsi in ogni momento e la <a href={url('/privacy/')}>privacy policy</a> sarà aggiornata prima dell’avvio con
-    il nome del fornitore del servizio e le modalità del trattamento.
+    Today, the newsletter boxes on this site are only a visual preview: <strong>they do not send or store any data</strong>.
+    When the service launches, signing up will require explicit confirmation, you will be able to unsubscribe at any
+    time, and the <a href={url('/privacy-policy/')}>privacy policy</a> will be updated before launch with the name of the
+    service provider and how data is processed.
   </p>
 
-  <h2>Nel frattempo</h2>
+  <h2>In the Meantime</h2>
   <p>
-    Puoi seguire le novità con il <a href={url('/rss.xml')}>feed RSS</a>, che non richiede alcun dato personale, oppure
-    esplorare il <a href={url('/dizionario/')}>dizionario</a> e le <a href={url('/guide/')}>guide</a>.
+    You can follow new articles through the <a href={url('/rss.xml')}>RSS feed</a>, which requires no personal data, or
+    explore the <a href={url('/dictionary/')}>dictionary</a> and the <a href={url('/guides/')}>guides</a>.
   </p>
 </PageLayout>

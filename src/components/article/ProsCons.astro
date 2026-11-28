@@ -1,0 +1,100 @@
+---
+/**
+ * Two-column "Pros" / "Cons" box.
+ *   <ProsCons pros={['Low cost', 'Diversified']} cons={['Market risk']} />
+ */
+interface Props {
+  pros: readonly string[];
+  cons: readonly string[];
+  prosTitle?: string;
+  consTitle?: string;
+}
+const { pros, cons, prosTitle = 'Pros', consTitle = 'Cons' } = Astro.props;
+---
+
+<div class="pros-cons" role="group" aria-label={`${prosTitle} and ${consTitle}`}>
+  <div class="pc-col pc-pros">
+    <p class="pc-title">{prosTitle}</p>
+    <ul>
+      {
+        pros.map((p) => (
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <span>{p}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="pc-col pc-cons">
+    <p class="pc-title">{consTitle}</p>
+    <ul>
+      {
+        cons.map((c) => (
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+            </svg>
+            <span>{c}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .pros-cons {
+    display: grid;
+    gap: 1rem;
+    margin: 1.75rem 0;
+  }
+  @media (min-width: 640px) {
+    .pros-cons {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pc-col {
+    padding: 1.15rem 1.25rem 1.25rem;
+    border-radius: 0.5rem;
+    border-top: 4px solid var(--pc-accent);
+    background: var(--pc-bg);
+  }
+  .pc-pros {
+    --pc-accent: var(--color-pro-700);
+    --pc-bg: var(--color-pro-50);
+  }
+  .pc-cons {
+    --pc-accent: var(--color-con-700);
+    --pc-bg: var(--color-con-50);
+  }
+  .pc-title {
+    margin: 0 0 0.5rem !important;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+  ul {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  li {
+    display: flex;
+    gap: 0.55rem;
+    margin: 0.55rem 0 0 !important;
+    padding: 0 !important;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  li::marker {
+    content: none;
+  }
+  li svg {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--pc-accent);
+  }
+</style>

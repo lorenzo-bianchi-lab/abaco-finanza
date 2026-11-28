@@ -1,14 +1,18 @@
 ---
+/**
+ * Two-tier sticky header, in the style of large finance-reference portals:
+ * 1) brand bar: logo, search field, newsletter button;
+ * 2) topic bar: one item per category with a dropdown (topics + latest articles),
+ *    plus Dictionary and Guides. Dropdowns open on hover and keyboard focus
+ *    (CSS :focus-within), so they work without JavaScript; JS only adds Escape.
+ */
 import Logo from '@/components/ui/Logo.astro';
 import CategoryIcon from '@/components/ui/CategoryIcon.astro';
 import { CATEGORIES } from '@/data/categories';
 import { getAllContent, entryPath } from '@/lib/content';
-import { buildDictionary } from '@/lib/dictionary';
-import { ALPHABET } from '@/lib/format';
-import { categoryPath, letterPath, url } from '@/lib/url';
+import { categoryPath, url } from '@/lib/url';
 
 const all = await getAllContent();
-const letters = await buildDictionary();
 const perCategory = CATEGORIES.map((cat) => ({
   cat,
   items: all.filter((e) => e.data.category === cat.slug).slice(0, 3),
@@ -18,110 +22,102 @@ const isActive = (p: string) => current.startsWith(url(p));
 ---
 
 <header class="site-header">
-  <a href="#contenuto" class="skip-link">Vai al contenuto</a>
-  <div class="container-wide header-bar">
-    <a href={url('/')} class="header-logo" aria-label="Abaco, torna alla home">
-      <Logo />
-    </a>
+  <a href="#content" class="skip-link">Skip to content</a>
 
-    <nav class="header-nav" aria-label="Navigazione principale">
-      <ul>
-        <li>
-          <button
-            type="button"
-            class="nav-item nav-toggle"
-            aria-expanded="false"
-            aria-controls="mega-menu"
-            data-mega-toggle
-          >
-            Argomenti
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-          </button>
-        </li>
-        <li><a class="nav-item" href={url('/dizionario/')} aria-current={isActive('/dizionario/') ? 'page' : undefined}>Dizionario</a></li>
-        <li><a class="nav-item" href={url('/guide/')} aria-current={isActive('/guide/') ? 'page' : undefined}>Guide</a></li>
-        <li><a class="nav-item" href={url('/chi-siamo/')} aria-current={isActive('/chi-siamo/') ? 'page' : undefined}>Chi siamo</a></li>
-      </ul>
-    </nav>
-
-    <form class="header-search" role="search" action={url('/cerca/')} method="get">
-      <label for="header-q" class="sr-only">Cerca su Abaco</label>
-      <input id="header-q" name="q" type="search" placeholder="Cerca un termine o una guida" autocomplete="off" />
-      <button type="submit" class="search-btn" aria-label="Avvia la ricerca">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+  <div class="brand-bar">
+    <div class="container-wide brand-inner">
+      <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-mobile-toggle>
+        <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
-    </form>
 
-    <a href={url('/cerca/')} class="icon-btn search-mobile" aria-label="Cerca">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-    </a>
-    <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu" data-mobile-toggle>
-      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-    </button>
-  </div>
+      <a href={url('/')} class="header-logo" aria-label="Abaco home">
+        <Logo />
+      </a>
 
-  <!-- Mega-menu (desktop) -->
-  <div id="mega-menu" class="mega" hidden>
-    <div class="container-wide mega-inner">
-      <div class="mega-cats">
-        {
-          perCategory.map(({ cat, items }) => (
-            <div class="mega-cat">
-              <a class="mega-cat-title" href={url(categoryPath(cat.slug))}>
-                <span class="mega-icon">
-                  <CategoryIcon category={cat.slug} size={20} />
-                </span>
-                {cat.name}
-              </a>
-              {items.length > 0 ? (
-                <ul>
-                  {items.map((e) => (
-                    <li>
-                      <a href={url(entryPath(e))}>{e.data.title}</a>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p class="mega-empty">Contenuti in preparazione</p>
-              )}
-            </div>
-          ))
-        }
-      </div>
-      <div class="mega-side">
-        <p class="eyebrow">Dizionario A-Z</p>
-        <ul class="mega-letters" aria-label="Termini per lettera">
-          {
-            ALPHABET.map((l) =>
-              letters.has(l) ? (
-                <li>
-                  <a href={url(letterPath(l))} aria-label={`Termini che iniziano con ${l}`}>{l}</a>
-                </li>
-              ) : (
-                <li>
-                  <span aria-hidden="true">{l}</span>
-                </li>
-              ),
-            )
-          }
-        </ul>
-        <a class="link mega-all" href={url('/dizionario/')}>Tutti i termini</a>
-        <a class="link mega-all" href={url('/guide/')}>Tutte le guide</a>
-      </div>
+      <form class="header-search" role="search" action={url('/search/')} method="get">
+        <label for="header-q" class="sr-only">Search Abaco</label>
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="header-q" name="q" type="search" placeholder="Search terms and guides" autocomplete="off" />
+        <button type="submit" class="sr-only">Search</button>
+      </form>
+
+      <a class="btn btn-primary header-cta" href={url('/newsletter/')}>Newsletter</a>
+
+      <a href={url('/search/')} class="icon-btn search-mobile" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      </a>
     </div>
   </div>
 
-  <!-- Menu mobile -->
+  <nav class="topic-bar" aria-label="Topics">
+    <ul class="container-wide topic-list">
+      {
+        perCategory.map(({ cat, items }) => (
+          <li class="topic-item" data-topic>
+            <a
+              class="topic-link"
+              href={url(categoryPath(cat.slug))}
+              aria-current={isActive(categoryPath(cat.slug)) ? 'page' : undefined}
+            >
+              {cat.short}
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </a>
+            <div class="dropdown">
+              <div class="dd-col dd-intro">
+                <span class="dd-icon"><CategoryIcon category={cat.slug} size={22} /></span>
+                <p class="dd-title">{cat.name}</p>
+                <p class="dd-desc">{cat.description}</p>
+                <a class="link dd-all" href={url(categoryPath(cat.slug))}>Explore {cat.name} →</a>
+              </div>
+              <div class="dd-col">
+                <p class="dd-label">Topics</p>
+                <ul>
+                  {cat.subcategories.map((s) => (
+                    <li>
+                      <a href={url(`${categoryPath(cat.slug)}#${s.slug}`)}>{s.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="dd-col">
+                <p class="dd-label">Latest</p>
+                {items.length > 0 ? (
+                  <ul>
+                    {items.map((e) => (
+                      <li>
+                        <a href={url(entryPath(e))}>{e.data.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="dd-empty">New articles coming soon.</p>
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+      <li class="topic-sep" aria-hidden="true"></li>
+      <li class="topic-item">
+        <a class="topic-link topic-plain" href={url('/dictionary/')} aria-current={isActive('/dictionary/') ? 'page' : undefined}>Dictionary</a>
+      </li>
+      <li class="topic-item">
+        <a class="topic-link topic-plain" href={url('/guides/')} aria-current={isActive('/guides/') ? 'page' : undefined}>Guides</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Mobile menu -->
   <div id="mobile-menu" class="mobile" hidden>
     <div class="container-wide mobile-inner">
-      <form role="search" action={url('/cerca/')} method="get" class="mobile-search">
-        <label for="mobile-q" class="sr-only">Cerca su Abaco</label>
-        <input id="mobile-q" name="q" type="search" placeholder="Cerca su Abaco" autocomplete="off" />
-        <button type="submit" class="btn btn-primary">Cerca</button>
+      <form role="search" action={url('/search/')} method="get" class="mobile-search">
+        <label for="mobile-q" class="sr-only">Search Abaco</label>
+        <input id="mobile-q" name="q" type="search" placeholder="Search Abaco" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Search</button>
       </form>
-      <nav aria-label="Menu mobile">
-        <p class="eyebrow mobile-label">Argomenti</p>
+      <nav aria-label="Mobile menu">
+        <p class="eyebrow mobile-label">Topics</p>
         <ul class="mobile-cats">
           {
             CATEGORIES.map((cat) => (
@@ -135,10 +131,10 @@ const isActive = (p: string) => current.startsWith(url(p));
           }
         </ul>
         <ul class="mobile-links">
-          <li><a href={url('/dizionario/')}>Dizionario A-Z</a></li>
-          <li><a href={url('/guide/')}>Tutte le guide</a></li>
-          <li><a href={url('/chi-siamo/')}>Chi siamo</a></li>
-          <li><a href={url('/linee-guida-editoriali/')}>Linee guida editoriali</a></li>
+          <li><a href={url('/dictionary/')}>Financial Dictionary A–Z</a></li>
+          <li><a href={url('/guides/')}>All Guides</a></li>
+          <li><a href={url('/about/')}>About Abaco</a></li>
+          <li><a href={url('/editorial-guidelines/')}>Editorial Guidelines</a></li>
           <li><a href={url('/newsletter/')}>Newsletter</a></li>
         </ul>
       </nav>
@@ -148,56 +144,43 @@ const isActive = (p: string) => current.startsWith(url(p));
 
 <script>
   function setup() {
-    const header = document.querySelector<HTMLElement>('.site-header');
-    if (!header) return;
-    const pairs: [HTMLButtonElement | null, HTMLElement | null][] = [
-      [header.querySelector('[data-mega-toggle]'), document.getElementById('mega-menu')],
-      [header.querySelector('[data-mobile-toggle]'), document.getElementById('mobile-menu')],
-    ];
-
-    const close = (btn: HTMLButtonElement, panel: HTMLElement, focusBack = false) => {
+    const btn = document.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+    const panel = document.getElementById('mobile-menu');
+    const close = (focusBack = false) => {
+      if (!btn || !panel) return;
       btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
       panel.hidden = true;
-      if (btn.dataset.mobileToggle !== undefined) {
-        btn.setAttribute('aria-label', 'Apri il menu');
-        document.body.classList.remove('menu-open');
-      }
+      document.body.classList.remove('menu-open');
       if (focusBack) btn.focus();
     };
-    const open = (btn: HTMLButtonElement, panel: HTMLElement) => {
-      pairs.forEach(([b, p]) => b && p && b !== btn && close(b, p));
+    btn?.addEventListener('click', () => {
+      if (!panel) return;
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      if (!open) return close();
       btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', 'Close menu');
       panel.hidden = false;
-      if (btn.dataset.mobileToggle !== undefined) {
-        btn.setAttribute('aria-label', 'Chiudi il menu');
-        document.body.classList.add('menu-open');
-      }
-    };
-
-    pairs.forEach(([btn, panel]) => {
-      if (!btn || !panel) return;
-      btn.addEventListener('click', () =>
-        btn.getAttribute('aria-expanded') === 'true' ? close(btn, panel) : open(btn, panel),
-      );
+      document.body.classList.add('menu-open');
     });
-
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      pairs.forEach(([b, p]) => b && p && !p.hidden && close(b, p, true));
+      if (panel && !panel.hidden) close(true);
+      // Close an open topic dropdown while keeping focus on its link.
+      const active = document.activeElement as HTMLElement | null;
+      const item = active?.closest<HTMLElement>('[data-topic]');
+      if (item) {
+        item.classList.add('is-dismissed');
+        item.querySelector<HTMLAnchorElement>('.topic-link')?.focus();
+      }
     });
-    document.addEventListener('click', (e) => {
-      if (!header.contains(e.target as Node)) pairs.forEach(([b, p]) => b && p && !p.hidden && close(b, p));
+    document.querySelectorAll<HTMLElement>('[data-topic]').forEach((item) => {
+      item.addEventListener('mouseleave', () => item.classList.remove('is-dismissed'));
+      item.addEventListener('focusout', (e) => {
+        if (!item.contains(e.relatedTarget as Node)) item.classList.remove('is-dismissed');
+      });
     });
-    // Chiude il mega-menu quando il focus esce dal pannello (navigazione da tastiera).
-    const [megaBtn, megaPanel] = pairs[0];
-    megaPanel?.addEventListener('focusout', (e) => {
-      const next = e.relatedTarget as Node | null;
-      if (megaBtn && next && !megaPanel.contains(next) && next !== megaBtn) close(megaBtn, megaPanel);
-    });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => {
-      const [mBtn, mPanel] = pairs[1];
-      if (mBtn && mPanel && !mPanel.hidden) close(mBtn, mPanel);
-    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => close());
   }
   setup();
 </script>
@@ -207,9 +190,8 @@ const isActive = (p: string) => current.startsWith(url(p));
     position: sticky;
     top: 0;
     z-index: 50;
-    /* Niente backdrop-filter: creerebbe un contenitore per il menu mobile (position: fixed). */
     background: #fff;
-    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 1px 0 var(--color-line);
   }
   .skip-link {
     position: absolute;
@@ -217,7 +199,7 @@ const isActive = (p: string) => current.startsWith(url(p));
     top: -3rem;
     z-index: 60;
     padding: 0.6rem 1rem;
-    border-radius: 0.4rem;
+    border-radius: 0.375rem;
     background: var(--color-bordeaux-700);
     color: #fff;
     font-weight: 600;
@@ -226,109 +208,76 @@ const isActive = (p: string) => current.startsWith(url(p));
   .skip-link:focus {
     top: 0.5rem;
   }
-  .header-bar {
+
+  /* Brand bar */
+  .brand-inner {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    height: 4rem;
+    gap: 0.75rem;
+    height: 3.75rem;
   }
   .header-logo {
     flex: none;
     text-decoration: none;
-    border-radius: 0.4rem;
-  }
-  .header-nav {
-    display: none;
-    margin-left: 1rem;
-  }
-  .header-nav ul {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
-  .nav-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-height: 2.5rem;
-    padding: 0.4rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.97rem;
-    font-weight: 600;
-    color: var(--color-ink);
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .nav-item:hover,
-  .nav-toggle[aria-expanded='true'] {
-    background: var(--color-bordeaux-50);
-    color: var(--color-bordeaux-700);
-  }
-  .nav-item[aria-current='page'] {
-    color: var(--color-bordeaux-700);
-    box-shadow: inset 0 -2px 0 var(--color-bordeaux-700);
-    border-radius: 0;
-  }
-  .nav-toggle svg {
-    transition: transform 0.15s;
-  }
-  .nav-toggle[aria-expanded='true'] svg {
-    transform: rotate(180deg);
+    border-radius: 0.375rem;
   }
   .header-search {
-    display: none;
     position: relative;
+    display: none;
+    flex: 1;
+    max-width: 30rem;
     margin-left: auto;
-    width: 100%;
-    max-width: 20rem;
+  }
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-ink-soft);
+    pointer-events: none;
   }
   .header-search input,
   .mobile-search input {
     width: 100%;
     min-height: 2.6rem;
-    padding: 0.5rem 2.75rem 0.5rem 1rem;
+    padding: 0.5rem 1rem 0.5rem 2.5rem;
     border: 1px solid var(--color-field);
-    border-radius: 999px;
-    background: var(--color-cream);
+    border-radius: 0.375rem;
+    background: #fff;
     font-size: 0.95rem;
     color: var(--color-ink);
+  }
+  .mobile-search input {
+    padding-left: 1rem;
   }
   .header-search input::placeholder,
   .mobile-search input::placeholder {
     color: var(--color-ink-faint);
   }
   .header-search input:focus {
-    background: #fff;
     border-color: var(--color-bordeaux-700);
   }
-  .search-btn {
-    position: absolute;
-    right: 0.3rem;
-    top: 50%;
-    transform: translateY(-50%);
-    display: grid;
-    place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 999px;
-    color: var(--color-bordeaux-700);
-    cursor: pointer;
-  }
-  .search-btn:hover {
-    background: var(--color-bordeaux-50);
+  .header-cta {
+    display: none;
+    min-height: 2.6rem;
+    padding-inline: 1.1rem;
+    font-size: 0.92rem;
   }
   .icon-btn {
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 999px;
+    border-radius: 0.375rem;
     color: var(--color-ink);
     cursor: pointer;
   }
   .icon-btn:hover {
     background: var(--color-bordeaux-50);
     color: var(--color-bordeaux-700);
+  }
+  .menu-btn {
+    margin-left: -0.6rem;
   }
   .search-mobile {
     margin-left: auto;
@@ -343,6 +292,122 @@ const isActive = (p: string) => current.startsWith(url(p));
     display: block;
   }
 
+  /* Topic bar */
+  .topic-bar {
+    display: none;
+    border-top: 1px solid var(--color-line);
+  }
+  .topic-list {
+    display: flex;
+    align-items: stretch;
+    gap: 0.1rem;
+    height: 2.9rem;
+  }
+  .topic-item {
+    position: static;
+    display: flex;
+  }
+  .topic-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0 0.7rem;
+    font-size: 0.92rem;
+    font-weight: 650;
+    color: var(--color-ink);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: inset 0 -3px 0 transparent;
+  }
+  .topic-link svg {
+    color: var(--color-ink-faint);
+  }
+  .topic-item:hover .topic-link,
+  .topic-item:focus-within .topic-link,
+  .topic-link[aria-current='page'] {
+    color: var(--color-bordeaux-700);
+    box-shadow: inset 0 -3px 0 var(--color-bordeaux-700);
+  }
+  .topic-sep {
+    width: 1px;
+    margin: 0.7rem 0.4rem;
+    background: var(--color-line);
+  }
+  .dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: none;
+    grid-template-columns: 1.3fr 1fr 1.3fr;
+    gap: 2.5rem;
+    padding: 1.75rem max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) 2rem;
+    background: #fff;
+    border-top: 1px solid var(--color-line);
+    box-shadow: 0 24px 40px -24px rgb(42 13 25 / 0.35);
+  }
+  .topic-item:hover .dropdown,
+  .topic-item:focus-within .dropdown {
+    display: grid;
+  }
+  .topic-item.is-dismissed .dropdown {
+    display: none;
+  }
+  .dd-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-bordeaux-50);
+    color: var(--color-bordeaux-700);
+  }
+  .dd-title {
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .dd-desc {
+    margin-top: 0.35rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .dd-all {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.92rem;
+    font-weight: 650;
+  }
+  .dd-label {
+    margin-bottom: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  .dd-col li + li {
+    margin-top: 0.5rem;
+  }
+  .dd-col li a {
+    font-size: 0.95rem;
+    font-weight: 550;
+    line-height: 1.35;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .dd-col li a:hover {
+    color: var(--color-bordeaux-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dd-empty {
+    font-size: 0.92rem;
+    color: var(--color-ink-faint);
+  }
+
   @media (min-width: 768px) {
     .header-search {
       display: block;
@@ -352,123 +417,27 @@ const isActive = (p: string) => current.startsWith(url(p));
     }
   }
   @media (min-width: 1024px) {
-    .header-nav {
+    .topic-bar {
       display: block;
     }
     .menu-btn {
       display: none;
     }
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .topic-link {
+      padding: 0 0.45rem;
+      font-size: 0.86rem;
+    }
   }
 
-  /* Mega-menu */
-  .mega {
-    position: absolute;
-    inset-inline: 0;
-    top: 100%;
-    background: #fff;
-    border-bottom: 1px solid var(--color-line);
-    box-shadow: 0 18px 40px -20px rgb(42 13 25 / 0.35);
-    max-height: calc(100vh - 4rem);
-    overflow-y: auto;
-  }
-  .mega-inner {
-    display: grid;
-    grid-template-columns: 1fr 15rem;
-    gap: 2.5rem;
-    padding-block: 1.75rem 2rem;
-  }
-  .mega-cats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem 1.75rem;
-  }
-  .mega-cat-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-serif);
-    font-size: 1.08rem;
-    font-weight: 650;
-    color: var(--color-ink);
-    text-decoration: none;
-  }
-  .mega-cat-title:hover {
-    color: var(--color-bordeaux-700);
-  }
-  .mega-icon {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.45rem;
-    background: var(--color-bordeaux-50);
-    color: var(--color-bordeaux-700);
-  }
-  .mega-cat ul {
-    margin-top: 0.5rem;
-    padding-left: 2.5rem;
-  }
-  .mega-cat li + li {
-    margin-top: 0.3rem;
-  }
-  .mega-cat li a {
-    font-size: 0.9rem;
-    line-height: 1.35;
-    color: var(--color-ink-soft);
-    text-decoration: none;
-  }
-  .mega-cat li a:hover {
-    color: var(--color-bordeaux-700);
-    text-decoration: underline;
-  }
-  .mega-empty {
-    margin-top: 0.4rem;
-    padding-left: 2.5rem;
-    font-size: 0.85rem;
-    color: var(--color-ink-faint);
-  }
-  .mega-side {
-    padding-left: 2rem;
-    border-left: 1px solid var(--color-line);
-  }
-  .mega-letters {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 0.3rem;
-    margin: 0.75rem 0 1rem;
-  }
-  .mega-letters a,
-  .mega-letters span {
-    display: grid;
-    place-items: center;
-    height: 1.9rem;
-    border-radius: 0.3rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-  .mega-letters a {
-    background: var(--color-bordeaux-50);
-    color: var(--color-bordeaux-700);
-    text-decoration: none;
-  }
-  .mega-letters a:hover {
-    background: var(--color-bordeaux-700);
-    color: #fff;
-  }
-  .mega-letters span {
-    color: #9e9497;
-  }
-  .mega-all {
-    display: block;
-    margin-top: 0.4rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  /* Menu mobile */
+  /* Mobile menu */
   .mobile {
     position: fixed;
-    inset: 4rem 0 0 0;
+    inset: 3.75rem 0 0 0;
     background: #fff;
     overflow-y: auto;
     border-top: 1px solid var(--color-line);
@@ -479,9 +448,6 @@ const isActive = (p: string) => current.startsWith(url(p));
   .mobile-search {
     display: flex;
     gap: 0.5rem;
-  }
-  .mobile-search input {
-    padding-right: 1rem;
   }
   .mobile-label {
     margin: 1.5rem 0 0.5rem;
@@ -494,7 +460,7 @@ const isActive = (p: string) => current.startsWith(url(p));
     min-height: 3rem;
     padding: 0.5rem 0.25rem;
     border-bottom: 1px solid var(--color-line);
-    font-weight: 600;
+    font-weight: 650;
     color: var(--color-ink);
     text-decoration: none;
   }

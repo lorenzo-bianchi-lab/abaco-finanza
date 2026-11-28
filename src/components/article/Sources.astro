@@ -1,64 +1,95 @@
 ---
+/** "Article Sources": collapsible, numbered list of primary sources. */
 import { formatDate, isoDate } from '@/lib/format';
+import { url } from '@/lib/url';
 
 interface Props {
-  items: readonly { title: string; publisher: string; url: string; accessedAt: Date }[];
+  items: readonly { title: string; publisher: string; url: string; accessedAt: Date; language?: string }[];
 }
 const { items } = Astro.props;
+const LANG: Record<string, string> = { it: 'Italian', fr: 'French', de: 'German', es: 'Spanish' };
 ---
 
-<section class="sources" aria-labelledby="fonti">
-  <h2 id="fonti">Fonti</h2>
-  <p class="sources-note">
-    Abaco cita solo fonti primarie (istituzioni, autorità, testi normativi). Le pagine sono state consultate nelle date indicate e potrebbero essere state aggiornate in seguito.
-  </p>
-  <ol>
-    {
-      items.map((s) => (
-        <li>
-          <span class="publisher">{s.publisher}</span>,{' '}
-          <a href={s.url} rel="noopener" class="link">
-            {s.title}
-          </a>
-          . Consultato il <time datetime={isoDate(s.accessedAt)}>{formatDate(s.accessedAt)}</time>.
-        </li>
-      ))
-    }
-  </ol>
+<section class="sources" aria-labelledby="article-sources">
+  <details>
+    <summary>
+      <h2 id="article-sources">Article Sources</h2>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </summary>
+    <div class="sources-body">
+      <p class="sources-note">
+        Abaco relies only on primary sources, such as central banks, regulators, statistical offices and official legal
+        texts, to support the facts in its articles. Each source was consulted on the date shown. Learn more in our
+        <a href={url('/editorial-guidelines/')}>editorial guidelines</a>.
+      </p>
+      <ol>
+        {
+          items.map((s) => (
+            <li>
+              {s.publisher}. “<a href={s.url} rel="noopener" class="src-link">{s.title}</a>.”{s.language && LANG[s.language] ? ` (In ${LANG[s.language]}.)` : ''} Accessed <time datetime={isoDate(s.accessedAt)}>{formatDate(s.accessedAt)}</time>.
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </details>
 </section>
 
 <style>
   .sources {
-    margin-top: 3rem;
-    padding-top: 2rem;
+    margin-top: 2.5rem;
     border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    padding: 0.6rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary svg {
+    transform: rotate(180deg);
   }
   h2 {
-    font-size: 1.4rem;
-    font-weight: 650;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .sources-body {
+    padding-bottom: 1.25rem;
   }
   .sources-note {
-    margin-top: 0.5rem;
-    font-size: 0.88rem;
-    color: var(--color-ink-faint);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  .sources-note a {
+    color: var(--color-bordeaux-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   ol {
     margin-top: 1rem;
     padding-left: 1.4rem;
     list-style: decimal;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.55;
   }
   li + li {
-    margin-top: 0.6rem;
+    margin-top: 0.55rem;
   }
   li::marker {
     color: var(--color-ink-faint);
   }
-  .publisher {
-    font-weight: 600;
-  }
-  .link {
+  .src-link {
+    color: var(--color-bordeaux-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
     overflow-wrap: anywhere;
   }
 </style>

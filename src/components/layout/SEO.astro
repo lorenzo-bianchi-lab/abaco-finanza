@@ -5,7 +5,7 @@ import { absoluteUrl, url } from '@/lib/url';
 export interface SeoProps {
   title: string;
   description: string;
-  /** Percorso della pagina (senza base). Default: pagina corrente. */
+  /** Page path (without base). Default: current page. */
   path?: string;
   ogType?: 'website' | 'article' | 'profile';
   publishedTime?: Date;
@@ -39,7 +39,7 @@ const ogImage = absoluteUrl('/og-default.png', Astro.site);
 {noindex && <meta name="robots" content="noindex, follow" />}
 
 <meta property="og:site_name" content={SITE.name} />
-<meta property="og:locale" content="it_IT" />
+<meta property="og:locale" content={SITE.ogLocale} />
 <meta property="og:type" content={ogType} />
 <meta property="og:title" content={isHome ? fullTitle : title} />
 <meta property="og:description" content={description} />
@@ -60,7 +60,7 @@ const ogImage = absoluteUrl('/og-default.png', Astro.site);
 <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
 <link rel="manifest" href={url('/site.webmanifest')} />
 <meta name="theme-color" content="#7a1f3d" />
-<link rel="alternate" type="application/rss+xml" title={`${SITE.name} — ultimi contenuti`} href={url('/rss.xml')} />
+<link rel="alternate" type="application/rss+xml" title={`${SITE.name} — latest articles`} href={url('/rss.xml')} />
 <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
 {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}

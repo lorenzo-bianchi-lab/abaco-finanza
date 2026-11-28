@@ -1,0 +1,48 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { SITE } from '@/site.config';
+import { url } from '@/lib/url';
+const email = SITE.contactEmail;
+---
+
+<PageLayout
+  title="Contact Us"
+  description="How to contact Abaco to report an error, suggest a topic or ask about the project."
+  path="/contact/"
+  eyebrow="Get in touch"
+  lead="Error reports, topic suggestions, questions about the project: we read every message."
+  updatedAt={new Date('2026-11-28')}
+>
+  <h2>Email</h2>
+  {
+    email ? (
+      <p>
+        You can write to the editorial team at <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+    ) : (
+      <p>
+        Editorial email address: <strong>[TO BE COMPLETED]</strong>. In the meantime, please use the public GitHub issues
+        described below.
+      </p>
+    )
+  }
+  <p>
+    Abaco does not use contact forms and does not collect data through the site: if you send an email, we will use your
+    address only to reply (see our <a href={url('/privacy-policy/')}>privacy policy</a>).
+  </p>
+
+  <h2>Report an Error</h2>
+  <p>
+    The fastest way is to open a public issue in the project repository on
+    <a href={SITE.issuesUrl} rel="noopener">GitHub</a> (a GitHub account is required). Include the page address, the
+    passage to correct and, if possible, an official source. Corrections follow our
+    <a href={url('/editorial-guidelines/')}>corrections policy</a>.
+  </p>
+
+  <h2>What We Can’t Do</h2>
+  <p>
+    We cannot provide personalized advice on investments, taxes or retirement, nor assess specific products or firms.
+    For that kind of request, please consult a licensed professional. If you have a dispute with a bank or an investment
+    firm, out-of-court complaint schemes run under the oversight of the financial supervisors may be available.
+  </p>
+</PageLayout>

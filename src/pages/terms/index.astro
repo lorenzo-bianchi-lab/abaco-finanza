@@ -1,19 +1,19 @@
 ---
-/** /termini/ non ha un indice proprio: rimanda al dizionario A-Z. */
+/** /terms/ has no index of its own: it redirects to the A-Z dictionary. */
 import { url } from '@/lib/url';
-const target = url('/dizionario/');
+const target = url('/dictionary/');
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Dizionario | Abaco</title>
+    <title>Financial Dictionary | Abaco</title>
     <meta name="robots" content="noindex" />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
     <link rel="canonical" href={new URL(target, Astro.site).toString()} />
   </head>
   <body>
-    <p>Questa pagina si è spostata: <a href={target}>vai al dizionario A-Z</a>.</p>
+    <p>This page has moved: <a href={target}>go to the A–Z financial dictionary</a>.</p>
   </body>
 </html>

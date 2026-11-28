@@ -5,19 +5,21 @@ import { CATEGORY_SLUGS } from './data/categories';
 import { SITE } from './site.config';
 
 /**
- * Schema dei contenuti editoriali (vedi docs/STYLE_GUIDE.md).
- * Due collection con schema comune: `termini` (voci di dizionario) e `guide`.
+ * Editorial content schema (see docs/STYLE_GUIDE.md).
+ * Two collections share one base schema: `terms` (dictionary entries) and `guides`.
  */
 
 const source = z.object({
-  /** Titolo del documento o della pagina citata. */
+  /** Real title of the cited page or document. */
   title: z.string().min(3),
-  /** Ente che pubblica (es. "Banca d'Italia"). Solo fonti primarie. */
+  /** Publishing institution (e.g. "European Central Bank"). Primary sources only. */
   publisher: z.string().min(2),
-  /** URL verificato manualmente: non inventare mai un URL. */
+  /** Manually verified URL: never invent a URL. */
   url: z.url(),
-  /** Data di consultazione (YYYY-MM-DD). */
+  /** Date the page was consulted (YYYY-MM-DD). */
   accessedAt: z.coerce.date(),
+  /** Language of the source when it is not English (e.g. "it"). */
+  language: z.string().length(2).optional(),
 });
 
 const faqItem = z.object({
@@ -35,33 +37,33 @@ const base = z.object({
   publishedAt: z.coerce.date(),
   updatedAt: z.coerce.date().optional(),
   keyTakeaways: z.array(z.string().min(10)).min(3).max(5),
-  /** Paragrafo di chiusura "In sintesi" (testo semplice). */
+  /** "The Bottom Line" closing paragraph (plain text). */
   bottomLine: z.string().min(80),
   sources: z.array(source).min(1),
   relatedTerms: z.array(z.string()).default([]),
   needsFactCheck: z.boolean().default(false),
-  /** Note interne per il fact-check (non pubblicate). */
+  /** Internal fact-check notes (never published). */
   factCheckNotes: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
   featured: z.boolean().default(false),
 });
 
-const termini = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/termini' }),
+const terms = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/terms' }),
   schema: base.extend({
     type: z.literal('term'),
-    /** Sigle o sinonimi mostrati nel dizionario (es. "P/E", "PE ratio"). */
+    /** Acronyms or synonyms shown in the dictionary (e.g. "P/E ratio"). */
     aka: z.array(z.string()).default([]),
     faq: z.array(faqItem).min(3).max(5),
   }),
 });
 
-const guide = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/guide' }),
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/guides' }),
   schema: base.extend({
     type: z.literal('guide'),
     faq: z.array(faqItem).max(8).default([]),
   }),
 });
 
-export const collections = { termini, guide };
+export const collections = { terms, guides };

@@ -1,7 +1,7 @@
 ---
 /**
- * Box newsletter: SOLO interfaccia. Nessun dato viene inviato o salvato:
- * non c'è un <form> con action, il pulsante mostra soltanto un avviso.
+ * Newsletter box: UI ONLY. No data is sent or stored: there is no <form>
+ * with an action, and the button only shows a notice.
  */
 import { url } from '@/lib/url';
 
@@ -14,27 +14,27 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
 
 <section class:list={['newsletter', compact && 'newsletter--compact']} aria-labelledby={`${id}-title`} data-newsletter>
   <div class="nl-text">
-    <p class="eyebrow nl-eyebrow">Newsletter · in arrivo</p>
-    <h2 id={`${id}-title`} class="nl-title">Un concetto di finanza alla settimana</h2>
+    <p class="eyebrow nl-eyebrow">Newsletter · coming soon</p>
+    <h2 id={`${id}-title`} class="nl-title">One financial concept a week, explained clearly</h2>
     <p class="nl-desc">
-      Stiamo preparando una newsletter con un termine spiegato bene e una guida pratica. Il servizio non è ancora attivo:
-      <a href={url('/newsletter/')}>scopri come funzionerà</a>.
+      We are preparing a newsletter with one dictionary term and one practical guide. It is not active yet:
+      <a href={url('/newsletter/')}>see how it will work</a>.
     </p>
   </div>
   <div class="nl-form">
-    <label for={`${id}-email`} class="nl-label">Indirizzo email</label>
+    <label for={`${id}-email`} class="nl-label">Email address</label>
     <div class="nl-row">
       <input
         id={`${id}-email`}
         type="email"
-        placeholder="nome@esempio.it"
+        placeholder="name@example.com"
         autocomplete="off"
         aria-describedby={`${id}-status`}
       />
-      <button type="button" class="btn nl-btn" data-newsletter-btn>Avvisami</button>
+      <button type="button" class="btn nl-btn" data-newsletter-btn>Notify me</button>
     </div>
     <p id={`${id}-status`} class="nl-status" role="status" aria-live="polite">
-      Nessun dato viene inviato o salvato: la newsletter non è ancora attiva.
+      No data is sent or stored: the newsletter is not active yet.
     </p>
   </div>
 </section>
@@ -48,7 +48,7 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
       if (input) input.value = '';
       if (status)
         status.textContent =
-          'Grazie! La newsletter non è ancora attiva: non abbiamo raccolto il tuo indirizzo. Torna a trovarci presto.';
+          'Thank you! The newsletter is not active yet, so we have not collected your address. Please check back soon.';
     });
     input?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -64,9 +64,9 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
     display: grid;
     gap: 1.5rem;
     padding: 2rem;
-    border-radius: 0.9rem;
-    background: var(--color-brass-50);
-    border: 1px solid var(--color-brass-100);
+    border-radius: 0.5rem;
+    background: var(--color-bordeaux-950);
+    color: #f3e9ec;
   }
   @media (min-width: 900px) {
     .newsletter:not(.newsletter--compact) {
@@ -75,22 +75,26 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
       padding: 2.5rem 3rem;
     }
   }
+  .newsletter :focus-visible {
+    outline-color: var(--color-brass-300);
+  }
   .nl-eyebrow {
-    color: var(--color-brass-800);
+    color: var(--color-brass-300);
   }
   .nl-title {
     margin-top: 0.4rem;
     font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
-    font-weight: 650;
+    font-weight: 800;
+    color: #fff;
   }
   .nl-desc {
     margin-top: 0.6rem;
     font-size: 1rem;
     line-height: 1.55;
-    color: var(--color-ink-soft);
+    color: #e5d4d9;
   }
   .nl-desc a {
-    color: var(--color-bordeaux-700);
+    color: #fff;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -99,6 +103,7 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
     margin-bottom: 0.4rem;
     font-size: 0.9rem;
     font-weight: 600;
+    color: #fff;
   }
   .nl-row {
     display: flex;
@@ -109,26 +114,27 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
     flex: 1 1 14rem;
     min-height: 2.9rem;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--color-field);
-    border-radius: 999px;
+    border: 1px solid #fff;
+    border-radius: 0.375rem;
     background: #fff;
     font-size: 1rem;
+    color: var(--color-ink);
   }
   .nl-row input::placeholder {
     color: var(--color-ink-faint);
   }
   .nl-btn {
     min-height: 2.9rem;
-    background: var(--color-bordeaux-700);
-    color: #fff;
+    background: var(--color-brass-300);
+    color: var(--color-bordeaux-950);
     cursor: pointer;
   }
   .nl-btn:hover {
-    background: var(--color-bordeaux-900);
+    background: #fff;
   }
   .nl-status {
     margin-top: 0.6rem;
     font-size: 0.85rem;
-    color: var(--color-ink-soft);
+    color: #d9c9ce;
   }
 </style>
