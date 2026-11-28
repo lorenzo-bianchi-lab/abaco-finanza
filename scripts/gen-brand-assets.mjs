@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Genera gli asset del brand a partire da SVG originali (vedi docs/BRAND.md):
+ * Generates the brand assets from original SVG (see docs/BRAND.md):
  * public/favicon.svg, favicon-32.png, apple-touch-icon.png, icon-512.png,
- * og-default.png (1200×630) e docs/assets/logo.svg.
- * Uso: node scripts/gen-brand-assets.mjs
+ * og-default.png (1200×630) and docs/assets/logo.svg.
+ * Usage: node scripts/gen-brand-assets.mjs
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
@@ -24,7 +24,7 @@ const mark = (size = 32, { bg = C.bordeaux, rod = C.blush, bead = C.brass } = {}
   </g>
 </svg>`.trim();
 
-// Favicon semplificato per 16-32 px: due grani per asta, tratti più spessi.
+// Simplified favicon for 16-32 px: two beads per rod, thicker strokes.
 const favicon = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" rx="7" fill="${C.bordeaux}"/>
@@ -45,9 +45,9 @@ const og = `
   <g fill="#e9c3cd" opacity="0.9">${Array.from({ length: 10 }, (_, i) => `<rect x="${700 + i * 48}" y="${630 - (90 + ((i * 53) % 170))}" width="30" height="${90 + ((i * 53) % 170)}" rx="5"/>`).join('')}</g>
   <g transform="translate(96 110) scale(3.2)">${mark(32).replace(/<\/?svg[^>]*>/g, '')}</g>
   <text x="230" y="186" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="700" fill="${C.bordeaux}">abaco</text>
-  <text x="96" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="${C.ink}">Capire la finanza,</text>
-  <text x="96" y="400" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="${C.bordeaux}">un concetto alla volta</text>
-  <text x="96" y="500" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#4a4446">Dizionario e guide di educazione finanziaria</text>
+  <text x="96" y="330" font-family="Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="${C.ink}">Finance, explained</text>
+  <text x="96" y="400" font-family="Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="${C.bordeaux}">one concept at a time</text>
+  <text x="96" y="500" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#4a4446">Financial dictionary and practical guides</text>
   <rect x="96" y="540" width="120" height="6" rx="3" fill="#b7832f"/>
 </svg>`.trim();
 
@@ -62,4 +62,4 @@ await sharp(Buffer.from(favicon), { density: 300 }).resize(32, 32).png().toFile(
 await sharp(Buffer.from(mark(180)), { density: 300 }).resize(180, 180).flatten({ background: C.bordeaux }).png().toFile(`${ROOT}public/apple-touch-icon.png`);
 await sharp(Buffer.from(mark(512)), { density: 300 }).resize(512, 512).png().toFile(`${ROOT}public/icon-512.png`);
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(`${ROOT}public/og-default.png`);
-console.log('Asset del brand generati.');
+console.log('Brand assets generated.');

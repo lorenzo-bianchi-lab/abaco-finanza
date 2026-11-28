@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Verifica degli esempi numerici pubblicati negli articoli.
- * Ogni file in scripts/examples/<slug>.mjs esporta un array di controlli:
+ * Verifies the numeric examples published in articles.
+ * Each file in scripts/examples/<slug>.mjs exports an array of checks:
  *   export default [
- *     { id: 'pe-base', text: 'P/E = 50 / 4 = 12,5', compute: () => 50 / 4, expected: 12.5, tolerance: 0.01 },
+ *     { id: 'pe-basic', text: 'P/E = 50 / 4 = 12.5', compute: () => 50 / 4, expected: 12.5, tolerance: 0.01 },
  *   ];
- * `expected` è il valore SCRITTO nel testo (già arrotondato); `tolerance` è
- * l'errore assoluto ammesso per l'arrotondamento (default 0,005).
- * Uso: node scripts/verify-examples.mjs   (codice di uscita 1 se un controllo fallisce)
+ * `expected` is the value WRITTEN in the text (already rounded); `tolerance` is
+ * the absolute error allowed for rounding (default 0.005).
+ * Usage: node scripts/verify-examples.mjs   (exit code 1 if any check fails)
  */
 import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -27,9 +27,9 @@ for (const file of files) {
     const tol = c.tolerance ?? 0.005;
     const ok = Number.isFinite(actual) && Math.abs(actual - c.expected) <= tol;
     if (!ok) failed++;
-    console.log(`  ${ok ? '✓' : '✗'} ${c.id}: ${c.text} → calcolato ${actual.toFixed(4)}, nel testo ${c.expected}${ok ? '' : '  ← NON CORRISPONDE'}`);
+    console.log(`  ${ok ? '✓' : '✗'} ${c.id}: ${c.text} → computed ${actual.toFixed(4)}, in text ${c.expected}${ok ? '' : '  ← MISMATCH'}`);
   }
 }
 
-console.log(`\n${total - failed}/${total} controlli superati in ${files.length} file.`);
+console.log(`\n${total - failed}/${total} checks passed in ${files.length} files.`);
 if (failed) process.exit(1);

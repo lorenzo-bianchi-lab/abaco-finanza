@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Verifica i rapporti di contrasto WCAG 2.1 delle coppie di colori usate nel sito.
- * Soglie: 4,5:1 testo normale, 3:1 testo grande (≥ 24px o ≥ 18,66px bold) e componenti UI.
- * Uso: node scripts/check-contrast.mjs
+ * Verifies WCAG 2.1 contrast ratios for the color pairs used on the site.
+ * Thresholds: 4.5:1 normal text, 3:1 large text (≥ 24px or ≥ 18.66px bold) and UI components.
+ * Usage: node scripts/check-contrast.mjs
  */
 const hex = (h) => h.replace('#', '').match(/.{2}/g).map((x) => parseInt(x, 16) / 255);
 const lum = (h) => {
@@ -21,30 +21,39 @@ const T = {
   slate50: '#f1f4f6', slate700: '#364a53', warn50: '#fff4e2', warn600: '#b45309', warn800: '#7a3606',
 };
 
-// [descrizione, primo piano, sfondo, soglia]
+// [description, foreground, background, threshold]
 const PAIRS = [
-  ['Testo principale', T.ink, T.paper, 4.5],
-  ['Testo secondario', T.inkSoft, T.paper, 4.5],
-  ['Testo terziario (date, meta)', T.inkFaint, T.paper, 4.5],
-  ['Testo terziario su crema', T.inkFaint, T.cream, 4.5],
-  ['Link e accenti bordeaux', T.b700, T.paper, 4.5],
-  ['Bordeaux su crema', T.b700, T.cream, 4.5],
-  ['Bordeaux su rosa (chip, callout definizione)', T.b700, T.b50, 4.5],
-  ['Bordeaux 800 su rosa (etichetta callout)', T.b800, T.b50, 4.5],
-  ['Bianco su bordeaux (pulsanti)', T.paper, T.b700, 4.5],
-  ['Bianco su bordeaux 800 (termine del giorno)', T.paper, T.b800, 4.5],
-  ['Testo chiaro su bordeaux 800', '#e5d4d9', T.b800, 4.5],
-  ['Testo footer su bordeaux 950', '#d9c9ce', T.b950, 4.5],
-  ['Link footer su bordeaux 950', '#f6eef0', T.b950, 4.5],
-  ['Titoli footer ottone su bordeaux 950', T.brass300, T.b950, 4.5],
-  ['Etichetta callout nota (ottone scuro)', T.brass800, T.brass50, 4.5],
-  ['Etichetta callout esempio (ardesia)', T.slate700, T.slate50, 4.5],
-  ['Etichetta callout attenzione', T.warn800, T.warn50, 4.5],
-  ['Testo su avviso fact-check', T.ink, T.warn50, 4.5],
-  ['Focus outline bordeaux su bianco (UI)', T.b700, T.paper, 3],
-  ['Focus outline ottone su bordeaux 950 (UI)', T.brass300, T.b950, 3],
-  ['Bordo campi di input su bianco (UI)', '#877d80', T.paper, 3],
-  ['Bordo campi di input su crema (UI)', '#877d80', T.cream, 3],
+  ['Body text', T.ink, T.paper, 4.5],
+  ['Article body text', '#262223', T.paper, 4.5],
+  ['Secondary text', T.inkSoft, T.paper, 4.5],
+  ['Tertiary text (dates, meta)', T.inkFaint, T.paper, 4.5],
+  ['Tertiary text on cream', T.inkFaint, T.cream, 4.5],
+  ['Bordeaux links and accents', T.b700, T.paper, 4.5],
+  ['Bordeaux on cream', T.b700, T.cream, 4.5],
+  ['Bordeaux on blush (Key Takeaways, definition callout)', T.b700, T.b50, 4.5],
+  ['Body text on blush (Key Takeaways)', T.ink, T.b50, 4.5],
+  ['Bordeaux 800 on blush (callout label)', T.b800, T.b50, 4.5],
+  ['White on bordeaux (buttons)', T.paper, T.b700, 4.5],
+  ['White on bordeaux 950 (Term of the Day)', T.paper, T.b950, 4.5],
+  ['Bordeaux 800 on white (A–Z letters)', T.b800, T.paper, 4.5],
+  ['Light text on bordeaux 950', '#e5d4d9', T.b950, 4.5],
+  ['Inactive letters on bordeaux 950 (decorative, aria-hidden)', '#8f7781', T.b950, 3],
+  ['Footer text on bordeaux 950', '#d9c9ce', T.b950, 4.5],
+  ['Footer links on bordeaux 950', '#f6eef0', T.b950, 4.5],
+  ['Brass headings on bordeaux 950', T.brass300, T.b950, 4.5],
+  ['Bordeaux 950 on brass (newsletter button)', T.b950, T.brass300, 4.5],
+  ['Tip callout label (dark brass)', T.brass800, T.brass50, 4.5],
+  ['Example callout label (slate)', T.slate700, T.slate50, 4.5],
+  ['Warning callout label', T.warn800, T.warn50, 4.5],
+  ['Text on fact-check notice', T.ink, T.warn50, 4.5],
+  ['Pros icons (green) on pros background (UI)', '#1d6b43', '#eef7f1', 3],
+  ['Cons icons (red) on cons background (UI)', '#a1302b', '#fcf0ef', 3],
+  ['Text on pros background', T.ink, '#eef7f1', 4.5],
+  ['Text on cons background', T.ink, '#fcf0ef', 4.5],
+  ['Bordeaux focus outline on white (UI)', T.b700, T.paper, 3],
+  ['Brass focus outline on bordeaux 950 (UI)', T.brass300, T.b950, 3],
+  ['Input field border on white (UI)', '#877d80', T.paper, 3],
+  ['Input field border on cream (UI)', '#877d80', T.cream, 3],
 ];
 
 let fail = 0;
@@ -52,7 +61,7 @@ for (const [label, fg, bg, min] of PAIRS) {
   const r = ratio(fg, bg);
   const ok = r >= min;
   if (!ok) fail++;
-  console.log(`${ok ? '✓' : '✗'} ${r.toFixed(2).padStart(5)}:1 (min ${min}) ${label} — ${fg} su ${bg}`);
+  console.log(`${ok ? '✓' : '✗'} ${r.toFixed(2).padStart(5)}:1 (min ${min}) ${label} — ${fg} on ${bg}`);
 }
-console.log(`\n${PAIRS.length - fail}/${PAIRS.length} coppie conformi.`);
+console.log(`\n${PAIRS.length - fail}/${PAIRS.length} pairs pass.`);
 if (fail) process.exit(1);

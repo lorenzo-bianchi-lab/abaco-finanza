@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Controlla che gli URL citati nelle fonti rispondano (HTTP 2xx/3xx) e che
- * appartengano a domini istituzionali ammessi (vedi docs/STYLE_GUIDE.md).
- * Uso: node scripts/check-sources.mjs
+ * Checks that every cited source URL answers (HTTP 2xx/3xx) and belongs to an
+ * allowed institutional domain (see docs/STYLE_GUIDE.md).
+ * Usage: node scripts/check-sources.mjs
  */
 import { readContentFiles } from './lib/content-files.mjs';
 
@@ -14,6 +14,7 @@ export const ALLOWED_DOMAINS = [
   'quellocheconta.gov.it', 'economiapertutti.bancaditalia.it', 'inps.it', 'ivass.it',
   'ifrs.org', 'fondazioneoic.eu', 'eur-lex.europa.eu', 'arbitrobancariofinanziario.it',
   'acf.consob.it', 'fitd.it', 'europarl.europa.eu', 'federalreserve.gov', 'worldbank.org',
+  'finra.org', 'treasury.gov', 'bls.gov', 'bea.gov', 'consumerfinance.gov', 'lavoro.gov.it', 'oecd-ilibrary.org',
 ];
 
 const allowed = (u) => {
@@ -33,13 +34,13 @@ for (const f of files) {
       status = `ERR ${e.cause?.code ?? e.name}`;
     }
     const domainOk = allowed(s.url);
-    // 401/403: molti siti istituzionali bloccano i client automatici; va verificato a mano.
+    // 401/403: many institutional sites block automated clients; verify manually.
     const botBlocked = /^40[13]$/.test(status);
     const ok = (/^[23]/.test(status) || botBlocked) && domainOk;
     if (!ok) bad++;
     const mark = !ok ? '✗' : botBlocked ? '⚠' : '✓';
-    console.log(`${mark} [${status}]${botBlocked ? ' [anti-bot: verificare manualmente]' : ''}${domainOk ? '' : ' [DOMINIO NON AMMESSO]'} ${f.slug} → ${s.url}`);
+    console.log(`${mark} [${status}]${botBlocked ? ' [bot protection: verify manually]' : ''}${domainOk ? '' : ' [DOMAIN NOT ALLOWED]'} ${f.slug} → ${s.url}`);
   }
 }
-console.log(`\n${bad} fonti da controllare.`);
+console.log(`\n${bad} sources to check.`);
 if (bad) process.exitCode = 1;
