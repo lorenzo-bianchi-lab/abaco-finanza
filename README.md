@@ -29,7 +29,7 @@ markets, banking, crypto, taxes and corporate finance. It is a university projec
 | Search | [Pagefind](https://pagefind.app) (static index, in-browser search) |
 | Formulas | KaTeX, rendered at build time (HTML + MathML) |
 | SEO | sitemap, RSS, Open Graph, JSON-LD |
-| Fonts | Inter and Source Serif 4 via Fontsource (self-hosted) |
+| Fonts | Source Sans Pro and Cabin via Fontsource (self-hosted, OFL) |
 | Hosting | GitHub Pages via GitHub Actions |
 
 ## Commands

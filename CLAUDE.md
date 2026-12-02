@@ -9,10 +9,10 @@ tool output.
 - **Abaco** is an English-language financial education site (dictionary + guides) with
   a European perspective. It is a university project by **Lorenzo Bianchi** (Bocconi
   degree, ESCP master's program).
-- The reference model is Investopedia **as a type of site only**: information
-  architecture, page anatomy and editorial quality (A–Z dictionary, guides, Key
-  Takeaways, Pros and Cons, FAQs, The Bottom Line, Article Sources, Related Terms).
-  Abaco is **not a clone**: brand, logo, palette, texts and images are original.
+- The reference model is Investopedia. **Owner decision of December 2, 2026:** the
+  visual design (colors, fonts, sizes, layout, page anatomy and components) replicates
+  the reference portal. What stays **original** and must never be copied: the name and
+  logo (Abaco), every text, every photo and illustration, icons.
 - The repository is public and is reviewed by a project supervisor: every phase ends
   with a report in `docs/reports/FASE-N.md`.
 - Site: https://lorenzo-bianchi-lab.github.io/abaco-finanza/ — repo:
@@ -23,12 +23,16 @@ tool output.
 ## Non-negotiable rules
 
 ### Copyright and trademarks
-- **Never open, download, scrape or paraphrase** Investopedia pages or other
-  editorial/educational sites (finance blogs, competing portals, encyclopedias). From
-  Investopedia we take only the idea: page types and generic structure.
-- No name, logo, slogan, brand color, icon, illustration or text from Investopedia or
-  third parties. The site must never be mistaken for Investopedia.
-- Images: only SVG and charts we create, or freely licensed images with attribution,
+- Investopedia pages may be inspected **only to measure visual style** (computed colors,
+  font names, sizes, spacing, layout). **Never copy, scrape, download or paraphrase**
+  their texts, and never reuse their photos, illustrations, logos, icons or slogans. The
+  same applies to any other editorial/educational site.
+- Articles are written from scratch on our chosen topics, **without reading the
+  reference's article on the same topic**: rewriting someone else's article "similar
+  but not identical" is a derivative work and is not allowed.
+- Fonts: only freely licensed fonts (Source Sans Pro and Cabin are SIL OFL).
+- Name and logo stay "Abaco": the site must never present itself as Investopedia.
+- Images: only SVG and charts we create, or freely licensed photos with attribution,
   recorded in `docs/CREDITS.md`.
 
 ### Content
@@ -55,7 +59,7 @@ tool output.
 
 ### Privacy and technology
 - No trackers, analytics, third-party cookies, ads, login, comments or CMS. Fonts are
-  self-hosted (`@fontsource` packages, OFL license).
+  self-hosted (`@fontsource` packages: Source Sans Pro and Cabin, OFL license).
 - The newsletter is UI only: no data is sent or stored.
 - WCAG 2.1 AA accessibility: verified contrast, visible focus, alt text, correct
   heading hierarchy (one H1 per page).

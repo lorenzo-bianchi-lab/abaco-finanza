@@ -4,6 +4,24 @@ All notable changes to the project. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-12-02 · Phase 0: visual alignment with the reference
+
+### Changed
+- Owner decision: the visual design now replicates the reference finance portal.
+  Fonts switched to Source Sans Pro (body) and Cabin semi-bold (headings), both OFL;
+  palette switched to near-black text, blue links (#0758A7), dark-blue buttons
+  (#333E8B), navy footer (#323A56), light grays and coral corner rules.
+- Header: brand bar with search icon, Newsletters link and DICTIONARY button; uppercase
+  topic bar with dropdowns; "Top Stories" strip.
+- Articles: three-column layout (table of contents, 596 px text column, right rail),
+  48 px headline with dek, uppercase byline, "Abaco / Illustration" caption, Key
+  Takeaways and callouts with coral corner brackets, topic chips at the end.
+- Brand assets regenerated in the new palette; contrast checks updated (29/29 pass).
+
+### Unchanged by design
+- Name, logo, texts and images remain original; no text, photo or illustration from the
+  reference site is used.
+
 ## [0.1.0] — 2026-11-28 · Phase 0: foundation
 
 ### Added

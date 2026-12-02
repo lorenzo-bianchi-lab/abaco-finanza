@@ -4,116 +4,83 @@
 
 **Abaco** is the Italian word for abacus, the counting tool used for centuries by
 merchants and bankers, and recalls the medieval Italian *abacus schools* where the
-arithmetic of trade was taught. The name is short, memorable, signals the project's
-European roots and contains no reference to existing brands in the sector (no "-pedia"
-suffix, no "invest-" prefix).
+arithmetic of trade was taught. The name contains no reference to existing brands in the
+sector.
 
 - **Tagline:** "Finance, explained one concept at a time"
 - **Descriptor:** financial education
 - **Personality:** authoritative but approachable, sober, precise, never promotional.
 
-## Look and feel
+## Visual design: aligned with the reference portal
 
-The layout follows the conventions of large finance-reference portals, which readers
-already know how to use: white pages, a two-tier sticky header with a topic bar and
-dropdowns, bold sans-serif headlines, a lead illustration on every article, a Key
-Takeaways box, Pros and Cons columns, FAQs, The Bottom Line, collapsible Article
-Sources, Related Terms and a "Term of the Day". Color is used sparingly: mostly ink on
-white, with the brand accent for links, labels and a few dark bands.
+**Owner decision of December 2, 2026:** colors, fonts, sizes, layout and components
+replicate the reference finance portal (Investopedia). The values below were measured
+from the reference's computed styles; no file, text or image was copied.
 
-What stays **ours**: the name, the logo, the palette, the illustrations and every word
-of text. Nothing is copied from Investopedia or any other site.
+What stays **original**: the Abaco name and logo, every text, every illustration and
+photo, and the icons.
 
-## Palette: three options considered
+> History: Phase 0 initially used an original "Bordeaux & Brass" palette with Inter and
+> Source Serif 4 (two alternatives, "Juniper & Saffron" and "Slate & Coral", were
+> rejected). It was replaced by this palette on December 2, 2026. See `CHANGELOG.md`.
 
-Criteria: (1) no resemblance to the visual identity of Investopedia or other finance
-portals; (2) WCAG 2.1 AA contrast with white text and on white backgrounds; (3) a warm,
-editorial tone suited to long reads. We deliberately avoided blue/navy and green/teal,
-the most common hues among banks, brokers and finance portals.
+## Palette
 
-### Option A — "Bordeaux & Brass" ✅ chosen
-
-| Role | Name | HEX | Notes |
+| Role | Token | HEX | Contrast on white |
 |---|---|---|---|
-| Primary | Bordeaux 700 | `#7a1f3d` | links, buttons, labels (10.0:1 on white) |
-| Primary dark | Bordeaux 950 | `#2a0d19` | footer, Term of the Day band, newsletter |
-| Light tint | Bordeaux 50 | `#fbf3f5` | Key Takeaways box, definition callouts |
-| Accent | Brass 500 | `#b7832f` | decorative only (rules, borders) |
-| Accent on dark | Brass 300 | `#e2c48a` | labels and focus rings on dark (10.7:1) |
-| Text | Ink | `#1d1a1b` | 17.3:1 on white |
-| Secondary text | Ink soft | `#4a4446` | 9.5:1 on white |
-| Surface | Cream | `#faf7f3` | alternate sections, boxes |
+| Body text | `ink` | `#0d0d0d` | 19.4:1 |
+| Secondary text | `ink-soft` | `#4d4d4d` | 8.5:1 |
+| Dek, captions, dates | `ink-faint` | `#595959` | 7.0:1 |
+| Links | `brand-700` | `#0758a7` | 7.1:1 |
+| Buttons, CTA, active tabs | `brand-800` | `#333e8b` | 9.5:1 |
+| Footer, Term of the Day, newsletter | `brand-950` | `#323a56` | 11.2:1 |
+| Light blue tint | `brand-50` | `#eef3fb` | — |
+| Corner rules (Key Takeaways, callouts) | `accent-500` | `#ff8c6c` | decorative |
+| Coral on navy (labels, focus) | `accent-300` | `#ffb39e` | — |
+| Light gray surfaces | `cream` | `#f5f5f6` | — |
+| Rules and borders | `line` / `line-strong` | `#d9d9d9` / `#c7c7c7` | decorative |
+| Form field borders | `field` | `#767676` | 4.5:1 (WCAG 1.4.11) |
 
-Why: bordeaux is unusual in finance and therefore recognizable; it has an editorial
-register (print, books) and a link to the Italian tradition; brass recalls the beads of
-the abacus. Usage note: in charts red often means losses, so **bordeaux is never used to
-encode data** (a dedicated chart palette is planned for Phase 1).
-
-### Option B — "Juniper & Saffron" (rejected)
-
-| Role | HEX |
-|---|---|
-| Primary | `#1f5d4c` (juniper green) |
-| Accent | `#e3a21a` (saffron) |
-| Surface | `#f6f8f4` |
-
-Rejected: green is very common among investing apps and fintechs and suggests "gains",
-which risks a promotional tone. Saffron on white reaches only 2.2:1.
-
-### Option C — "Slate & Coral" (rejected)
-
-| Role | HEX |
-|---|---|
-| Primary | `#2f3e46` (slate) |
-| Accent | `#e4572e` (coral) |
-| Surface | `#f5f7f8` |
-
-Rejected: from a distance slate blends with the blue-gray of many banks and news sites,
-and coral on white reaches only 3.7:1, below the 4.5:1 needed for text.
-
-## Functional colors
-
-| Use | Background | Border / text |
-|---|---|---|
-| Definition callout | `#fbf3f5` | `#7a1f3d` / `#621832` |
-| Example callout | `#f1f4f6` | `#48606b` / `#364a53` |
-| Important callout | `#faf7f3` | `#1d1a1b` |
-| Tip callout | `#fbf5e9` | `#b7832f` / `#5f410e` |
-| Warning callout and fact-check notice | `#fff4e2` | `#b45309` / `#7a3606` |
-| Pros column | `#eef7f1` | `#1d6b43` |
-| Cons column | `#fcf0ef` | `#a1302b` |
-| Form field borders | — | `#877d80` (≥ 3:1, WCAG 1.4.11) |
-
-Every pair is checked by `npm run check:contrast`.
+Functional colors: Pros `#1d6b43` on `#eef7f1`, Cons `#a1302b` on `#fcf0ef`, warning
+`#b45309` / `#7a3606` on `#fff4e2`. Every pair is checked by `npm run check:contrast`
+(29/29 pass).
 
 ## Typography
 
-- **Headlines and UI:** Inter (variable), bold to extra-bold (700-800), tight letter
-  spacing, Title Case headings.
-- **Body text:** Inter, 18 px, 1.7 line height, 720 px maximum column.
-- **Wordmark only:** Source Serif 4 (variable, weight 650).
+- **Body and UI:** Source Sans Pro 400/600/700, 18 px, 27 px line height (1.5),
+  letter spacing 0.05 px.
+- **Headings, navigation, labels:** Cabin semi-bold (600). Article title 48 px, section
+  headings 29 px; navigation and labels 14 px uppercase with 1 px letter spacing.
 - Both fonts use the SIL Open Font License, are distributed through Fontsource and are
-  **hosted on the site** (no requests to third-party servers). See `docs/CREDITS.md`.
+  **hosted on the site** (no third-party requests). See `docs/CREDITS.md`.
+
+## Layout and components
+
+- Header: brand bar (logo, search icon, "Newsletters", dark-blue DICTIONARY button),
+  uppercase topic bar with dropdowns, "Top Stories" strip on light gray.
+- Article: three columns at ≥ 1280 px — table of contents (224 px, left border list),
+  text column (596 px), right rail (dictionary box, read next). 48 px headline, gray dek,
+  uppercase byline with coral underline, lead image with "Abaco / Illustration" caption.
+- Key Takeaways and callouts: transparent box with 2 px coral corner brackets (top-left
+  and bottom-right), uppercase 14 px heading.
+- Topic chips: rounded pills with 1 px black border.
+- Footer: navy background, white text, multi-column links.
 
 ## Logo
 
-- **Mark:** a stylized abacus in a rounded square: three rods with nine brass beads on
-  bordeaux. The offset arrangement of the beads suggests a calculation in progress.
-- **Wordmark:** "abaco" in lowercase, Source Serif 4 weight 650, bordeaux 700.
+- **Mark:** a stylized abacus in a rounded square: three white rods with nine coral beads
+  on dark blue `#333e8b`.
+- **Wordmark:** "abaco" in lowercase, Cabin semi-bold, near-black.
 - **Favicon:** simplified mark (two beads per rod, thicker strokes) legible at 16 px.
 - Files: `docs/assets/logo.svg`, `docs/assets/mark.svg`, `public/favicon.svg`; PNGs are
   generated by `npm run brand`.
-- Clear space: at least half the mark's height on every side. Do not distort or recolor,
-  except for the light version on dark backgrounds (cream mark, bordeaux beads).
 
-## Illustrations and icons
+## Illustrations and photos
 
-- Topic icons are original line drawings (1.7 stroke, 24 px grid).
-- Article and card images are **geometric SVG illustrations generated in code** (bars,
-  lines and beads), deterministic for each article and tinted by topic: no stock photos,
-  no third-party artwork. Captions read "Illustration: Abaco".
-- Any future image must have a free license, attribution and an entry in
-  `docs/CREDITS.md`.
+- Lead and card images are geometric SVG illustrations generated in code, tinted by
+  topic: no stock photos, no third-party artwork.
+- Photos, if added, must have a free license and attribution recorded in
+  `docs/CREDITS.md`. Photos from the reference site are never used.
 
 ## Voice
 

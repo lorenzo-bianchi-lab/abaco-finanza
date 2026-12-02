@@ -18,8 +18,8 @@ No third-party photographs or illustrations are used in Phase 0.
 
 | Font | Author | License | Distribution |
 |---|---|---|---|
-| Inter | Rasmus Andersson | SIL Open Font License 1.1 | `@fontsource-variable/inter`, hosted on the site |
-| Source Serif 4 | Frank Grießhammer for Adobe | SIL Open Font License 1.1 | `@fontsource-variable/source-serif-4`, hosted on the site |
+| Source Sans Pro | Paul D. Hunt for Adobe | SIL Open Font License 1.1 | `@fontsource/source-sans-pro`, hosted on the site |
+| Cabin | Pablo Impallari, Igino Marini | SIL Open Font License 1.1 | `@fontsource-variable/cabin`, hosted on the site |
 | KaTeX fonts | KaTeX | SIL Open Font License 1.1 / MIT | included in the `katex` package |
 
 ## Software

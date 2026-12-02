@@ -207,3 +207,36 @@ December 16-17, 2026 meeting.
    COVIP instructions are confirmed?
 8. **Name check.** "Abaco" is a common word used by several companies; a trademark search
    is advisable before any use beyond the university project.
+
+## 8. Addendum — December 2, 2026: visual alignment with the reference
+
+After the phase was closed, the project owner asked for the site to look **the same as
+the reference portal** (colors, fonts, layout), keeping only the name/logo distinct.
+
+**Done (owner's decision, recorded in `CLAUDE.md` and `docs/BRAND.md`):**
+- Colors, fonts and metrics were **measured** from the reference's computed styles in a
+  browser (no files, texts or images were downloaded or copied): Source Sans Pro for body
+  text, Cabin semi-bold for headings (both free OFL fonts, self-hosted), near-black text,
+  blue links `#0758A7`, dark-blue buttons `#333E8B`, navy footer `#323A56`, coral corner
+  rules on Key Takeaways and callouts.
+- Header with uppercase topic bar and "Top Stories" strip; three-column article layout
+  (table of contents, 596 px text column, right rail); 48 px headline with dek; uppercase
+  byline; topic chips.
+- Checks after the change: build ✓, 7,097 internal links ✓, content structure 10/10 ✓,
+  `astro check` 0 errors ✓, contrast 29/29 ✓, responsive 20 pages × 3 widths with no
+  overflow and one H1 per page ✓.
+
+**Not done, by design:**
+- **Texts:** the owner suggested rewriting the reference's articles "similar but not
+  identical". That would be a derivative work of copyrighted texts, so articles continue
+  to be written from scratch on chosen topics, without reading the reference's article on
+  the same topic.
+- **Photos and illustrations:** the reference's images are copyrighted (photo agencies,
+  illustrators). The site keeps its generated SVG illustrations; freely licensed photos
+  can be added with attribution once the owner approves the files to download.
+
+**Open question for the supervisor:** the owner's decision makes the site's look very
+close to an existing commercial brand. Even with a different name and logo, an identical
+trade dress can raise unfair-competition concerns (Italian Civil Code art. 2598) if the
+site is ever used outside the university context. A confirmation from the supervisor is
+advisable.
