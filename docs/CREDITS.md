@@ -14,8 +14,9 @@ must be added here **before** publication.
 
 ## Photographs
 
-Downloaded on December 2, 2026 from Unsplash with the owner's approval, at 1,600 px width,
-into `src/assets/photos/`. All are free to use under the
+Downloaded on December 2, 2026 from Unsplash with the owner's approval (10 photos for the
+Phase 0 pilot articles, then 36 for the Phase 1 articles), at 1,600 px width, into
+`src/assets/photos/`. All are free to use under the
 [Unsplash License](https://unsplash.com/license) (commercial and non-commercial use,
 no permission needed; attribution not required but given). Each photo is credited in the
 article caption ("Abaco / Photo: Author on Unsplash") and registered in
@@ -33,6 +34,42 @@ article caption ("Abaco / Photo: Author on Unsplash") and registered in
 | `how-to-read-financial-statements.jpg` | How to Read Financial Statements | Aaron Lefler | https://unsplash.com/photos/Vs6ip7fsld8 |
 | `ecb-monetary-policy.jpg` | How ECB Monetary Policy Works | Fabian Kleiser | https://unsplash.com/photos/PvjMWiOOCkw |
 | `pension-funds-italy.jpg` | How Pension Funds Work in Italy | Matt Bennett | https://unsplash.com/photos/78hTqvjYMS4 |
+| `stock.jpg` | Stock | Austin Distel | https://unsplash.com/photos/EMPZ7yRZoGw |
+| `dividend.jpg` | Dividend | micheile henderson | https://unsplash.com/photos/lZ_4nPFKcV8 |
+| `mutual-fund.jpg` | Mutual Fund | Vitaly Gariev | https://unsplash.com/photos/YR4zsA7QwRk |
+| `rate-of-return.jpg` | Rate of Return | Isaac Smith | https://unsplash.com/photos/6EnTPvPPL6I |
+| `asset-allocation.jpg` | Asset Allocation | Cht Gsml | https://unsplash.com/photos/q21XvpB7uQU |
+| `emergency-fund.jpg` | Emergency Fund | Towfiqu barbhuiya | https://unsplash.com/photos/0ITvgXAU5Oo |
+| `mortgage.jpg` | Mortgage | Tierra Mallorca | https://unsplash.com/photos/rgJ1J8SDEAY |
+| `apr.jpg` | Annual Percentage Rate (APR) | rupixen | https://unsplash.com/photos/Q59HmzK38eQ |
+| `tfr.jpg` | TFR (Italian Severance Pay) | Tim van der Kuip | https://unsplash.com/photos/s-aRz4D_b5I |
+| `gdp.jpg` | Gross Domestic Product (GDP) | Timelab | https://unsplash.com/photos/sWOvgOOFk1g |
+| `interest-rate.jpg` | Interest Rate | Declan Sun | https://unsplash.com/photos/kdbe0_1kSDU |
+| `recession.jpg` | Recession | Tim Mossholder | https://unsplash.com/photos/4TsDHnlUfqc |
+| `public-debt.jpg` | Public Debt | Marco Oriolesi | https://unsplash.com/photos/wqLGlhjr6Og |
+| `current-account.jpg` | Current Account | Towfiqu barbhuiya | https://unsplash.com/photos/HNPrWOH2Z8U |
+| `iban.jpg` | IBAN (International Bank Account Number) | Austin Distel | https://unsplash.com/photos/744oGeqpxPQ |
+| `stock-exchange.jpg` | Stock Exchange | Oliver Hale | https://unsplash.com/photos/coRz43dDXC4 |
+| `stock-market-index.jpg` | Stock Market Index | Markus Spiske | https://unsplash.com/photos/XrIfY_4cK1w |
+| `leverage.jpg` | Leverage | Markus Winkler | https://unsplash.com/photos/kXjBMw_wHx8 |
+| `bid-ask-spread.jpg` | Bid-Ask Spread | paws and prints | https://unsplash.com/photos/y7t1xsahSaE |
+| `blockchain.jpg` | Blockchain | JJ Ying | https://unsplash.com/photos/PDxYfXVlK2M |
+| `bitcoin.jpg` | Bitcoin | Kanchanara | https://unsplash.com/photos/7E3QGntO66M |
+| `stablecoin.jpg` | Stablecoin | Vagaro | https://unsplash.com/photos/Iingrw2ZVYs |
+| `marginal-tax-rate.jpg` | Marginal Tax Rate | Lindsay Henwood | https://unsplash.com/photos/7_kRuX1hSXM |
+| `capital-gains-tax.jpg` | Capital Gains Tax | Jakub Żerdzicki | https://unsplash.com/photos/8wLZi9OhsWU |
+| `withholding-tax.jpg` | Withholding Tax | Markus Spiske | https://unsplash.com/photos/ms6N-gBtbCQ |
+| `tax-deduction.jpg` | Tax Deduction | Am | https://unsplash.com/photos/fK3R3T5KmIs |
+| `balance-sheet.jpg` | Balance Sheet | Piret Ilver | https://unsplash.com/photos/98MbUldcDJY |
+| `income-statement.jpg` | Income Statement | Kelly Sikkema | https://unsplash.com/photos/0oZpRxG5Hkk |
+| `ebitda.jpg` | EBITDA | Simon Kadula | https://unsplash.com/photos/8gr6bObQLOI |
+| `return-on-equity.jpg` | Return on Equity (ROE) | Benjamin Child | https://unsplash.com/photos/GWe0dlVD9e0 |
+| `how-to-start-investing.jpg` | How to Start Investing: A Beginner's Guide | Volodymyr Hryshchenko | https://unsplash.com/photos/x_OKGbxB3fA |
+| `household-budget.jpg` | How to Make a Household Budget | Giorgio Tomassetti | https://unsplash.com/photos/LtU_A0NHHtU |
+| `fixed-vs-variable-mortgage.jpg` | Fixed-Rate vs. Variable-Rate Mortgages | Tobias Arweiler | https://unsplash.com/photos/LwfHZQzgHKg |
+| `how-the-stock-market-works.jpg` | How the Stock Market Works | David Vives | https://unsplash.com/photos/xnzSgqyP8Hs |
+| `online-financial-scams.jpg` | Online Financial Scams: How to Spot Them | Kasia Derenda | https://unsplash.com/photos/Fl3Rf_t8dMs |
+| `cryptocurrency-risks.jpg` | Cryptocurrencies: What They Are and Their Risks | Adam Śmigielski | https://unsplash.com/photos/K5mPtONmpHM |
 
 No photographs or illustrations from the reference site (or any other editorial site)
 are used. Articles without a registered photo fall back to the generated illustration.
