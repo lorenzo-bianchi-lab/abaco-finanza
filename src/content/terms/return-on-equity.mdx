@@ -1,0 +1,140 @@
+---
+title: "Return on Equity (ROE)"
+description: "Return on equity (ROE) measures the profit a company earns on its shareholders’ capital. Learn the formula, the DuPont breakdown, and how leverage skews it."
+type: term
+category: corporate-finance
+subcategory: ratios
+tags: [ratios, profitability, financial-statements, leverage, valuation]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+aka: ["ROE", "return on shareholders’ equity"]
+keyTakeaways:
+  - "Return on equity (ROE) divides net income by shareholders’ equity, showing how much profit a company earns on each euro of capital its owners have invested or left in the business."
+  - "Using average equity for the year, rather than year-end equity, matches a profit earned over twelve months with the capital available during those months."
+  - "The DuPont decomposition splits ROE into net margin, asset turnover, and an equity multiplier, separating profitability, efficiency, and financial leverage."
+  - "Debt can raise ROE when the business earns more on its assets than it pays on borrowing, but it magnifies losses as well as gains."
+  - "Tiny or negative equity, share buybacks, and one-off gains can all make ROE misleading, so it should be read alongside ROA, ROIC, and debt ratios."
+bottomLine: "ROE is the most direct measure of how well a company rewards its shareholders’ capital, and the DuPont breakdown shows where that return comes from: margins, efficient use of assets, or debt. A high ROE is attractive only if it does not rest on heavy borrowing, a shrunken equity base, or one-off gains. Compare it over several years, with similar companies, and with ROA and ROIC before drawing conclusions."
+faq:
+  - question: "What is a good ROE?"
+    answer: "There is no universal threshold. ROE should be compared with similar companies, with the company’s own history, and with the return shareholders require for the risk they take, known as the cost of equity. For reference, the ECB reported an aggregate annualized ROE of 10.73% for the large euro area banks it supervises in the second quarter of 2026."
+  - question: "Can ROE be negative?"
+    answer: "Yes. A net loss produces a negative ROE. The ratio also loses meaning when equity itself is negative: a loss-making company with negative equity would show a positive ROE, which is why analysts flag such cases instead of ranking them."
+  - question: "Is ROE the return I earn as a shareholder?"
+    answer: "No. ROE relates profit to book equity, while investors pay the market price. Gamma Tools earns 15% on book equity of €10 million, but at an assumed €18 a share investors pay €18 million, so the same profit is about 8.3% of the price paid. Shareholder returns also depend on dividends and price changes."
+sources:
+  - title: "ECB publishes supervisory banking statistics on significant institutions for the second quarter of 2026"
+    publisher: "European Central Bank (Banking Supervision)"
+    url: "https://www.bankingsupervision.europa.eu/press/pr/date/2026/html/ssm.pr260915~7917ca1416.en.html"
+    accessedAt: 2026-12-02
+  - title: "Codice civile (R.D. 16 marzo 1942, n. 262), art. 2447 – Riduzione del capitale sociale al di sotto del limite legale"
+    publisher: "Normattiva (Presidenza del Consiglio dei Ministri)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2447"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Beginners’ Guide to Financial Statements"
+    publisher: "U.S. Securities and Exchange Commission"
+    url: "https://www.sec.gov/files/investor/pubs/begfinstmtguide.htm"
+    accessedAt: 2026-12-02
+relatedTerms: [balance-sheet, income-statement, ebitda, leverage, price-to-earnings-ratio, dividend, market-capitalization, wacc, rate-of-return]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is Return on Equity (ROE)?
+
+Return on equity (ROE) is a profitability ratio that divides a company's net income by its shareholders' equity. It shows how much profit the business generates for each euro of capital that its owners have put in or left in the company.
+
+Equity here is **book value**, the figure on the [balance sheet](/terms/balance-sheet/): share capital, reserves, and retained profits. ROE therefore measures the return on the capital shareholders have committed, not on the market value of their shares.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Return on Equity Works
+
+ROE links the [income statement](/terms/income-statement/), which supplies net income, to the balance sheet, which supplies equity. Because profit is earned over a year, ROE is an annual measure. Figures for shorter periods are usually **annualized**: the ECB, for example, reported that the aggregate annualized ROE of the significant euro area banks it supervises was 10.73% in the second quarter of 2026, the highest value since its series began in 2015.
+
+An ROE is most useful compared with something: the company's past, its competitors, and the **cost of equity**, the return shareholders require for the risk they bear. A company whose ROE stays below its cost of equity is, over time, not earning enough to justify the capital it uses.
+
+## ROE Formula and Calculation
+
+<Formula tex="ROE = \frac{\text{Net income}}{\text{Equity}} \times 100" caption="Return on equity" label="ROE equals net income divided by equity, times 100">
+
+- **Net income**: profit after interest and taxes for the year. For a group, use the profit attributable to the parent company's shareholders.
+- **Equity**: shareholders' equity, either at year-end or as the average of the opening and closing balances. For a group, exclude non-controlling interests.
+
+</Formula>
+
+**Average vs. ending equity.** Year-end equity already includes the year's retained profit, and it can be distorted by a capital increase or large dividend near the reporting date. Average equity matches profit with the capital available during the year. The difference is usually small but should be applied consistently.
+
+<Callout type="example" title="Gamma Tools Ltd., a fictional toolmaker (€ thousands)">
+
+Gamma earned net income of 1,500. Its equity was 9,000 at the start of the year and 10,000 at the end, after paying 500 in [dividends](/terms/dividend/).
+
+- **ROE on ending equity**: 1,500 ÷ 10,000 = **15.0%**.
+- **ROE on average equity**: 1,500 ÷ 9,500 = **15.8%**.
+
+</Callout>
+
+## The DuPont Decomposition
+
+The DuPont decomposition splits ROE into three ratios that multiply back to it:
+
+<Formula tex="ROE = \frac{\text{Net income}}{\text{Revenue}} \times \frac{\text{Revenue}}{\text{Total assets}} \times \frac{\text{Total assets}}{\text{Equity}}" caption="DuPont decomposition" label="ROE equals net margin times asset turnover times equity multiplier">
+
+- **Net margin**: profit kept from each euro of sales.
+- **Asset turnover**: sales generated by each euro of assets, a measure of efficiency.
+- **Equity multiplier**: assets per euro of equity, a measure of financial leverage.
+
+</Formula>
+
+With Gamma's revenue of 20,000, total assets of 17,000, and ending equity of 10,000:
+
+| Component | Calculation | Result |
+|---|---|---|
+| Net margin | 1,500 ÷ 20,000 | 7.5% |
+| Asset turnover | 20,000 ÷ 17,000 | 1.18 |
+| Equity multiplier | 17,000 ÷ 10,000 | 1.7 |
+| **ROE** | 7.5% × 1.18 × 1.7 | **15.0%** |
+
+Two companies with the same ROE can reach it very differently: a discount retailer through thin margins and high turnover, a luxury brand through wide margins, a bank mostly through a high equity multiplier. The breakdown shows which lever is doing the work and whether it is sustainable.
+
+## How Leverage Inflates ROE
+
+Debt reduces the equity needed to fund the same assets, so each euro of profit is spread over less equity. This works only while the assets earn more than the debt costs.
+
+<Callout type="example" title="Same business, different financing (fictional companies, € thousands)">
+
+North Ltd. and South Ltd. each have assets of 10,000 and the same operations. North is funded with 8,000 of equity and 2,000 of debt; South with 4,000 of equity and 6,000 of debt. Debt costs 5% a year, and the tax rate is assumed to be 25%.
+
+| | North | South |
+|---|---|---|
+| Equity multiplier | 1.25 | 2.5 |
+| Good year (operating profit 1,000): net income | 675 | 525 |
+| Good year: ROE | 8.4% | 13.1% |
+| Bad year (operating profit 400): net income | 225 | 75 |
+| Bad year: ROE | 2.8% | 1.9% |
+
+</Callout>
+
+In the good year, assets earn 10% before tax, double the 5% cost of debt, so South's heavier borrowing lifts its ROE well above North's. In the bad year, assets earn only 4%, less than the cost of debt, and the advantage reverses. [Leverage](/terms/leverage/) magnifies results in both directions and raises the risk of financial distress.
+
+## When ROE Misleads
+
+- **Tiny or negative equity.** If Gamma's equity were only 500, the same profit would give an ROE of 300%, a figure that signals fragility rather than excellence. With negative equity, the ratio is meaningless. In Italy, when losses push a joint-stock company's capital below the legal minimum, Article 2447 of the Civil Code requires directors to call a shareholders' meeting promptly to restore the capital or change the company's legal form.
+- **Share buybacks.** Buying back shares reduces equity. If Gamma borrowed 2,000 at 5% to repurchase shares, net income would fall to 1,425 after interest and tax, but equity would drop to 8,000: ROE would rise to 17.8% with no improvement in the business, just more debt.
+- **One-off items.** An after-tax gain of 500 from selling a warehouse would lift Gamma's ROE to 20% for one year. Analysts strip out such items.
+- **Accounting effects.** Write-downs, and intangibles that never appear on the balance sheet, reduce book equity and can inflate ROE.
+
+<ProsCons pros={['Directly measures the return on shareholders’ capital', 'Easy to calculate from published financial statements', 'The DuPont breakdown shows what drives profitability', 'Comparable over time and across similar companies']} cons={['Rises with debt, so it can reward risk-taking', 'Distorted by buybacks, write-downs, and one-off items', 'Meaningless when equity is tiny or negative', 'Based on book values, not on the price investors pay']} />
+
+## ROE vs. ROA vs. ROIC
+
+| Ratio | Typical formula | What it measures | Gamma |
+|---|---|---|---|
+| ROE | Net income ÷ equity | Return to shareholders, after interest | 15.0% |
+| ROA (return on assets) | Net income ÷ total assets | Return on all resources, however financed | 8.8% |
+| ROIC (return on invested capital) | Operating profit after tax ÷ (equity + net debt) | Return on capital invested in operations | 13.2% |
+
+Gamma's ROIC uses operating profit of 2,200 taxed at 25% (1,650) over equity of 10,000 plus net debt of 2,500. Definitions vary between analysts; some calculate ROA with operating profit, as in the guide on [how to read financial statements](/corporate-finance/how-to-read-financial-statements/). The gap between ROE and the other two ratios shows how much of the return to shareholders comes from leverage.
