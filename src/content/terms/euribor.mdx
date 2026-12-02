@@ -1,0 +1,149 @@
+---
+title: "Euribor"
+description: "Euribor is the euro area’s key benchmark for bank borrowing costs. Learn how it is set, who runs it, how it moves mortgages, and how it differs from €STR."
+type: term
+category: banking
+subcategory: rates-and-fees
+tags: [interest-rates, benchmarks, mortgages, money-market, estr]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-03
+aka: ["Euro Interbank Offered Rate", "EURIBOR", "Euribor rate"]
+keyTakeaways:
+  - "Euribor (Euro Interbank Offered Rate) measures the cost at which banks can borrow euros without collateral in the wholesale money market, for five maturities from one week to twelve months."
+  - "It is administered by the European Money Markets Institute (EMMI), supervised by ESMA since 2022, and designated a critical benchmark by the European Commission in 2016."
+  - "A hybrid methodology anchors each bank’s contribution in actual transactions where possible; the highest and lowest 15% of contributions are discarded and the rest averaged."
+  - "Variable-rate mortgages are typically priced at Euribor plus a fixed spread, so installments change at each reset date when Euribor moves."
+  - "€STR, published by the ECB, is an overnight rate that serves as the euro’s risk-free rate and as the basis for recommended Euribor fallbacks."
+bottomLine: "Euribor is the price at which banks can borrow euros without collateral for up to a year, and it sits at the heart of millions of variable-rate loans. EMMI calculates it every business day, as far as possible from real transactions, under EU benchmark rules. It follows ECB policy rates but also reflects term, bank credit risk, and expectations. Borrowers should check which tenor their contract uses, how often the rate resets, whether a cap or floor applies, and how much room their budget has if Euribor rises."
+faq:
+  - question: "Which Euribor maturity do mortgages use?"
+    answer: "The contract specifies it. One-month, three-month, and six-month Euribor are common choices for variable-rate mortgages, often with a reset frequency to match: a loan linked to three-month Euribor is commonly repriced every three months."
+  - question: "Can Euribor be negative?"
+    answer: "Yes. According to ECB data, the monthly average of three-month Euribor was below zero from May 2015 to June 2022, reaching about −0.58% in December 2021. When that happens, a variable mortgage rate can fall below the contractual spread, unless the contract sets a floor."
+  - question: "Is Euribor set by the ECB?"
+    answer: "No. The ECB sets its key interest rates and publishes €STR, but Euribor is calculated by EMMI from banks’ contributions. ECB decisions strongly influence Euribor, and expectations of future decisions can move it before the ECB acts."
+  - question: "What happens if Euribor stops being published?"
+    answer: "EMMI advises users to include contingency provisions in their contracts in case the benchmark becomes unavailable. In May 2021, the working group on euro risk-free rates recommended events that would trigger a switch and €STR-based rates to replace Euribor if that ever happens."
+sources:
+  - title: "About Euribor®"
+    publisher: "European Money Markets Institute (EMMI)"
+    url: "https://www.emmi-benchmarks.eu/benchmarks/euribor/"
+    accessedAt: 2026-12-02
+  - title: "Euribor® Benchmark Statement (D0221-2026)"
+    publisher: "European Money Markets Institute (EMMI)"
+    url: "https://www.emmi-benchmarks.eu/globalassets/documents/pdf/euribor/d0221-2026---euribor-benchmark-statement.pdf"
+    accessedAt: 2026-12-02
+  - title: "Euro short-term rate (€STR)"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/index.en.html"
+    accessedAt: 2026-12-02
+  - title: "Working group on euro risk-free rates"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/stats/euro-short-term-rates/interest_rate_benchmarks/WG_euro_risk-free_rates/html/index.en.html"
+    accessedAt: 2026-12-02
+  - title: "Euribor 3-month – Historical close, average of observations through period (FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA)"
+    publisher: "European Central Bank (ECB Data Portal)"
+    url: "https://data.ecb.europa.eu/data/datasets/FM/FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA"
+    accessedAt: 2026-12-02
+relatedTerms: [interest-rate, mortgage, ecb-key-interest-rates, apr, amortization-schedule, bond, yield-spread, inflation]
+needsFactCheck: false
+factCheckNotes:
+  - "EMMI (emmi-benchmarks.eu) is the Euribor administrator but its domain is not in ALLOWED_DOMAINS of scripts/check-sources.mjs: the two EMMI sources were fetched and read on December 2, 2026; the domain should be added by the editor."
+  - "Methodology facts from EMMI’s Euribor Benchmark Statement approved November 6, 2026: two-level hybrid methodology (Level 1 and Levels 2.1–2.3); Level 3 discontinued, with the last panel bank phased in in October 2024; at least 12 panel banks from at least 3 countries; highest and lowest 15% of contributions eliminated, equal weights, rounding to three decimals; contingency method republishes the previous day’s rates for up to 3 days; FSMA authorization July 2, 2019; ESMA supervisor since January 1, 2022; critical benchmark under Implementing Regulation (EU) 2016/1368, based on an estimate of more than €180,000 billion of contracts including more than €1,000 billion of retail mortgages. Panel size not stated in the article because EMMI’s pages disagree (20 on the About page, 19 in the statement)."
+  - "Time-sensitive data snapshot as of December 2, 2026: three-month Euribor monthly average 2.787% in November 2026 (ECB Data Portal, series FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA, read via the ECB data API); below zero from May 2015 to June 2022, low −0.58% in December 2021, 3.97% in October and November 2023 (highest since November 2008, when it averaged 4.24%). €STR 2.444% on December 1, 2026 (ECB €STR page). Update at the next refresh."
+  - "The ECB Data Portal page is rendered with JavaScript: WebFetch returned 503, while curl returned HTTP 200 and the series title was read from the ECB data API metadata."
+draft: false
+featured: false
+---
+
+## What Is Euribor?
+
+Euribor, short for Euro Interbank Offered Rate, is a benchmark interest rate that measures how much it costs banks to borrow euros in the wholesale money market without pledging collateral, over periods from one week to twelve months.
+
+It is the usual reference for variable-rate [mortgages](/terms/mortgage/) in the euro area, as well as for business loans, floating-rate [bonds](/terms/bond/), and interest rate swaps.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Euribor Works
+
+### Maturities and Publication
+
+Euribor is calculated for five maturities, called **tenors**: one week, and one, three, six, and twelve months. Each tenor is an annual rate for borrowing over that period. First published on December 30, 1998, a few days before the euro was launched, it is released every TARGET business day (the days the euro-area payment system is open) at or shortly after 11:00 CET.
+
+It refers to banks in current or former European Union and European Free Trade Association countries borrowing **unsecured**: the lender relies only on the borrowing bank's ability to repay, so Euribor includes a premium for bank credit risk.
+
+### Who Runs It
+
+Euribor is administered by the **European Money Markets Institute** (EMMI), based in Brussels. It operates under the EU Benchmarks Regulation (Regulation (EU) 2016/1011), which governs rates used in financial contracts. EMMI was authorized as administrator by Belgium's financial markets authority in July 2019, and since January 1, 2022, its supervisor has been the European Securities and Markets Authority (ESMA).
+
+In 2016 the European Commission designated Euribor a **critical benchmark**, a rate whose disruption could threaten financial stability. At the time, it estimated that Euribor underpinned contracts worth more than €180 trillion, including over €1 trillion of retail mortgages.
+
+### The Hybrid Methodology
+
+Since 2019, Euribor has been calculated with a **hybrid methodology** designed to ground it, as far as possible, in actual transactions. Each bank in the panel submits a contribution for each tenor, following a fixed order of preference:
+
+1. **Level 1**: the bank's own eligible transactions at that exact tenor on the previous business day.
+2. **Level 2**: if those are lacking, formulas set by EMMI fill the gap. They interpolate between neighboring tenors (Level 2.1), assign transactions at other maturities to the nearest tenors (Level 2.2), or update the bank's recent contributions for changes in market rates and credit risk (Level 2.3).
+
+An earlier third level, which relied on bank models and judgment, was phased out by October 2024. EMMI states that the calculation no longer relies on panel banks' expert judgment.
+
+Euribor is computed only if at least 12 panel banks, from at least three countries, contribute. Otherwise, a contingency method republishes the previous day's rates, for no more than three consecutive days.
+
+## Euribor Formula and Calculation
+
+EMMI discards the highest and lowest 15% of contributions and averages the rest, giving each bank the same weight and rounding to three decimals:
+
+<Formula tex="\text{Euribor} = \frac{1}{m} \sum_{i=1}^{m} r_i" caption="Trimmed average of panel contributions" label="Euribor equals the simple average of the m contribution rates left after removing the highest and lowest 15 percent">
+
+- **r i**: contribution rate of each remaining panel bank, for a given tenor.
+- **m**: number of contributions left after removing the highest and lowest 15%.
+
+</Formula>
+
+<Callout type="example" title="Trimming 20 contributions">
+
+Suppose 20 banks submit three-month contributions (hypothetical figures). Fifteen percent of 20 is 3, so the three lowest (2.480%, 2.530%, 2.550%) and the three highest (2.650%, 2.700%, 2.790%) are discarded. The 14 rates in between, ranging from 2.570% to 2.630%, average 2.601%: that is the published rate.
+
+A simple average of all 20 contributions would have given 2.606%. Trimming keeps a single unusual contribution, such as the 2.790%, from moving the benchmark.
+
+</Callout>
+
+## Euribor and Variable-Rate Mortgages
+
+A variable-rate mortgage is usually priced as **Euribor plus a spread**, a fixed margin set in the contract. At each reset date, the lender takes the current value of the chosen tenor, adds the spread, and recalculates the installment on the remaining debt. The [fixed vs. variable mortgage](/personal-finance/fixed-vs-variable-mortgage/) guide compares this with fixed-rate pricing.
+
+<Callout type="example" title="A reset on a €150,000 balance">
+
+A household owes €150,000 with 20 years (240 monthly installments) left. Its rate is three-month Euribor plus a 1.20-point spread, with French-style amortization. Rates are hypothetical; fees and taxes are ignored.
+
+- **Euribor at 2.50%**: rate 3.70%, installment **€885.43**, of which €462.50 is interest in the first month.
+- **Euribor rises 25 basis points to 2.75%**: rate 3.95%, installment **€905.02**, or €19.59 more a month (about €235 a year).
+- **Euribor rises 1 percentage point to 3.50%**: rate 4.70%, installment **€965.24**, about 9.0% more.
+
+</Callout>
+
+The [mortgage calculator](/tools/mortgage-calculator/) lets you test other amounts and rates. Two contract details deserve attention. A **cap** limits how high the rate can go; a **floor** sets a minimum. Floors mattered when Euribor was negative: with Euribor at −0.50% and a 1.20-point spread, the rate would be 0.70%, but a floor at 1.00% would keep it at 1.00%.
+
+Euribor tracks the European Central Bank's policy rates, explained in our guide to [ECB monetary policy](/economy/ecb-monetary-policy/), but not one for one. According to ECB data, the monthly average of three-month Euribor stayed below zero from May 2015 to June 2022, reached about 3.97% in October and November 2023, the highest monthly averages since 2008, and averaged 2.79% in November 2026.
+
+## Euribor vs. €STR
+
+The **euro short-term rate** (€STR) is the ECB's measure of the overnight cost of unsecured borrowing for euro-area banks, calculated from the previous day's transactions and published since October 2, 2019. On December 1, 2026, it was 2.444%, based on about €61 billion of transactions involving 47 banks.
+
+| Feature | Euribor | €STR |
+|---|---|---|
+| Administrator | EMMI | European Central Bank |
+| Maturities | One week to twelve months | Overnight only |
+| Basis | Panel bank contributions, hybrid methodology | Transactions reported to the ECB |
+| Credit and term premium | Included | Minimal |
+| Main uses | Mortgages, loans, floating-rate bonds, swaps | Risk-free benchmark, compounded averages, fallbacks |
+
+A working group set up by the ECB, ESMA, the European Commission, and Belgium's markets authority recommended €STR as the euro's **risk-free rate** in September 2018. In May 2021 it recommended the events that would trigger a switch away from Euribor in contracts and the €STR-based rates to use instead, should Euribor ever cease.
+
+The gap between the two shows what Euribor adds. With three-month Euribor averaging 2.79% in November 2026 and €STR at 2.444% on December 1, the difference was about 0.34 percentage points. It is the extra compensation for lending to banks for three months rather than overnight, which covers more credit risk and expectations about future [interest rates](/terms/interest-rate/).
+
+## Advantages and Disadvantages of Euribor
+
+As a benchmark, Euribor is clear and widely used, but it passes market risk to borrowers.
+
+<ProsCons pros={['A single, transparent reference rate used across the euro area', 'Published daily for several maturities, known at the start of each interest period', 'Grounded in actual transactions where possible and supervised under EU rules', 'Reflects banks’ own cost of funding over each loan’s reset period']} cons={['Includes a bank credit premium that can jump in a financial crisis', 'Moves with expectations, so it can rise before the ECB acts', 'Borrowers bear the full risk of rising rates unless a cap applies', 'Could become less representative if banks shift from unsecured to secured funding']} />

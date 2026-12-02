@@ -1,0 +1,189 @@
+---
+title: "How Inflation Is Measured in the Euro Area and Italy"
+description: "How Eurostat and Istat measure inflation: the HICP and Italy’s NIC, FOI, and IPCA indexes, the basket and its weights, core measures, and flash vs. final data."
+type: guide
+category: economy
+subcategory: indicators
+tags: [inflation, hicp, istat, eurostat, consumer-prices, ecb]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-03
+keyTakeaways:
+  - "Inflation is measured as the percentage change in a consumer price index, which tracks the cost of a basket of goods and services weighted by how much households spend on each."
+  - "The Harmonised Index of Consumer Prices (HICP), compiled by Eurostat with national statistics offices under common EU rules, is the measure the ECB uses for its 2% medium-term target."
+  - "Istat publishes the NIC (Italy’s headline index), the FOI (for households headed by an employee, used to update rents), and the HICP, known in Italian as IPCA; they share prices but use different weights."
+  - "Core measures strip out volatile items such as energy and food. In November 2026, Eurostat’s flash estimate put euro-area inflation at 3.7%, but only 2.4% excluding energy, food, alcohol, and tobacco."
+  - "A flash estimate comes out at the end of the reference month and final data about two weeks later; revisions are usually small, but they do happen."
+bottomLine: "Inflation figures are built from millions of prices, combined with weights that reflect how households spend their money. In the euro area, the HICP provides a common yardstick and anchors the ECB’s 2% target; in Italy, Istat publishes it alongside the national NIC and the FOI, which serves for rent updates. To read the numbers well, check which index is quoted, whether it is a flash or final figure, how headline inflation compares with core measures, and how your own spending differs from the average basket."
+faq:
+  - question: "Which index is used to update rents in Italy?"
+    answer: "Rental contracts that provide for annual updates usually refer to the FOI, Istat’s index for households of blue- and white-collar workers. Istat’s methodological notes mention that part of the rental contracts it tracks are updated according to this index. The share of the change applied depends on the contract and the rules governing it."
+  - question: "Why do the NIC and the HICP give different figures for Italy?"
+    answer: "They use the same price survey but different weights. The NIC is based on households’ total consumption spending, while the HICP counts only what households pay out of pocket; health, for example, weighs 8.2% in the NIC and 4.0% in the HICP in 2026. In October 2026, annual inflation was 5.5% on the NIC and 5.6% on the HICP."
+  - question: "How reliable is the flash estimate?"
+    answer: "It is designed to anticipate the final annual rate as closely as possible, and revisions to the headline figure are usually small. In October 2026, Istat’s flash estimate for the NIC was 5.4% and the final figure 5.5%. Component estimates, such as energy, can be revised by more."
+  - question: "Why doesn’t the HICP include the cost of owning a home?"
+    answer: "The HICP covers rents and the running costs of a home, such as energy and water, but not the cost of buying one. The ECB considers that adding owner-occupied housing costs would better represent the inflation households face, and in the meantime it uses estimates of those costs as a cross-check."
+sources:
+  - title: "Euro area annual inflation down to 3.7%"
+    publisher: "Eurostat"
+    url: "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
+    accessedAt: 2026-12-02
+  - title: "Consumer prices (provisional data) – November 2026"
+    publisher: "Istat"
+    url: "https://www.istat.it/en/press-release/consumer-prices-provisional-data-november-2026/"
+    accessedAt: 2026-12-02
+  - title: "Consumer prices – October 2026 (final data, full text and methodological note)"
+    publisher: "Istat"
+    url: "https://www.istat.it/wp-content/uploads/2026/11/Consumer-prices_FD_October2026.pdf"
+    accessedAt: 2026-12-02
+  - title: "The HICP – a harmonised measure of inflation in the euro area"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/stats/macroeconomic_and_sectoral/hicp/more/html/index.en.html"
+    accessedAt: 2026-12-02
+  - title: "The ECB’s monetary policy strategy statement (2025)"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.en.html"
+    accessedAt: 2026-12-02
+relatedTerms: [inflation, deflation, stagflation, interest-rate, ecb-key-interest-rates, gdp, rate-of-return, btp]
+needsFactCheck: false
+factCheckNotes:
+  - "Time-sensitive data snapshot as of December 2, 2026. Eurostat flash (December 1, 2026): euro area HICP 3.7% in November (4.0% in October), monthly −0.6%; energy 18.1%; services 3.1%; food, alcohol and tobacco 1.7%; non-energy industrial goods 1.1%; excluding energy, food, alcohol and tobacco 2.4%; Italy HICP 5.6%. Full data due December 17, 2026: update if revised."
+  - "Istat provisional November 2026 (November 30): NIC −0.3% m/m, +5.5% y/y; core (excluding energy and unprocessed food) 1.8%; HICP +5.6% y/y. Istat final October 2026 (November 17): NIC +5.5% (flash 5.4%), HICP +5.6%, core 2.0%, NIC index 105.6 (2025 = 100). Istat final November data due December 16, 2026."
+  - "2026 weights by ECOICOP division (NIC / HICP / FOI, percent) from Table 1 of the methodological note in Istat’s October 2026 release: food and non-alcoholic beverages 17.2 / 17.9 / 15.7; transport 15.5 / 16.0 / 17.6; housing, water, electricity, gas and other fuels 12.0 / 12.5 / 12.7; restaurants and accommodation 12.2 / 12.7 / 11.5; health 8.2 / 4.0 / 7.3. Data-source shares (local survey 49.9%, central survey 25.6%, scanner data 13.3%, fuel database 4.5%, tobacco 3.8%, rents 2.9%) and 80 + 10 municipalities from the same note."
+  - "The Istat October PDF’s revision table shows an HICP flash of 5.5% against a final 5.6%, while its text says the final figure confirmed the flash; the guide therefore uses only the NIC flash-to-final example (5.4% to 5.5%), which the text states explicitly."
+draft: false
+featured: false
+---
+
+Every month, statistics offices across Europe announce a single number for inflation. Behind it lie millions of prices, a carefully weighted basket of goods and services, and rules that make figures comparable from Lisbon to Helsinki. In Italy, the same price survey produces three different indexes, each with its own purpose.
+
+This guide explains how those numbers are built: what a consumer price index measures, how the European harmonized index works, how Istat's NIC, FOI, and IPCA differ, where the prices come from, and how weights turn them into one figure. It also covers core inflation, flash estimates, and the limits of any average. For the economics of inflation itself, see our dictionary entry on [inflation](/terms/inflation/).
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## What a Consumer Price Index Measures
+
+A consumer price index tracks how much it costs to buy a fixed basket of goods and services that represents household spending. Statisticians record the prices of the same items month after month and combine them into an index set at 100 in a reference period. Since January 2026, both the HICP and Istat's national index use 2025 as the reference year (2025 = 100).
+
+Inflation is the percentage change in that index:
+
+- The **annual rate** compares a month with the same month a year earlier. It is the figure quoted in the news.
+- The **monthly rate** compares a month with the previous one. It shows momentum but is affected by seasonal patterns such as sales periods and holiday travel.
+
+An index level is not an inflation rate. In October 2026, Istat's national index stood at 105.6: prices were on average 5.6% above their 2025 average, while the annual rate for that month was 5.5%.
+
+Only goods and services bought through market transactions are included. Istat's methodological notes exclude free services, goods produced for one's own consumption, and the imputed rent that homeowners "pay" themselves.
+
+## The HICP: Europe's Common Yardstick
+
+The **Harmonised Index of Consumer Prices** (HICP) is compiled by Eurostat, the EU's statistical office, together with the national statistical institutes of the member states. Legally binding standards, set mainly by Regulation (EU) 2016/792, define what it covers and how it is calculated, so that a figure for Italy means the same thing as one for Germany or Spain.
+
+Three features matter for readers:
+
+- **Weights reflect money actually spent.** The HICP covers household final monetary consumption expenditure. By law, the weights are updated every year.
+- **The euro-area index is an average of national ones.** Each country's HICP is weighted by its share of household consumption expenditure in the euro area. Since Bulgaria joined on January 1, 2026, the euro area has 21 members, and Eurostat chain-links the series to handle the change in composition.
+- **It anchors monetary policy.** The European Central Bank (ECB) defines price stability as 2% inflation over the medium term, measured by the HICP, and treats deviations above and below the target as equally undesirable. Our guide to [ECB monetary policy](/economy/ecb-monetary-policy/) explains how the ECB uses its [interest rates](/terms/interest-rate/) to pursue it.
+
+## Italy's Three Indexes: NIC, FOI, and IPCA
+
+Istat collects one set of prices and produces three indexes from it:
+
+| Index | Full name | Population and weights | Main use |
+|---|---|---|---|
+| NIC | *Indice nazionale dei prezzi al consumo per l'intera collettività* | All resident households; household final consumption expenditure | Italy's headline inflation figure |
+| FOI | *Indice dei prezzi al consumo per le famiglie di operai e impiegati* | Households headed by an employee; a satellite of the NIC | Updating rents and other indexed amounts |
+| IPCA (HICP) | *Indice dei prezzi al consumo armonizzato* | Household final monetary consumption expenditure, under EU rules | Comparisons across EU countries and the ECB's target |
+
+The differences come mainly from the weights. The 2026 weights published by Istat show how much they can diverge:
+
+| Spending division (2026) | NIC | HICP | FOI |
+|---|---|---|---|
+| Food and non-alcoholic beverages | 17.2% | 17.9% | 15.7% |
+| Transport | 15.5% | 16.0% | 17.6% |
+| Restaurants and accommodation | 12.2% | 12.7% | 11.5% |
+| Housing, water, electricity, gas, and other fuels | 12.0% | 12.5% | 12.7% |
+| Health | 8.2% | 4.0% | 7.3% |
+
+Health shows the logic of the HICP most clearly. The HICP counts only what households pay out of their own pockets, so when the national health service covers part of the cost of a medicine, only the patient's share enters the index. In 2026, health weighs 4.0% in the HICP, about half its 8.2% weight in the NIC.
+
+## How the Basket and Weights Are Built
+
+### The Basket
+
+The basket is revised every year to follow changes in spending: products that households no longer buy drop out, new ones come in. Since 2026, Istat classifies spending according to ECOICOP version 2, a European classification with 13 divisions, from food to personal care.
+
+Weights come mainly from national accounts data on household consumption, supplemented by Istat's household budget survey and other sources. Because spending patterns shift over time, the weights used in one year are based on the most recent annual data available.
+
+### Where the Prices Come From
+
+Istat combines several channels. In 2026, according to its methodological notes:
+
+- **Municipal statistics offices** collect prices in shops and from service providers in 80 municipalities, plus 10 more for local tariffs and services. Products surveyed this way account for 49.9% of the basket's weight.
+- **Istat's central survey** gathers prices online, including through web scraping, and from data providers, covering 25.6% of the weight.
+- **Scanner data** from supermarkets, hypermarkets, and discount stores supply grocery prices directly from checkout systems, covering 13.3% of the weight.
+- **Administrative sources** provide fuel prices from a ministry database (4.5%), tobacco prices (3.8%), and rents from contracts registered with the tax authorities (2.9%).
+
+Seasonal products such as fresh fruit, vegetables, and clothing follow common EU rules on when they are "in season," and missing prices are estimated with standard procedures, so that a product's temporary absence does not distort the index.
+
+## From Prices to an Inflation Rate: A Worked Example
+
+Headline inflation is, in essence, a weighted average of the price changes of each part of the basket. The example below uses a simplified, hypothetical basket with four categories; official indexes have hundreds of product aggregates and use chain-linked formulas.
+
+<Callout type="example" title="A simplified basket">
+
+| Category | Weight | Annual price change | Contribution |
+|---|---|---|---|
+| Food | 20% | +3.0% | 0.6 points |
+| Energy | 10% | +12.0% | 1.2 points |
+| Other goods | 30% | +1.0% | 0.3 points |
+| Services | 40% | +2.5% | 1.0 points |
+| **Total** | **100%** | | **3.1%** |
+
+- **Headline inflation**: 3.1%. An index at 100 a year earlier now stands at 103.1.
+- **Energy's share**: with only 10% of the weight, energy contributes 1.2 percentage points, almost 39% of the total.
+- **Excluding energy**: the other categories rise by 1.9 points on 90% of the weight, or about 2.1%.
+- **Excluding energy and food**: about 1.9%.
+- **A different household**: one that spends 20% on energy, 20% on food, 25% on other goods, and 35% on services faces inflation of about 4.1% with the same prices.
+
+</Callout>
+
+The last line is the reason your **personal inflation** can differ from the official figure. Tracking your own spending, as described in our guide to the [household budget](/personal-finance/household-budget/), shows which categories weigh most for you. To see what a given rate does to purchasing power over time, try the [inflation calculator](/tools/inflation-calculator/).
+
+## Core Inflation and Other Special Aggregates
+
+Headline inflation includes everything, including prices that swing for reasons largely unrelated to the general state of demand, such as energy and fresh food. **Core inflation** removes those items to show the underlying trend. Definitions differ, so it is worth checking which one is quoted:
+
+- **Istat's core measure** excludes energy and unprocessed food. In October 2026, it was 2.0% while the NIC rose 5.5%.
+- **Eurostat's commonly cited measure** excludes energy, food, alcohol, and tobacco. In November 2026, according to the flash estimate, it was 2.4%, against headline inflation of 3.7% and energy inflation of 18.1%.
+
+A wide gap between headline and core, as in late 2026, signals that inflation is being driven mainly by a few volatile components, in this case energy. A rising core measure suggests that price increases are spreading to services and other goods, which tends to concern central banks more.
+
+Statisticians also publish an **HICP at constant tax rates**, which holds indirect taxes such as VAT and excise duties fixed, to show how much of price change comes from tax decisions rather than market prices.
+
+## Flash Estimates vs. Final Data
+
+Inflation figures arrive in two stages:
+
+1. **Flash estimate.** At or just after the end of the reference month, Eurostat publishes a preliminary euro-area figure, with a breakdown by main component, and Istat releases a preliminary estimate of the NIC and the HICP for Italy. They are designed to anticipate the final figures as closely as possible.
+2. **Final data.** Around the middle of the following month, the complete set of indexes is published, with full detail by product.
+
+For November 2026, the timetable looks like this:
+
+| Release | Date | Main figures |
+|---|---|---|
+| Istat preliminary estimate | November 30, 2026 | NIC +5.5% (−0.3% on the month); HICP +5.6%; core 1.8% |
+| Eurostat flash estimate | December 1, 2026 | Euro area 3.7%, down from 4.0% in October; Italy 5.6% |
+| Istat final data | Scheduled for December 16, 2026 | Not yet published |
+| Eurostat full release | Scheduled for December 17, 2026 | Not yet published |
+
+Revisions are usually small. In October 2026, Istat's flash estimate put annual NIC inflation at 5.4%; the final figure, published on November 17, was 5.5%. Note also that in November the NIC fell 0.3% from the previous month, yet the annual rate held at 5.5%: prices were still far above their level of a year earlier.
+
+## The Limits of Any Average
+
+Inflation indexes are carefully built, but they cannot capture everything:
+
+- **Owner-occupied housing.** The HICP includes rents and the running costs of a home, but not the cost of buying one. The ECB has said that including owner-occupied housing costs would better represent the inflation households face, and it uses estimates of those costs as a cross-check.
+- **An average household.** Weights reflect average spending. Renters, commuters, retirees, and families with young children each face a different mix of prices.
+- **Different indexes, different answers.** NIC, FOI, and HICP can differ by a tenth of a point or more. A news headline, a rent update, and an ECB decision may each refer to a different index.
+
+None of this makes the figures unreliable. It means that reading them well requires knowing which index is quoted, for what period, and at what stage of release.
