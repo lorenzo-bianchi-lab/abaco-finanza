@@ -1,0 +1,117 @@
+---
+title: "Stablecoin"
+description: "A stablecoin is a crypto-asset designed to hold a steady value against a currency or other assets. Learn the main models, their risks, and the EU’s MiCA rules."
+type: term
+category: crypto
+subcategory: stablecoins
+tags: [stablecoins, crypto-assets, mica, e-money-tokens]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+aka: ["stable coin"]
+keyTakeaways:
+  - "A stablecoin is a crypto-asset that aims to keep a stable value, usually one unit of an official currency such as the euro or the U.S. dollar."
+  - "Fiat-backed stablecoins hold reserves of cash and short-term securities; crypto-collateralized ones lock up more crypto than they issue; algorithmic ones rely on supply rules."
+  - "Stability is a goal, not a guarantee: weak or opaque reserves, limited redemption rights, and runs can break the peg, as the TerraUSD collapse showed in May 2022."
+  - "Under MiCA, a token referencing one official currency is an e-money token (EMT), redeemable at par; one referencing other assets or a basket is an asset-referenced token (ART)."
+  - "MiCA’s rules on EMTs and ARTs have applied since June 30, 2024, and the rest of the regulation since December 30, 2024."
+bottomLine: "A stablecoin tries to combine the speed of blockchain transfers with the steady value of a traditional currency. Whether it succeeds depends on what stands behind it: the quality and transparency of its reserves, the holder’s right to redeem, and the issuer’s soundness. Algorithmic designs without real collateral have failed spectacularly. In the EU, MiCA now sets authorization, reserve, and redemption rules for e-money tokens and asset-referenced tokens, but a stablecoin is still not a bank deposit."
+faq:
+  - question: "Is a stablecoin the same as money in a bank account?"
+    answer: "No. A bank deposit is a claim on a supervised bank, protected up to a limit by a deposit guarantee scheme. An e-money token gives a claim on its issuer and a right to redemption at par under MiCA, but it is not covered by deposit guarantee schemes."
+  - question: "Can a euro stablecoin pay interest?"
+    answer: "Not under MiCA. Issuers of e-money tokens and asset-referenced tokens may not grant interest, and crypto-asset service providers may not pay interest on e-money tokens either. Offers of “yield” on stablecoins typically come from lending or other activities that add risk."
+  - question: "Why does a stablecoin lose its peg?"
+    answer: "Usually because holders doubt they can redeem at full value. Questions about the reserves, a halt to redemptions, a hack, or a crash in the collateral can trigger heavy selling. If redemptions are slow or restricted, the market price can stay below the target for a long time, or never recover."
+sources:
+  - title: "Article 49 Issuance and redeemability of e-money tokens (Markets in Crypto-Assets Regulation, Interactive Single Rulebook)"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-49-issuance-and-redeemability-e"
+    accessedAt: 2026-12-02
+  - title: "Article 149 Entry into force and application (Markets in Crypto-Assets Regulation, Interactive Single Rulebook)"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-149-entry-force-and-application"
+    accessedAt: 2026-12-02
+  - title: "Crypto-assets explained: What MiCA means for you as a consumer"
+    publisher: "European Supervisory Authorities (EBA, EIOPA, ESMA)"
+    url: "https://www.esma.europa.eu/sites/default/files/2025-10/Updated_Joint_ESAs_Factsheet_on_crypto-assets_FI_EN.pdf"
+    accessedAt: 2026-12-02
+  - title: "Stablecoins’ role in crypto and beyond: functions, risks and policy (Macroprudential Bulletin, July 2022)"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/press/financial-stability-publications/macroprudential-bulletin/html/ecb.mpbu202207_2~836f682ed7.en.html"
+    accessedAt: 2026-12-02
+  - title: "III. The future monetary system (Annual Economic Report 2022)"
+    publisher: "Bank for International Settlements (BIS)"
+    url: "https://www.bis.org/publications/aer-2022/future-monetary-system"
+    accessedAt: 2026-12-02
+relatedTerms: [mica-regulation, blockchain, bitcoin, digital-euro, deposit-insurance, bank-transfer, interest-rate]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is a Stablecoin?
+
+A stablecoin is a crypto-asset designed to keep a steady value by tracking a reference, most often one unit of an official currency such as the euro or the U.S. dollar. It moves on a [blockchain](/terms/blockchain/) like other crypto-assets, but it aims to avoid the price swings of coins such as [bitcoin](/terms/bitcoin/).
+
+Stablecoins are used mainly inside crypto markets: as a bridge between official currencies and crypto-assets, as a place to park money between trades, and in decentralized finance applications. Some are also promoted for payments. The European Supervisory Authorities (ESAs) caution that stablecoins may not be so stable over time, especially when markets are under stress.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Stablecoins Work
+
+A stablecoin's value holds only as long as holders believe each token can be swapped for its reference value. Designs differ in what backs that belief.
+
+### Fiat-Backed Stablecoins
+
+The issuer, a company, receives €1 or $1 for each token it creates and invests the money in a **reserve** of bank deposits, short-term government securities, and similar assets. Holders can, in principle, return tokens to the issuer and get their money back. This **redemption** right anchors the price through arbitrage: if the token trades at €0.97, traders can buy it and redeem it for €1, a gain of about 3.09%; if it trades at €1.02, they can create new tokens at €1 and sell them, earning 2%. Both trades push the price back toward €1, but only if redemption actually works.
+
+### Crypto-Collateralized Stablecoins
+
+Here the backing is other crypto-assets, locked in a **smart contract**, a program on the blockchain that executes automatically. Because the collateral itself is volatile, these systems demand **over-collateralization**: more value locked than the stablecoins issued. If the collateral's value falls too far, the contract sells it, a process called **liquidation**, to repay the stablecoins. The contract learns collateral prices from external data feeds, so it depends on those feeds being accurate.
+
+### Algorithmic Stablecoins
+
+Algorithmic stablecoins try to hold the peg mainly through rules that expand or shrink supply, often paired with a second, floating token. They work while demand holds, but nothing outside the system backs them, which leaves them exposed to a loss of confidence.
+
+## Stablecoin Collateral Formula and Example
+
+<Formula tex="\text{Collateral ratio} = \frac{\text{Value of collateral}}{\text{Value of stablecoins issued}} \times 100" caption="Collateral ratio" label="Collateral ratio equals the value of collateral divided by the value of stablecoins issued, times 100">
+
+- **Value of collateral**: the market value of the crypto-assets locked in the smart contract.
+- **Value of stablecoins issued**: the amount the tokens are meant to be worth at their peg.
+
+</Formula>
+
+<Callout type="example" title="Over-collateralization with a fictional token">
+
+A user locks €1,500 worth of Gamma, a fictional crypto-asset, and receives 1,000 euro stablecoins. The collateral ratio is 150%, a buffer of €500. The hypothetical protocol liquidates positions when the ratio falls below 120%, that is, when the collateral is worth €1,200 after a 20% fall in Gamma's price.
+
+Now suppose Gamma crashes 40% so quickly that liquidation cannot happen in time. The collateral is worth €900, a ratio of 90%: the 1,000 stablecoins are backed by only €900, a shortfall of €100. The buffer is exhausted after a fall of about 33.3%. No fees are assumed.
+
+</Callout>
+
+## Risks: Reserves, Redemption, and De-Pegging
+
+- **Reserve risk**: reserves may be smaller, riskier, or less liquid than claimed. A European Central Bank (ECB) analysis, citing the issuer's own report, noted that in March 2022 about 24.4% of the largest stablecoin's reserves were in commercial paper and certificates of deposit, with too little detail to judge their liquidity.
+- **Redemption risk**: if redemption is restricted, slow, or costly, the market price can stray from the peg. A wave of redemptions can also force the issuer to sell reserve assets quickly, spreading stress to short-term funding markets.
+- **De-pegging**: TerraUSD, an algorithmic stablecoin, lost its dollar peg on May 9, 2022, and traded below $0.10 after May 16, according to the ECB; its market value fell from about €18 billion to under €2 billion, a drop of more than 88%. Holders of 10,000 tokens worth $10,000 were left with less than $1,000, a loss of more than 90%. The Bank for International Settlements (BIS) describes the mechanism as a run: holders swapped the stablecoin for its twin token, Luna, and Luna's price collapsed for lack of buyers.
+- **Other risks**: issuer failure, hacks of smart contracts, faulty price feeds, and changes in the law.
+
+## Stablecoins Under MiCA
+
+The EU's Markets in Crypto-Assets Regulation (MiCA) creates two categories for stablecoins:
+
+| Feature | E-money token (EMT) | Asset-referenced token (ART) |
+|---|---|---|
+| What it references | The value of one official currency | Other values or rights, or a combination, such as several currencies or commodities |
+| Who may offer it to the public | Credit institutions or e-money institutions | Credit institutions or issuers authorized under MiCA |
+| Redemption | At any time, at par value, without a fee | At the market value of the referenced assets |
+| Interest to holders | Prohibited | Prohibited |
+| Rules apply since | June 30, 2024 | June 30, 2024 |
+
+Issuers of asset-referenced tokens must also hold a reserve of assets that is kept legally separate from their own estate. The rest of MiCA, including the rules for crypto-asset service providers, has applied since December 30, 2024. A token that claims to be stable but does not qualify as an EMT or ART does not offer these protections. Neither category is covered by deposit guarantee schemes; for the broader picture, see [cryptocurrency risks](/crypto/cryptocurrency-risks/).
+
+## Advantages and Disadvantages of Stablecoins
+
+<ProsCons pros={['More stable than most crypto-assets while markets are calm', 'Fast transfers on blockchains, at any hour', 'Under MiCA, EMT holders can redeem at par from the issuer', 'Reserve and disclosure rules for EMTs and ARTs authorized in the EU']} cons={['The peg can break when confidence or reserves fall short', 'Not covered by deposit guarantee schemes and paying no interest under MiCA', 'Exposure to the issuer’s solvency, hacks, and operational failures', 'Algorithmic and crypto-backed designs can fail fast in a market crash']} />

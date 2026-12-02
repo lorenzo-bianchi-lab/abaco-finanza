@@ -1,0 +1,143 @@
+---
+title: "Bitcoin"
+description: "Bitcoin is a decentralized digital currency with a 21 million supply cap. Learn how mining, wallets, and halvings work and which risks EU authorities flag."
+type: term
+category: crypto
+subcategory: basics
+tags: [bitcoin, crypto-assets, blockchain, mining, mica]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+aka: ["BTC", "XBT"]
+keyTakeaways:
+  - "Bitcoin is a digital currency and payment network, described in a 2008 white paper signed with the pseudonym Satoshi Nakamoto, that runs without a central bank or company."
+  - "Transactions are recorded on a public blockchain; miners compete through proof of work to add a block roughly every 10 minutes, earning new bitcoins plus fees."
+  - "Whoever controls the private key controls the coins: a lost or stolen key usually means the bitcoins are gone for good."
+  - "The block reward halves every 210,000 blocks; it has been 3.125 BTC since the April 2024 halving, and total supply is capped at 21 million."
+  - "Prices are highly volatile, and EU supervisors warn that investors can lose everything and that compensation schemes do not cover crypto-assets."
+bottomLine: "Bitcoin replaces a central issuer with a public ledger, a proof-of-work lottery, and a fixed issuance schedule that halves every 210,000 blocks toward a cap of 21 million coins. Those design choices make it scarce and hard to censor, but they also bring high price swings, irreversible transfers, heavy energy use, and full personal responsibility for private keys. In the EU, MiCA regulates the firms that trade and hold bitcoin for clients, not its price, and losses are not covered by compensation schemes."
+faq:
+  - question: "Who controls bitcoin?"
+    answer: "No single entity. The rules are enforced by software that many independent nodes run, and changes take effect only if enough of them adopt them. Mining pools, exchanges, and developers have influence, but none can issue extra coins alone."
+  - question: "What happens if I lose my private key?"
+    answer: "If there is no backup, such as a recovery phrase, the bitcoins tied to that key can no longer be spent by anyone. Bitcoin has no help desk or central authority that can restore access. Coins held with a custodian depend instead on that provider’s security and solvency."
+  - question: "What happens when all bitcoins have been mined?"
+    answer: "The block subsidy shrinks toward zero around the year 2140. From then on, miners would be paid only through transaction fees, a transition the white paper anticipated. Whether fees will be enough to keep the network secure is an open question."
+  - question: "Is bitcoin legal tender in the EU?"
+    answer: "No. In the EU, buying, holding, and selling bitcoin is permitted, but no one is obliged to accept it as payment. Firms that offer bitcoin services to EU clients must be authorized under the Markets in Crypto-Assets Regulation (MiCA)."
+sources:
+  - title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
+    publisher: "Satoshi Nakamoto (bitcoin.org)"
+    url: "https://bitcoin.org/bitcoin.pdf"
+    accessedAt: 2026-12-02
+  - title: "Bitcoin Halving Countdown"
+    publisher: "Bitcoin.org"
+    url: "https://bitcoin.org/en/halving"
+    accessedAt: 2026-12-02
+  - title: "Vocabulary - Bitcoin"
+    publisher: "Bitcoin.org"
+    url: "https://bitcoin.org/en/vocabulary"
+    accessedAt: 2026-12-02
+  - title: "ETF approval for bitcoin – the naked emperor’s new clothes (The ECB Blog)"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/press/blog/date/2024/html/ecb.blog20240222~0929f86e23.en.html"
+    accessedAt: 2026-12-02
+  - title: "Warning on crypto-assets: Crypto-assets can be risky and your protection, if any, may be limited"
+    publisher: "European Supervisory Authorities (EBA, EIOPA, ESMA)"
+    url: "https://www.esma.europa.eu/sites/default/files/2025-10/Joint_ESAs_revised_warning_on_crypto-assets.pdf"
+    accessedAt: 2026-12-02
+relatedTerms: [blockchain, stablecoin, mica-regulation, volatility, capital-gains-tax, digital-euro, inflation]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is Bitcoin?
+
+Bitcoin is a digital currency that can be sent from person to person over the internet without a bank or payment company in the middle. Its rules are enforced by a network of computers that share a public ledger, a [blockchain](/terms/blockchain/), rather than by a central bank.
+
+Bitcoin was described in a 2008 white paper, "Bitcoin: A Peer-to-Peer Electronic Cash System," signed with the pseudonym Satoshi Nakamoto. The network went live in 2009. By convention, "Bitcoin" with a capital B refers to the network and "bitcoin" to the unit, abbreviated BTC. One bitcoin divides into 100 million **satoshis**, the smallest unit recorded on the ledger.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Bitcoin Works
+
+### The Problem the White Paper Solved
+
+Digital files can be copied, so digital money faces a **double-spending problem**: what stops someone from paying twice with the same coin? Traditionally, a trusted intermediary keeps the ledger. The white paper replaced that intermediary with a public record of every transaction, timestamped and secured by a chain of proof of work, so that all participants can agree on which payment came first.
+
+### Transactions and Mining
+
+A payment is a message, signed by the sender, that moves coins to the recipient's address and is broadcast to the network. **Miners** gather pending transactions and race to solve a computational puzzle; the winner adds the next block and collects a reward made of newly created bitcoins, the **block subsidy**, plus the fees paid by the transactions inside. The network adjusts the puzzle's difficulty so that a block arrives roughly every 10 minutes on average.
+
+Each later block adds a **confirmation**. Confirmed payments are, in practice, irreversible, even if sent to the wrong address or to a fraudster.
+
+### Wallets and Private Keys
+
+Ownership rests on cryptographic key pairs. A **public key**, from which an address is derived, can be shared to receive coins. A **private key** signs transactions and must stay secret. A **wallet** is the software or device that stores the keys, not the coins themselves, which exist only as entries on the ledger. Most wallets can be restored from a **recovery phrase**, a sequence of words that must be backed up safely.
+
+Coins can be held in **self-custody**, where the user alone controls the keys, or with a **custodian**, such as an exchange, which holds them for the client. Self-custody removes provider risk but puts the whole burden of security on the user; the European Supervisory Authorities (ESAs) warn that losing private keys means permanent loss of access.
+
+## Bitcoin Supply Formula and Calculation
+
+New bitcoins appear only through the block subsidy. It started at 50 BTC per block in 2009 and is cut in half every 210,000 blocks, roughly every four years, an event called the **halving**. Total supply is the sum of a geometric series:
+
+<Formula tex="S_{\max} = 210{,}000 \times 50 \times \left(1 + \tfrac{1}{2} + \tfrac{1}{4} + \cdots\right) = 210{,}000 \times 50 \times 2 = 21{,}000{,}000" caption="Bitcoin’s maximum supply" label="Maximum supply equals 210,000 blocks times 50 bitcoins times the sum of one plus one half plus one quarter and so on, which is 2, giving 21 million bitcoins">
+
+- **210,000**: blocks between halvings.
+- **50**: the initial block subsidy, in bitcoins.
+- **1 + 1/2 + 1/4 + ...**: a geometric series with ratio one half, which adds up to 2.
+
+</Formula>
+
+The table applies the formula period by period, with halving dates as reported by bitcoin.org. The fourth halving, at block 840,000 on April 20, 2024, set the subsidy at 3.125 BTC, where it stands as of December 2026.
+
+| Period | Blocks | Subsidy (BTC) | Bitcoins created | Cumulative | Share of 21 million |
+|---|---|---|---|---|---|
+| 2009–2012 | 0–209,999 | 50 | 10,500,000 | 10,500,000 | 50% |
+| 2012–2016 | 210,000–419,999 | 25 | 5,250,000 | 15,750,000 | 75% |
+| 2016–2020 | 420,000–629,999 | 12.5 | 2,625,000 | 18,375,000 | 87.5% |
+| 2020–2024 | 630,000–839,999 | 6.25 | 1,312,500 | 19,687,500 | 93.75% |
+| 2024–2028 (estimated end) | 840,000–1,049,999 | 3.125 | 656,250 | 20,343,750 | 96.875% |
+
+Because the ledger counts whole satoshis, the subsidy eventually rounds down to zero. Repeating the halvings in satoshis gives 33 periods with a positive subsidy, ending at block 6,930,000, around the year 2140, and a theoretical maximum of about 20,999,999.9769 BTC, just under 21 million.
+
+## Example of Bitcoin Issuance
+
+<Callout type="example" title="How many new bitcoins a day?">
+
+At one block every 10 minutes, the network produces 144 blocks a day.
+
+- **Before April 2024**: 144 × 6.25 BTC = 900 BTC a day.
+- **Since April 2024**: 144 × 3.125 BTC = 450 BTC a day, or about 164,250 BTC a year.
+- Measured against the 19,687,500 bitcoins created by block 840,000, that annual issuance is about 0.83%.
+- **After the next halving**, at block 1,050,000 (estimated for 2028): 144 × 1.5625 BTC = 225 BTC a day.
+
+These are approximations: blocks tend to arrive slightly faster when mining power grows, so halvings usually come a little early.
+
+</Callout>
+
+## Volatility and Risks
+
+Bitcoin pays no interest or dividends, so its price depends entirely on what buyers are willing to pay. The ESAs' joint warning of October 2025 states that most crypto-assets remain volatile and highly risky, that investors may lose all the money invested, and that crypto-assets are not covered by compensation schemes. It also flags liquidity problems, misleading promotion on social media, and widespread scams and hacks.
+
+Views differ sharply. In a February 2024 post on The ECB Blog, two senior European Central Bank officials argued that bitcoin has failed as a means of payment, is not suitable as an investment, has a fair value of zero, and causes environmental damage through proof-of-work mining. The blog notes that such posts express the authors' views, not necessarily the ECB's. Supporters see bitcoin's fixed supply and independence from any issuer as a source of value. Neither view is a forecast of future prices.
+
+## Bitcoin Under MiCA
+
+The EU's Markets in Crypto-Assets Regulation (MiCA) has been fully applicable since December 30, 2024. Bitcoin does not aim to keep a stable value, so it is neither an e-money token nor an asset-referenced token, the categories covering a [stablecoin](/terms/stablecoin/); it falls among "other" crypto-assets. Because bitcoin has no issuing company, the MiCA rules that matter most to users are those on **crypto-asset service providers**: exchanges, brokers, and custodians, which must be authorized and appear in the register kept by the European Securities and Markets Authority (ESMA). Some national transitional regimes ran until July 2026 at the latest. MiCA protections do not cover price falls; see [cryptocurrency risks](/crypto/cryptocurrency-risks/).
+
+## Advantages and Disadvantages of Bitcoin
+
+<ProsCons pros={['Transfers without a bank, at any hour, across borders', 'Supply schedule fixed in advance and publicly verifiable', 'No single company or government can issue extra coins', 'Self-custody is possible, without relying on an intermediary']} cons={['Very volatile price, with no income to anchor its value', 'Mistaken or fraudulent payments are practically irreversible', 'Lost private keys mean permanently lost coins', 'Proof-of-work mining consumes large amounts of electricity', 'Not covered by deposit guarantee or investor compensation schemes']} />
+
+## Bitcoin vs. the Euro
+
+| Feature | Bitcoin | Euro (cash and bank deposits) |
+|---|---|---|
+| Issuer | None; created by mining | Central bank (cash); commercial banks (deposits) |
+| Supply | Capped at 21 million, fixed schedule | Managed through monetary policy |
+| Legal tender | No | Yes, for euro banknotes and coins |
+| Reversing a payment | Practically impossible once confirmed | Possible in some cases, such as card disputes |
+| Protection | No compensation scheme | Deposits covered by deposit guarantee schemes up to a legal limit |
+| Price in everyday goods | Highly volatile | Eroded gradually by [inflation](/terms/inflation/) |
