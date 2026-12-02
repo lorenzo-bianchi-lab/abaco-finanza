@@ -1,6 +1,7 @@
-# Phase 1 Report — Content Expansion and Calculators
+# Phase 1 Report — Content Expansion, Calculators and Launch Readiness
 
-**Date:** December 2, 2026 · **Version:** 0.3.0 · **Site:**
+**Date:** December 2, 2026, closed on December 3, 2026 (section 9) · **Versions:** 0.3.0,
+0.4.0 · **Site:**
 https://lorenzo-bianchi-lab.github.io/abaco-finanza/
 
 ## 1. Summary
@@ -246,7 +247,9 @@ frontmatter (`factCheckNotes`).
   illustrations remain as a fallback for articles without a photo.
 - **Legal pages** remain drafts marked `[TO BE COMPLETED]`.
 
-## 8. Open Questions for the Owner
+## 8. Open Questions for the Owner (as of December 2)
+
+*Updated on December 3: questions 3 and 4 are partly answered in section 9.*
 
 1. **Author review:** when can the Phase 0 and Phase 1 articles be reviewed? Until then,
    the "reviewed by the author" statement in the editorial guidelines is not yet true for
@@ -261,3 +264,137 @@ frontmatter (`factCheckNotes`).
    - license for texts and code;
    - contact email;
    - completion of the legal pages.
+
+## 9. Phase 1 Close — December 3, 2026
+
+The owner asked for about 15 more articles, the completion of the site's standard pages
+and the preparation of the site for publication.
+
+### 9.1 Owner Decisions
+
+| Topic | Decision |
+|---|---|
+| Authors | Single byline, "By Lorenzo Bianchi · Abaco Editorial"; no other authors or reviewers |
+| Contact channel | The public GitHub issue tracker only; no email address on the site |
+| License | Texts under CC BY-NC-SA 4.0, code under the MIT License; name, logo, photos and fonts excluded |
+
+### 9.2 Fifteen New Articles
+
+All nine remaining high-priority items in the editorial plan, plus six medium-priority
+terms that published articles already pointed to. Written from scratch by five writers
+working in parallel with the Phase 1 brief (no reading of the reference site or other
+editorial sites; primary sources only). The site now has **61 articles**.
+
+| Title | Type | Category | URL | Words | Sources | Checks | Fact-check |
+|---|---|---|---|---:|---:|---:|---|
+| Volatility | Term | Investing | `/terms/volatility/` | 1,490 | 5 | 22 | — |
+| Market Capitalization | Term | Investing | `/terms/market-capitalization/` | 1,491 | 5 | 16 | — |
+| Expense Ratio | Term | Investing | `/terms/expense-ratio/` | 1,496 | 5 | 23 | — |
+| Risk and Return: How They Are Linked | Guide | Investing | `/investing/risk-and-return/` | 2,115 | 5 | 41 | — |
+| How to Choose an ETF | Guide | Investing | `/investing/how-to-choose-an-etf/` | 2,437 | 5 | 22 | — |
+| Supplementary Pension | Term | Personal Finance | `/terms/supplementary-pension/` | 1,478 | 5 | 15 | Open |
+| Yield Spread | Term | Economy | `/terms/yield-spread/` | 1,469 | 5 | 13 | — |
+| How Inflation Is Measured in the Euro Area and Italy | Guide | Economy | `/economy/how-inflation-is-measured/` | 2,216 | 5 | 15 | — |
+| Euribor | Term | Banking & Payments | `/terms/euribor/` | 1,491 | 5 | 22 | — |
+| Deposit Insurance | Term | Banking & Payments | `/terms/deposit-insurance/` | 1,483 | 5 | 11 | — |
+| How to Choose a Bank Account | Guide | Banking & Payments | `/banking/choose-a-bank-account/` | 2,430 | 5 | 12 | — |
+| MiCA Regulation | Term | Crypto | `/terms/mica-regulation/` | 1,485 | 5 | 7 | — |
+| IRPEF (Italian Personal Income Tax) | Term | Taxes | `/terms/irpef/` | 1,484 | 5 | 16 | — |
+| How Investments Are Taxed in Italy | Guide | Taxes | `/taxes/investment-taxation-italy/` | 2,272 | 5 | 21 | — |
+| Filing Taxes in Italy: The 730 Return Explained | Guide | Taxes | `/taxes/italy-730-tax-return/` | 2,337 | 4 | 9 | Open |
+
+About 27,200 words, 74 sources and 265 example checks. New source domain allowed:
+`emmi-benchmarks.eu` (the Euribor administrator).
+
+**Open fact-checks.**
+- *Supplementary Pension*: the same open point as Tax Deduction and the pension-funds
+  guide. Law 199/2025 gives the €5,300 deduction cap "from tax year 2026" in one paragraph
+  and from July 1, 2026 in the next. COVIP's tax sheet (July 2026) gives €5,300 a year,
+  while its FAQ still shows €5,164.57.
+- *730 Return*: the Agenzia delle Entrate has not yet published the 2027 calendar; the
+  guide gives the verified 2026 dates. Procedures follow the 730/2026 instructions and
+  must be rechecked once Legislative Decrees 117/2026 and 141/2026 apply from 2027.
+
+**Points for an expert reader.**
+- *How to Choose an ETF*: the 26% regime of Law 77/1983 art. 10-ter is described as the
+  law's text reads (EU/EEA UCITS and similar supervised funds); practice for EU UCITS not
+  registered for sale in Italy may differ.
+- *How Inflation Is Measured*: in Istat's October release, the revision table and the
+  text disagree on the HICP flash; the guide uses only the NIC example.
+- *Euribor*: the panel size is left out because the administrator's pages disagree
+  (20 or 19 banks).
+
+**Changes to published articles.**
+- *Marginal Tax Rate*: one sentence added on the Law 207/2024 credit that tapers between
+  €32,000 and €40,000 (about 12.5 more points on the effective marginal rate in that
+  range), with a script check; one example check moved away from the €35,000 threshold.
+- *How ECB Monetary Policy Works*: the fact-check note on Euribor is settled by the
+  administrator's pages cited in the new Euribor term.
+
+### 9.3 Standard Pages and Licenses
+
+- **Privacy policy, terms of use, disclaimer, cookie policy, accessibility statement,
+  contact page and author page** completed: no `[TO BE COMPLETED]` fields and no draft
+  banner remain. The privacy policy names the controller, points requests to GitHub
+  issues (asking readers not to post personal data), states legal bases and retention,
+  and describes GitHub's transfer safeguards as given in its privacy statement (effective
+  April 27, 2026): standard contractual clauses and the EU-U.S. Data Privacy Framework.
+- **Licenses**: `LICENSE` (MIT, code) and `LICENSE-CONTENT.md` (CC BY-NC-SA 4.0, texts)
+  added; the license appears in the footer, the terms of use, the About page and the
+  README.
+- **About page**: mentions the calculators, the reuse license and the editorial plan; it
+  invents nothing (no team, history or audience figures).
+- **Author page**: the placeholder is removed; the page states only known facts (Bocconi
+  University; master's program at ESCP Business School).
+- These texts were written for a non-commercial university project and have **not been
+  reviewed by a lawyer**. The governing-law clause (Italian law, with consumers' mandatory
+  protections preserved) and the 12-month retention for privacy requests are defaults
+  the owner can change.
+
+### 9.4 Publication Readiness
+
+- **Layout shift fixed site-wide**: Lighthouse found a layout shift of 0.224 on the
+  Volatility page while the web fonts loaded. Metric-matched fallback faces (Arial scaled
+  with `size-adjust` and ascent/descent overrides computed from the font files) bring it
+  to 0.001 without changing the final look.
+- Indexing: sitemap, canonical URLs, Open Graph and JSON-LD were already in place; the
+  search page and empty dictionary letters stay `noindex`.
+
+| Check (December 3) | Result |
+|---|---|
+| `npm run build` | ✓ 117 pages, 67 indexed for search |
+| `astro check` | ✓ 0 errors, 0 warnings |
+| Internal links (`npm run check:links`) | ✓ 19,624 links, 0 problems |
+| Numeric examples | ✓ 1,157/1,157 in 62 files |
+| Content structure (`content-stats --strict`) | ✓ 61/61 |
+| Sources (`npm run check:sources`) | ✓ 224 distinct URLs (286 citations) · ⚠ 7 bot-protected, read manually (CEPR, COVIP, European Parliament) · ✗ 0 |
+| Responsive 375 / 768 / 1280 px | ✓ 36 pages × 3 widths (new articles, standard pages, topic pages): no overflow, one H1, no placeholder text |
+
+Lighthouse 13.6 (mobile, throttled), after the font fix:
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---:|---:|---:|---:|
+| Home | 99 | 100 | 100 | 100 |
+| Term: Volatility | 100 | 100 | 100 | 100 |
+| Term: IRPEF | 100 | 100 | 100 | 100 |
+| Term: Mortgage | 99 | 100 | 100 | 100 |
+| Guide: How to Choose a Bank Account | 100 | 100 | 100 | 100 |
+| Guide: How Investments Are Taxed in Italy | 100 | 100 | 100 | 100 |
+| Privacy Policy | 98 | 100 | 100 | 100 |
+
+### 9.5 Before Presenting the Site as Final
+
+1. **Author review.** The editorial guidelines state that "the author reviews and
+   approves every article". That review has not happened yet for any of the 61 articles;
+   it is the one step that must be done before the site is presented as final.
+2. **Photos for the 15 new articles**: they use the generated illustrations until the
+   owner approves a set of freely licensed photos.
+3. **Dated figures to refresh soon**: ECB rates and €STR after the December 16–17, 2026
+   meeting; November inflation final data (Istat December 16, Eurostat December 17) in
+   the inflation guide; the monthly Euribor average; the tax articles and the 730 guide
+   for the 2027 consolidated income tax code.
+4. **Open fact-checks**: TFR, APR, Tax Deduction, the pension-funds guide, Supplementary
+   Pension and the 730 guide.
+5. **Optional**: a professional review of the legal pages; a dedicated domain (makes the
+   root `robots.txt` effective).
+

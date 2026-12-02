@@ -28,7 +28,7 @@ Priority: **High** = Phases 1-2; **Medium** = Phases 2-3; **Low** = Phase 3 or l
 | Corporate Finance | 7 | 3 | 10 |
 | **Total** | **65** | **35** | **100** |
 
-Published: **46** of 100.
+Published: **61** of 100.
 
 ## Full List
 
@@ -43,16 +43,16 @@ Published: **46** of 100.
 | 7 | Dividend | Term | Investing | `dividend` | High | Published (Phase 1) |
 | 8 | Rate of Return | Term | Investing | `rate-of-return` | High | Published (Phase 1) |
 | 9 | Asset Allocation | Term | Investing | `asset-allocation` | High | Published (Phase 1) |
-| 10 | Volatility | Term | Investing | `volatility` | High | To write |
+| 10 | Volatility | Term | Investing | `volatility` | High | Published (Phase 1) |
 | 11 | BTP (Italian Treasury Bond) | Term | Investing | `btp` | Medium | To write |
 | 12 | Duration | Term | Investing | `duration` | Medium | To write |
 | 13 | Credit Rating | Term | Investing | `credit-rating` | Medium | To write |
-| 14 | Expense Ratio | Term | Investing | `expense-ratio` | Medium | To write |
-| 15 | Market Capitalization | Term | Investing | `market-capitalization` | Medium | To write |
+| 14 | Expense Ratio | Term | Investing | `expense-ratio` | Medium | Published (Phase 1) |
+| 15 | Market Capitalization | Term | Investing | `market-capitalization` | Medium | Published (Phase 1) |
 | 16 | Compound Interest | Term | Personal Finance | `compound-interest` | High | Published (Phase 0 pilot) |
 | 17 | Emergency Fund | Term | Personal Finance | `emergency-fund` | High | Published (Phase 1) |
 | 18 | TFR (Italian Severance Pay) | Term | Personal Finance | `tfr` | High | Published (Phase 1) · fact-check open |
-| 19 | Supplementary Pension | Term | Personal Finance | `supplementary-pension` | High | To write |
+| 19 | Supplementary Pension | Term | Personal Finance | `supplementary-pension` | High | Published (Phase 1) · fact-check open |
 | 20 | Mortgage | Term | Personal Finance | `mortgage` | High | Published (Phase 1) |
 | 21 | Dollar-Cost Averaging | Term | Personal Finance | `dollar-cost-averaging` | Medium | To write |
 | 22 | Amortization Schedule | Term | Personal Finance | `amortization-schedule` | Medium | To write |
@@ -60,7 +60,7 @@ Published: **46** of 100.
 | 24 | Inflation | Term | Economy | `inflation` | High | Published (Phase 0 pilot) |
 | 25 | Gross Domestic Product (GDP) | Term | Economy | `gdp` | High | Published (Phase 1) |
 | 26 | Interest Rate | Term | Economy | `interest-rate` | High | Published (Phase 1) |
-| 27 | Yield Spread | Term | Economy | `yield-spread` | High | To write |
+| 27 | Yield Spread | Term | Economy | `yield-spread` | High | Published (Phase 1) |
 | 28 | Public Debt | Term | Economy | `public-debt` | High | Published (Phase 1) |
 | 29 | Deflation | Term | Economy | `deflation` | Medium | To write |
 | 30 | Recession | Term | Economy | `recession` | Medium | Published (Phase 1) |
@@ -79,18 +79,18 @@ Published: **46** of 100.
 | 43 | IBAN (International Bank Account Number) | Term | Banking & Payments | `iban` | High | Published (Phase 1) |
 | 44 | Annual Percentage Rate (APR) | Term | Banking & Payments | `apr` | High | Published (Phase 1) · fact-check open |
 | 45 | Bank Transfer | Term | Banking & Payments | `bank-transfer` | Medium | To write |
-| 46 | Euribor | Term | Banking & Payments | `euribor` | Medium | To write |
-| 47 | Deposit Insurance | Term | Banking & Payments | `deposit-insurance` | Medium | To write |
+| 46 | Euribor | Term | Banking & Payments | `euribor` | Medium | Published (Phase 1) |
+| 47 | Deposit Insurance | Term | Banking & Payments | `deposit-insurance` | Medium | Published (Phase 1) |
 | 48 | Digital Euro | Term | Banking & Payments | `digital-euro` | Low | To write |
 | 49 | Blockchain | Term | Crypto | `blockchain` | High | Published (Phase 1) |
 | 50 | Bitcoin | Term | Crypto | `bitcoin` | High | Published (Phase 1) |
 | 51 | Stablecoin | Term | Crypto | `stablecoin` | Medium | Published (Phase 1) |
-| 52 | MiCA Regulation | Term | Crypto | `mica-regulation` | Medium | To write |
+| 52 | MiCA Regulation | Term | Crypto | `mica-regulation` | Medium | Published (Phase 1) |
 | 53 | Marginal Tax Rate | Term | Taxes | `marginal-tax-rate` | High | Published (Phase 1) |
 | 54 | Capital Gains Tax | Term | Taxes | `capital-gains-tax` | High | Published (Phase 1) |
 | 55 | Withholding Tax | Term | Taxes | `withholding-tax` | High | Published (Phase 1) |
 | 56 | Tax Deduction | Term | Taxes | `tax-deduction` | Medium | Published (Phase 1) · fact-check open |
-| 57 | IRPEF (Italian Personal Income Tax) | Term | Taxes | `irpef` | Medium | To write |
+| 57 | IRPEF (Italian Personal Income Tax) | Term | Taxes | `irpef` | Medium | Published (Phase 1) |
 | 58 | Stamp Duty on Financial Assets | Term | Taxes | `stamp-duty` | Low | To write |
 | 59 | Balance Sheet | Term | Corporate Finance | `balance-sheet` | High | Published (Phase 1) |
 | 60 | Income Statement | Term | Corporate Finance | `income-statement` | High | Published (Phase 1) |
@@ -101,8 +101,8 @@ Published: **46** of 100.
 | 65 | Weighted Average Cost of Capital (WACC) | Term | Corporate Finance | `wacc` | Low | To write |
 | 66 | Stocks vs. Bonds: What's the Difference? | Guide | Investing | `stocks-vs-bonds` | High | Published (Phase 0 pilot) |
 | 67 | How to Start Investing: A Beginner's Guide | Guide | Investing | `how-to-start-investing` | High | Published (Phase 1) |
-| 68 | Risk and Return: How They Are Linked | Guide | Investing | `risk-and-return` | High | To write |
-| 69 | How to Choose an ETF | Guide | Investing | `how-to-choose-an-etf` | High | To write |
+| 68 | Risk and Return: How They Are Linked | Guide | Investing | `risk-and-return` | High | Published (Phase 1) |
+| 69 | How to Choose an ETF | Guide | Investing | `how-to-choose-an-etf` | High | Published (Phase 1) |
 | 70 | How to Build a Diversified Portfolio | Guide | Investing | `build-a-diversified-portfolio` | Medium | To write |
 | 71 | How Italian Government Bonds Work | Guide | Investing | `italian-government-bonds` | Medium | To write |
 | 72 | Mutual Funds vs. ETFs: Costs and Differences | Guide | Investing | `mutual-funds-vs-etfs` | Medium | To write |
@@ -112,7 +112,7 @@ Published: **46** of 100.
 | 76 | TFR: Keep It With Your Employer or Move It to a Pension Fund? | Guide | Personal Finance | `tfr-employer-or-pension-fund` | Medium | To write |
 | 77 | How to Manage and Reduce Debt | Guide | Personal Finance | `manage-and-reduce-debt` | Medium | To write |
 | 78 | How ECB Monetary Policy Works | Guide | Economy | `ecb-monetary-policy` | High | Published (Phase 0 pilot) |
-| 79 | How Inflation Is Measured in the Euro Area and Italy | Guide | Economy | `how-inflation-is-measured` | High | To write |
+| 79 | How Inflation Is Measured in the Euro Area and Italy | Guide | Economy | `how-inflation-is-measured` | High | Published (Phase 1) |
 | 80 | The BTP-Bund Spread Explained | Guide | Economy | `btp-bund-spread` | Medium | To write |
 | 81 | The Phases of the Business Cycle | Guide | Economy | `business-cycle` | Medium | To write |
 | 82 | Italy's Public Debt Explained | Guide | Economy | `italy-public-debt` | Low | To write |
@@ -120,15 +120,15 @@ Published: **46** of 100.
 | 84 | Types of Stock Orders | Guide | Markets & Trading | `types-of-stock-orders` | Medium | To write |
 | 85 | What Are Derivatives and Why Are They Risky? | Guide | Markets & Trading | `derivatives-risks` | Medium | To write |
 | 86 | Fundamental vs. Technical Analysis | Guide | Markets & Trading | `fundamental-vs-technical-analysis` | Low | To write |
-| 87 | How to Choose a Bank Account | Guide | Banking & Payments | `choose-a-bank-account` | High | To write |
+| 87 | How to Choose a Bank Account | Guide | Banking & Payments | `choose-a-bank-account` | High | Published (Phase 1) |
 | 88 | Online Financial Scams: How to Spot Them | Guide | Banking & Payments | `online-financial-scams` | High | Published (Phase 1) |
 | 89 | SEPA and Instant Bank Transfers | Guide | Banking & Payments | `sepa-instant-transfers` | Medium | To write |
 | 90 | How Out-of-Court Banking Complaints Work in Italy | Guide | Banking & Payments | `banking-complaints-italy` | Low | To write |
 | 91 | Cryptocurrencies: What They Are and Their Risks | Guide | Crypto | `cryptocurrency-risks` | High | Published (Phase 1) |
 | 92 | How Stablecoins Work | Guide | Crypto | `how-stablecoins-work` | Medium | To write |
 | 93 | MiCA: What Changes for Crypto Users in the EU | Guide | Crypto | `mica-what-changes` | Medium | To write |
-| 94 | How Investments Are Taxed in Italy | Guide | Taxes | `investment-taxation-italy` | High | To write |
-| 95 | Filing Taxes in Italy: The 730 Return Explained | Guide | Taxes | `italy-730-tax-return` | High | To write |
+| 94 | How Investments Are Taxed in Italy | Guide | Taxes | `investment-taxation-italy` | High | Published (Phase 1) |
+| 95 | Filing Taxes in Italy: The 730 Return Explained | Guide | Taxes | `italy-730-tax-return` | High | Published (Phase 1) · fact-check open |
 | 96 | Tax Deductions vs. Tax Credits | Guide | Taxes | `deductions-vs-credits` | Medium | To write |
 | 97 | Administered vs. Declarative Tax Regimes in Italy | Guide | Taxes | `administered-vs-declarative-regime` | Low | To write |
 | 98 | How to Read Financial Statements | Guide | Corporate Finance | `how-to-read-financial-statements` | High | Published (Phase 0 pilot) |
@@ -148,13 +148,18 @@ Published: **46** of 100.
 | Dividend | `/terms/dividend/` | 1,477 | Done |
 | Rate of Return | `/terms/rate-of-return/` | 1,232 | Done |
 | Asset Allocation | `/terms/asset-allocation/` | 1,418 | Done |
+| Volatility | `/terms/volatility/` | 1,490 | Done |
+| Expense Ratio | `/terms/expense-ratio/` | 1,496 | Done |
+| Market Capitalization | `/terms/market-capitalization/` | 1,491 | Done |
 | Compound Interest | `/terms/compound-interest/` | 1,442 | Done |
 | Emergency Fund | `/terms/emergency-fund/` | 1,436 | Done |
 | TFR (Italian Severance Pay) | `/terms/tfr/` | 1,483 | Open |
+| Supplementary Pension | `/terms/supplementary-pension/` | 1,478 | Open |
 | Mortgage | `/terms/mortgage/` | 1,493 | Done |
 | Inflation | `/terms/inflation/` | 1,473 | Done |
 | Gross Domestic Product (GDP) | `/terms/gdp/` | 1,491 | Done |
 | Interest Rate | `/terms/interest-rate/` | 1,489 | Done |
+| Yield Spread | `/terms/yield-spread/` | 1,469 | Done |
 | Public Debt | `/terms/public-debt/` | 1,483 | Done |
 | Recession | `/terms/recession/` | 1,459 | Done |
 | Stock Exchange | `/terms/stock-exchange/` | 1,474 | Done |
@@ -164,24 +169,34 @@ Published: **46** of 100.
 | Current Account | `/terms/current-account/` | 1,483 | Done |
 | IBAN (International Bank Account Number) | `/terms/iban/` | 1,468 | Done |
 | Annual Percentage Rate (APR) | `/terms/apr/` | 1,484 | Open |
+| Euribor | `/terms/euribor/` | 1,491 | Done |
+| Deposit Insurance | `/terms/deposit-insurance/` | 1,483 | Done |
 | Blockchain | `/terms/blockchain/` | 1,481 | Done |
 | Bitcoin | `/terms/bitcoin/` | 1,480 | Done |
 | Stablecoin | `/terms/stablecoin/` | 1,273 | Done |
-| Marginal Tax Rate | `/terms/marginal-tax-rate/` | 1,464 | Done |
+| MiCA Regulation | `/terms/mica-regulation/` | 1,485 | Done |
+| Marginal Tax Rate | `/terms/marginal-tax-rate/` | 1,495 | Done |
 | Capital Gains Tax | `/terms/capital-gains-tax/` | 1,483 | Done |
 | Withholding Tax | `/terms/withholding-tax/` | 1,488 | Done |
 | Tax Deduction | `/terms/tax-deduction/` | 1,184 | Open |
+| IRPEF (Italian Personal Income Tax) | `/terms/irpef/` | 1,484 | Done |
 | Balance Sheet | `/terms/balance-sheet/` | 1,486 | Done |
 | Income Statement | `/terms/income-statement/` | 1,308 | Done |
 | EBITDA | `/terms/ebitda/` | 1,266 | Done |
 | Return on Equity (ROE) | `/terms/return-on-equity/` | 1,322 | Done |
 | Stocks vs. Bonds: What's the Difference? | `/investing/stocks-vs-bonds/` | 2,403 | Done |
 | How to Start Investing: A Beginner's Guide | `/investing/how-to-start-investing/` | 2,236 | Done |
+| Risk and Return: How They Are Linked | `/investing/risk-and-return/` | 2,115 | Done |
+| How to Choose an ETF | `/investing/how-to-choose-an-etf/` | 2,437 | Done |
 | How Pension Funds Work in Italy | `/personal-finance/pension-funds-italy/` | 2,485 | Open |
 | How to Make a Household Budget | `/personal-finance/household-budget/` | 1,950 | Done |
 | Fixed-Rate vs. Variable-Rate Mortgages | `/personal-finance/fixed-vs-variable-mortgage/` | 1,821 | Done |
 | How ECB Monetary Policy Works | `/economy/ecb-monetary-policy/` | 2,443 | Done |
+| How Inflation Is Measured in the Euro Area and Italy | `/economy/how-inflation-is-measured/` | 2,216 | Done |
 | How the Stock Market Works | `/markets/how-the-stock-market-works/` | 2,368 | Done |
+| How to Choose a Bank Account | `/banking/choose-a-bank-account/` | 2,430 | Done |
 | Online Financial Scams: How to Spot Them | `/banking/online-financial-scams/` | 2,471 | Done |
 | Cryptocurrencies: What They Are and Their Risks | `/crypto/cryptocurrency-risks/` | 2,242 | Done |
+| How Investments Are Taxed in Italy | `/taxes/investment-taxation-italy/` | 2,272 | Done |
+| Filing Taxes in Italy: The 730 Return Explained | `/taxes/italy-730-tax-return/` | 2,337 | Open |
 | How to Read Financial Statements | `/corporate-finance/how-to-read-financial-statements/` | 2,475 | Done |

@@ -19,6 +19,9 @@ tool output.
   https://github.com/lorenzo-bianchi-lab/abaco-finanza
 - Language: **American English** for the site, content and documentation (decided on
   November 28, 2026, replacing the original Italian brief).
+- **Owner decisions of December 3, 2026:** texts under CC BY-NC-SA 4.0 and code under the
+  MIT License (`LICENSE-CONTENT.md`, `LICENSE`); the only contact channel is the public
+  GitHub issue tracker; the single byline stays.
 
 ## Non-negotiable rules
 

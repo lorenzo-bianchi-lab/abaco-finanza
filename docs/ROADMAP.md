@@ -14,17 +14,19 @@ with a report in `docs/reports/FASE-N.md`.
 - 100-item editorial plan and 10 pilot articles as the style reference.
 - Quality scripts: numeric examples, structure, sources, links, contrast.
 
-## Phase 1 — Fundamentals (high priority) · in progress (December 2026)
+## Phase 1 — Fundamentals (high priority) ✅ (December 2026)
 
 - ✅ Six in-browser financial calculators under `/tools/` (brought forward from Phase 2).
 - ✅ 36 new articles across all eight categories, mostly high-priority items (see
   `docs/reports/FASE-1.md` for the list and the open fact-checks).
-- Close the open fact-checks on the pilot and Phase 1 articles and complete the author's
-  review.
-- Publish the remaining **high-priority** items in the plan.
-- Complete the legal pages with the owner's details and a professional review.
-- Define the contact email address and the license for texts and code.
-- Chart palette and a first accessible SVG chart component (e.g. compound interest).
+- ✅ All **high-priority** items in the plan published, plus six medium-priority terms
+  (61 articles in total).
+- ✅ Legal and standard pages completed; contact through GitHub issues; texts under
+  CC BY-NC-SA 4.0 and code under MIT.
+- ✅ Accessible SVG charts with data tables (in the calculators).
+- Still open, carried into Phase 2: the author's review of every article, the open
+  fact-checks, photos for the last 15 articles and an optional professional review of
+  the legal pages.
 
 ## Phase 2 — Expansion
 

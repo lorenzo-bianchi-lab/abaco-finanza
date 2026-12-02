@@ -4,6 +4,28 @@ All notable changes to the project. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] — 2026-12-03 · Phase 1 close: launch readiness
+
+### Added
+- 15 new articles (9 terms, 6 guides), completing the high-priority items of the
+  editorial plan: volatility, market capitalization, expense ratio, MiCA, yield spread,
+  Euribor, deposit insurance, supplementary pension, IRPEF; guides on risk and return,
+  choosing an ETF, how inflation is measured, choosing a bank account, how investments
+  are taxed in Italy and the 730 tax return. 61 articles in total; 74 new primary sources
+  and 265 new example checks.
+- Licenses: `LICENSE` (MIT, code) and `LICENSE-CONTENT.md` (CC BY-NC-SA 4.0, texts),
+  shown in the footer, terms of use, About page and README.
+- `emmi-benchmarks.eu` (Euribor administrator) allowed as a source domain.
+
+### Changed
+- Privacy policy, terms of use, disclaimer, cookie policy, accessibility statement,
+  contact and author pages completed: no placeholders or draft banners remain. Contact
+  goes through the public GitHub issue tracker only.
+- Metric-matched fallback fonts remove the layout shift while web fonts load (CLS on the
+  Volatility page from 0.224 to 0.001).
+- Marginal Tax Rate: note on the Law 207/2024 credit taper; ECB guide: Euribor note
+  settled.
+
 ## [0.3.0] — 2026-12-02 · Phase 1: content expansion and calculators
 
 ### Added
