@@ -32,8 +32,9 @@ const { items, id = 'faq' } = Astro.props;
   }
   .faq h2 {
     font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
   }
   .faq-list {
     margin-top: 1rem;
@@ -55,7 +56,7 @@ const { items, id = 'faq' } = Astro.props;
     display: none;
   }
   summary:hover .faq-q {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
   }
   .faq-q {
     font-size: 1.1rem;
@@ -68,7 +69,7 @@ const { items, id = 'faq' } = Astro.props;
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 999px;
-    background: var(--color-bordeaux-50);
+    background: var(--color-brand-50);
   }
   .faq-icon::before,
   .faq-icon::after {
@@ -78,7 +79,7 @@ const { items, id = 'faq' } = Astro.props;
     top: 50%;
     width: 0.75rem;
     height: 2px;
-    background: var(--color-bordeaux-700);
+    background: var(--color-brand-700);
     transform: translate(-50%, -50%);
     transition: transform 0.15s;
   }
@@ -90,7 +91,7 @@ const { items, id = 'faq' } = Astro.props;
   }
   .faq-a {
     padding: 0 0.25rem 1.25rem;
-    color: #262223;
+    color: #0d0d0d;
     font-size: 1.05rem;
     line-height: 1.65;
   }

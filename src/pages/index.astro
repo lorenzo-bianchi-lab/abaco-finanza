@@ -236,16 +236,17 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
     padding-bottom: 0.5rem;
     border-bottom: 3px solid var(--color-ink);
     font-size: 1.15rem;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
   }
 
   .tod-band {
     margin-top: 3.5rem;
-    background: var(--color-bordeaux-950);
-    color: #f3e9ec;
+    background: var(--color-brand-950);
+    color: #eef0f6;
   }
   .tod-band :focus-visible {
-    outline-color: var(--color-brass-300);
+    outline-color: var(--color-accent-300);
   }
   .tod-inner {
     display: grid;
@@ -260,16 +261,18 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
   }
   .tod-eyebrow {
     font-size: 0.8rem;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-brass-300);
+    color: var(--color-accent-300);
   }
   .tod-title {
     margin-top: 0.5rem;
     font-size: clamp(1.9rem, 1.4rem + 2vw, 2.7rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
     color: #fff;
   }
   .tod-title a {
@@ -285,7 +288,7 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
     max-width: 38rem;
     font-size: 1.1rem;
     line-height: 1.6;
-    color: #f0e4e8;
+    color: #eef0f6;
   }
   .tod-meta {
     display: flex;
@@ -294,7 +297,7 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
     gap: 1rem;
     margin-top: 1.25rem;
     font-size: 0.9rem;
-    color: #e5d4d9;
+    color: #dfe3ee;
   }
   .tod-more {
     font-weight: 700;
@@ -304,13 +307,14 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
   }
   .az-title {
     font-size: 1.4rem;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
     color: #fff;
   }
   .az-lead {
     margin-top: 0.3rem;
     font-size: 0.95rem;
-    color: #e5d4d9;
+    color: #dfe3ee;
   }
   .az-letters {
     display: grid;
@@ -330,19 +334,20 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
     height: 2.6rem;
     border-radius: 0.25rem;
     font-size: 1rem;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
   }
   .az-letters a {
     background: #fff;
-    color: var(--color-bordeaux-800);
+    color: var(--color-brand-800);
     text-decoration: none;
   }
   .az-letters a:hover {
-    background: var(--color-brass-300);
+    background: var(--color-accent-300);
   }
   .az-letters span {
-    color: #8f7781;
-    border: 1px solid #4a2733;
+    color: #8d93ad;
+    border: 1px solid #4a5275;
   }
   .az-all {
     display: inline-block;
@@ -393,12 +398,13 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
     padding-bottom: 0.6rem;
     border-bottom: 1px solid var(--color-line);
     font-size: 1.1rem;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
     color: var(--color-ink);
     text-decoration: none;
   }
   .topic-head:hover {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
   }
   .topic-icon {
     display: grid;
@@ -406,8 +412,8 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
     width: 2.1rem;
     height: 2.1rem;
     border-radius: 0.4rem;
-    background: var(--color-bordeaux-50);
-    color: var(--color-bordeaux-700);
+    background: var(--color-brand-50);
+    color: var(--color-brand-700);
   }
   .topic ul {
     margin-top: 0.4rem;
@@ -423,7 +429,7 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
     text-decoration: none;
   }
   .topic li a:hover {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -447,7 +453,8 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
   }
   .standards-grid h3 {
     font-size: 1.1rem;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
   }
   .standards-grid p {
     margin-top: 0.4rem;

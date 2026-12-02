@@ -58,7 +58,8 @@ const LANG: Record<string, string> = { it: 'Italian', fr: 'French', de: 'German'
   }
   h2 {
     font-size: 1.15rem;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
   }
   .sources-body {
     padding-bottom: 1.25rem;
@@ -69,7 +70,7 @@ const LANG: Record<string, string> = { it: 'Italian', fr: 'French', de: 'German'
     color: var(--color-ink-soft);
   }
   .sources-note a {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -87,7 +88,7 @@ const LANG: Record<string, string> = { it: 'Italian', fr: 'French', de: 'German'
     color: var(--color-ink-faint);
   }
   .src-link {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
     text-decoration: underline;
     text-underline-offset: 3px;
     overflow-wrap: anywhere;

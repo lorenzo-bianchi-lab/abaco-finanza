@@ -16,12 +16,12 @@ const { category, seed, kind, size = 'md' } = Astro.props;
 
 // Decorative art palettes per category (background, shapes, accent).
 const ART: Record<string, [string, string, string]> = {
-  investing: ['#f5e3e8', '#e9c3cd', '#7a1f3d'],
-  'personal-finance': ['#f6ead0', '#e2c48a', '#7d5614'],
+  investing: ['#dce8f7', '#b9cdea', '#333e8b'],
+  'personal-finance': ['#fff1ec', '#ffc9b8', '#b8401f'],
   economy: ['#e6edf0', '#bccbd2', '#364a53'],
-  markets: ['#ece9f3', '#cbc3de', '#4b3d6e'],
+  markets: ['#e8ecfb', '#c2cbf2', '#2c40d0'],
   banking: ['#e9eef0', '#c4d0d6', '#2f4550'],
-  crypto: ['#f1e6ef', '#d9bfd4', '#6a2d5e'],
+  crypto: ['#ece9f3', '#cbc3de', '#4b3d6e'],
   taxes: ['#f3efe6', '#ddd2b9', '#6b5528'],
   'corporate-finance': ['#ecebe8', '#cfcbc3', '#3f3a35'],
 };
@@ -93,7 +93,7 @@ const variant = kind === 'term' ? 'bars' : 'line';
     height: 2.4rem;
     border-radius: 0.45rem;
     background: #fff;
-    box-shadow: 0 6px 16px -10px rgb(42 13 25 / 0.5);
+    box-shadow: 0 6px 16px -10px rgb(0 0 0 / 0.5);
   }
   .thumb--sm .thumb-icon {
     display: none;

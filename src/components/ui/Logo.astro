@@ -1,7 +1,7 @@
 ---
 /**
  * Abaco logo: mark (a stylized abacus: three rods with beads) + wordmark.
- * Original design, see docs/BRAND.md. The wordmark uses the site's serif font.
+ * Original design, see docs/BRAND.md. The wordmark uses the heading font (Cabin).
  */
 interface Props {
   variant?: 'default' | 'light';
@@ -14,13 +14,13 @@ const light = variant === 'light';
 
 <span class:list={['logo', light && 'logo--light', className]}>
   <svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
-    <rect width="32" height="32" rx="7" fill={light ? '#f6ead0' : '#7a1f3d'}></rect>
-    <g stroke={light ? '#7a1f3d' : '#f5e3e8'} stroke-width="1.4" stroke-linecap="round" opacity="0.9">
+    <rect width="32" height="32" rx="7" fill={light ? '#ffffff' : '#333e8b'}></rect>
+    <g stroke={light ? '#333e8b' : '#ffffff'} stroke-width="1.4" stroke-linecap="round" opacity="0.9">
       <line x1="6" y1="10" x2="26" y2="10"></line>
       <line x1="6" y1="16" x2="26" y2="16"></line>
       <line x1="6" y1="22" x2="26" y2="22"></line>
     </g>
-    <g fill={light ? '#7a1f3d' : '#e2c48a'}>
+    <g fill={light ? '#333e8b' : '#ff8c6c'}>
       <circle cx="9.5" cy="10" r="2.5"></circle>
       <circle cx="14.5" cy="10" r="2.5"></circle>
       <circle cx="22.5" cy="10" r="2.5"></circle>
@@ -43,7 +43,7 @@ const light = variant === 'light';
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    color: var(--color-bordeaux-700);
+    color: var(--color-ink);
     text-decoration: none;
   }
   .logo--light {
@@ -60,10 +60,10 @@ const light = variant === 'light';
     line-height: 1;
   }
   .logo-word {
-    font-family: var(--font-serif);
-    font-size: 1.6rem;
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: 0;
   }
   .logo-tagline {
     margin-top: 0.2rem;

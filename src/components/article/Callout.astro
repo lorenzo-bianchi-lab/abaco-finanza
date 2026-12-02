@@ -39,47 +39,62 @@ const label = LABELS[type];
 </aside>
 
 <style>
+  /* Same corner-bracket treatment as Key Takeaways; label in uppercase. */
   .callout {
-    margin: 1.75rem 0;
-    padding: 1.1rem 1.35rem 1.15rem;
-    border-left: 4px solid var(--callout-accent);
-    background: var(--callout-bg);
-    border-radius: 0 0.5rem 0.5rem 0;
-    font-size: 1.02rem;
+    position: relative;
+    margin: 2rem 0;
+    padding: 25px 20px 20px;
+    background: var(--callout-bg, transparent);
+    font-size: 1.125rem;
   }
-  .callout--definition {
-    --callout-accent: var(--color-bordeaux-700);
-    --callout-bg: var(--color-bordeaux-50);
-    --callout-ink: var(--color-bordeaux-800);
+  .callout::before,
+  .callout::after {
+    content: '';
+    position: absolute;
+    width: 14rem;
+    max-width: 50%;
+    height: 3.25rem;
+    pointer-events: none;
+  }
+  .callout::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--callout-accent);
+    border-left: 2px solid var(--callout-accent);
+  }
+  .callout::after {
+    right: 0;
+    bottom: 0;
+    border-right: 2px solid var(--callout-accent);
+    border-bottom: 2px solid var(--callout-accent);
+  }
+  .callout--definition,
+  .callout--important,
+  .callout--tip {
+    --callout-accent: var(--color-accent-500);
   }
   .callout--example {
-    --callout-accent: var(--color-slate-600);
-    --callout-bg: var(--color-slate-50);
-    --callout-ink: var(--color-slate-700);
-  }
-  .callout--important {
-    --callout-accent: var(--color-ink);
+    --callout-accent: var(--color-brand-800);
     --callout-bg: var(--color-cream);
-    --callout-ink: var(--color-ink);
-  }
-  .callout--tip {
-    --callout-accent: var(--color-brass-500);
-    --callout-bg: var(--color-brass-50);
-    --callout-ink: var(--color-brass-800);
   }
   .callout--warning {
     --callout-accent: var(--color-warn-600);
-    --callout-bg: var(--color-warn-50);
-    --callout-ink: var(--color-warn-800);
   }
   .callout-label {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    margin: 0 0 0.35rem !important;
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--callout-ink);
+    gap: 0.4rem;
+    margin: 0 0 0.6rem !important;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  .callout-label svg {
+    display: none;
   }
   .callout-body :global(> :first-child) {
     margin-top: 0;

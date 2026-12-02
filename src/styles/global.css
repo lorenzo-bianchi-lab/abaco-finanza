@@ -1,42 +1,47 @@
-@import '@fontsource-variable/inter/wght.css';
-@import '@fontsource-variable/source-serif-4/wght.css';
+@import '@fontsource/source-sans-pro/400.css';
+@import '@fontsource/source-sans-pro/400-italic.css';
+@import '@fontsource/source-sans-pro/600.css';
+@import '@fontsource/source-sans-pro/700.css';
+@import '@fontsource-variable/cabin/wght.css';
 @import 'tailwindcss';
 
 /*
- * Abaco design tokens — "Bordeaux & Brass" palette (see docs/BRAND.md).
+ * Abaco design tokens (see docs/BRAND.md). Colors, fonts and sizes follow the
+ * reference finance portal, as decided by the project owner on December 2, 2026.
  * Contrast ratios are verified by scripts/check-contrast.mjs (WCAG 2.1 AA).
- * Look & feel: large editorial finance-reference portal — white pages, bold
- * sans-serif headlines, restrained color, the brand accent used sparingly.
  */
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  /* Body: Source Sans Pro · Headings: Cabin semi-bold (both SIL Open Font License). */
+  --font-sans: 'Source Sans Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Cabin Variable', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #1d1a1b;
-  --color-ink-soft: #4a4446;
-  --color-ink-faint: #665f61;
-  --color-line: #e6e0dc;
-  --color-line-strong: #cfc6c1;
-  --color-field: #877d80; /* form field borders: contrast ≥ 3:1 (WCAG 1.4.11) */
+  --color-ink: #0d0d0d;
+  --color-ink-soft: #4d4d4d;
+  --color-ink-faint: #595959;
+  --color-line: #d9d9d9;
+  --color-line-strong: #c7c7c7;
+  --color-field: #767676; /* form field borders: contrast >= 3:1 (WCAG 1.4.11) */
   --color-paper: #ffffff;
-  --color-cream: #faf7f3;
+  --color-cream: #f5f5f6;
 
-  --color-bordeaux-50: #fbf3f5;
-  --color-bordeaux-100: #f5e3e8;
-  --color-bordeaux-200: #e9c3cd;
-  --color-bordeaux-500: #a3365a;
-  --color-bordeaux-600: #8c2a4b;
-  --color-bordeaux-700: #7a1f3d;
-  --color-bordeaux-800: #621832;
-  --color-bordeaux-900: #45102a;
-  --color-bordeaux-950: #2a0d19;
+  /* Blue scale: links (700), buttons and accents (800), footer and dark bands (950). */
+  --color-brand-50: #eef3fb;
+  --color-brand-100: #dce8f7;
+  --color-brand-200: #c5dcff;
+  --color-brand-500: #2c40d0;
+  --color-brand-600: #1a5cb8;
+  --color-brand-700: #0758a7;
+  --color-brand-800: #333e8b;
+  --color-brand-900: #262f6b;
+  --color-brand-950: #323a56;
 
-  --color-brass-50: #fbf5e9;
-  --color-brass-100: #f6ead0;
-  --color-brass-300: #e2c48a;
-  --color-brass-500: #b7832f;
-  --color-brass-700: #7d5614;
-  --color-brass-800: #5f410e;
+  /* Coral accent: decorative corner rules of callouts and highlights. */
+  --color-accent-50: #fff4f0;
+  --color-accent-100: #ffe3da;
+  --color-accent-300: #ffb39e;
+  --color-accent-500: #ff8c6c;
+  --color-accent-700: #b8401f;
+  --color-accent-800: #8f3016;
 
   --color-slate-50: #f1f4f6;
   --color-slate-600: #48606b;
@@ -46,7 +51,7 @@
   --color-warn-600: #b45309;
   --color-warn-800: #7a3606;
 
-  /* Functional colors for Pros & Cons (never used as brand colors). */
+  /* Functional colors for Pros & Cons. */
   --color-pro-50: #eef7f1;
   --color-pro-700: #1d6b43;
   --color-con-50: #fcf0ef;
@@ -58,14 +63,15 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 10.5rem;
   }
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    letter-spacing: 0.05px;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -73,26 +79,26 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-sans);
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-weight: 600;
     color: var(--color-ink);
     line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
     text-wrap: balance;
   }
   a {
     color: inherit;
   }
   :focus-visible {
-    outline: 3px solid var(--color-bordeaux-700);
+    outline: 3px solid var(--color-brand-700);
     outline-offset: 2px;
     border-radius: 2px;
   }
   .on-dark :focus-visible {
-    outline-color: var(--color-brass-300);
+    outline-color: var(--color-accent-300);
   }
   ::selection {
-    background: var(--color-bordeaux-200);
+    background: var(--color-brand-200);
     color: var(--color-ink);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -124,12 +130,13 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
   }
   .section-title {
     font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
   }
   .section-rule {
     display: flex;
@@ -145,13 +152,13 @@
     white-space: nowrap;
   }
   .link {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
   .link:hover {
-    color: var(--color-bordeaux-900);
+    color: var(--color-brand-900);
     text-decoration-thickness: 2px;
   }
   .btn {
@@ -169,11 +176,11 @@
     transition: background-color 0.15s, color 0.15s, border-color 0.15s;
   }
   .btn-primary {
-    background: var(--color-bordeaux-700);
+    background: var(--color-brand-700);
     color: #fff;
   }
   .btn-primary:hover {
-    background: var(--color-bordeaux-900);
+    background: var(--color-brand-900);
   }
   .btn-ghost {
     border: 1px solid var(--color-line-strong);
@@ -181,8 +188,8 @@
     background: var(--color-paper);
   }
   .btn-ghost:hover {
-    border-color: var(--color-bordeaux-700);
-    color: var(--color-bordeaux-700);
+    border-color: var(--color-brand-700);
+    color: var(--color-brand-700);
   }
   .sr-only-focusable:not(:focus) {
     position: absolute;
@@ -199,8 +206,8 @@
   .prose-abaco {
     max-width: 45rem;
     font-size: 1.125rem;
-    line-height: 1.7;
-    color: #262223;
+    line-height: 1.5;
+    color: #0d0d0d;
   }
   .prose-abaco > * + * {
     margin-top: 1.1em;
@@ -211,11 +218,12 @@
     margin-block: 1.1em 0;
   }
   .prose-abaco h2 {
-    margin-top: 2.2em;
-    margin-bottom: 0.55em;
-    font-size: 1.75rem;
-    font-weight: 750;
-    letter-spacing: -0.02em;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    font-size: 1.8125rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
   }
   .prose-abaco h3 {
     margin-top: 1.8em;
@@ -234,15 +242,15 @@
     margin-top: 0;
   }
   .prose-abaco a {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
     font-weight: 500;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--color-bordeaux-700) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--color-brand-700) 45%, transparent);
   }
   .prose-abaco a:hover {
-    color: var(--color-bordeaux-900);
+    color: var(--color-brand-900);
     text-decoration-color: currentColor;
     text-decoration-thickness: 2px;
   }
@@ -263,10 +271,10 @@
     padding-left: 0.2em;
   }
   .prose-abaco li::marker {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
   }
   .prose-abaco blockquote {
-    border-left: 3px solid var(--color-brass-500);
+    border-left: 3px solid var(--color-accent-500);
     padding-left: 1rem;
     color: var(--color-ink-soft);
     font-style: italic;

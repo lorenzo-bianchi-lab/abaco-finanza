@@ -76,55 +76,45 @@ const { items, variant } = Astro.props;
 <style>
   .toc-sidebar {
     position: sticky;
-    top: 8.5rem;
-    max-height: calc(100vh - 10rem);
+    top: 10.5rem;
+    max-height: calc(100vh - 12rem);
     overflow-y: auto;
-    padding-left: 1rem;
-    border-left: 1px solid var(--color-line);
-    font-size: 0.9rem;
   }
   .toc-title {
-    margin-bottom: 0.6rem;
-    font-size: 1rem;
-    font-weight: 800;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 600;
     color: var(--color-ink);
-  }
-  .toc-sidebar li + li,
-  .toc-mobile li + li {
-    margin-top: 0.15rem;
   }
   .toc-sidebar a,
   .toc-mobile a {
     display: block;
-    padding: 0.3rem 0.5rem;
-    margin-left: -0.5rem;
-    border-radius: 0.3rem;
-    line-height: 1.35;
-    color: var(--color-ink-soft);
+    padding: 8px 0 8px 12px;
+    border-left: 1.5px solid rgb(0 0 0 / 0.15);
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--color-ink-faint);
     text-decoration: none;
   }
   .toc-sidebar a:hover,
   .toc-mobile a:hover {
-    color: var(--color-bordeaux-700);
-    background: var(--color-bordeaux-50);
+    color: var(--color-ink);
+    text-decoration: underline;
   }
   .toc-sidebar a[aria-current] {
-    color: var(--color-bordeaux-700);
-    font-weight: 600;
-    box-shadow: inset 3px 0 0 var(--color-bordeaux-700);
-    border-radius: 0;
-    margin-left: calc(-1rem - 1px);
-    padding-left: calc(1rem + 1px);
+    color: var(--color-ink);
+    border-left: 3px solid var(--color-ink);
+    padding-left: 10.5px;
   }
   .sub a {
-    padding-left: 1.25rem;
-    font-size: 0.85rem;
+    padding-left: 1.5rem;
+    font-size: 0.9rem;
   }
   .toc-mobile {
     margin: 1.5rem 0 0;
     border-top: 1px solid var(--color-line);
     border-bottom: 1px solid var(--color-line);
-    font-size: 0.95rem;
   }
   .toc-mobile summary {
     display: flex;
@@ -132,7 +122,9 @@ const { items, variant } = Astro.props;
     justify-content: space-between;
     min-height: 3rem;
     padding: 0.6rem 0;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
     cursor: pointer;
     list-style: none;
   }
@@ -143,6 +135,6 @@ const { items, variant } = Astro.props;
     transform: rotate(180deg);
   }
   .toc-mobile nav {
-    padding: 0 0 1rem 0.5rem;
+    padding: 0 0 1rem;
   }
 </style>

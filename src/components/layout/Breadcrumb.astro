@@ -11,7 +11,7 @@ import { url } from '@/lib/url';
 interface Props {
   crumbs: Crumb[];
   showCurrent?: boolean;
-  variant?: 'default' | 'topic';
+  variant?: 'default' | 'topic' | 'chips';
 }
 const { crumbs, showCurrent = true, variant = 'default' } = Astro.props;
 ---
@@ -60,7 +60,7 @@ const { crumbs, showCurrent = true, variant = 'default' } = Astro.props;
     text-decoration: none;
   }
   .breadcrumb a:hover {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
     text-decoration: underline;
   }
   .breadcrumb [aria-current] {
@@ -78,6 +78,29 @@ const { crumbs, showCurrent = true, variant = 'default' } = Astro.props;
     text-transform: uppercase;
   }
   .breadcrumb--topic a {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
+  }
+  /* Rounded topic chips (used at the end of articles). */
+  .breadcrumb--chips ol {
+    gap: 0.5rem;
+  }
+  .breadcrumb--chips li + li::before {
+    display: none;
+  }
+  .breadcrumb--chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 8px 12px;
+    border: 1px solid var(--color-ink);
+    border-radius: 50px;
+    font-size: 1rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .breadcrumb--chips a:hover {
+    background: var(--color-ink);
+    color: #fff;
+    text-decoration: none;
   }
 </style>

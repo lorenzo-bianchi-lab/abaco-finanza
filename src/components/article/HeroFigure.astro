@@ -16,19 +16,17 @@ const { category, seed, kind, title } = Astro.props;
 
 <figure class="hero">
   <CardThumb category={category} seed={seed} kind={kind} size="hero" />
-  <figcaption>Illustration: Abaco · {title}</figcaption>
+  <figcaption>Abaco / Illustration · {title}</figcaption>
 </figure>
 
 <style>
   .hero {
     margin: 1.75rem 0 0;
   }
-  .hero :global(.thumb) {
-    border-radius: 0.5rem;
-  }
   figcaption {
-    margin-top: 0.5rem;
-    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
     color: var(--color-ink-faint);
   }
 </style>

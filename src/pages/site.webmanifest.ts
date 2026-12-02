@@ -11,7 +11,7 @@ export const GET: APIRoute = () =>
       start_url: url('/'),
       display: 'browser',
       background_color: '#ffffff',
-      theme_color: '#7a1f3d',
+      theme_color: '#333e8b',
       icons: [
         { src: url('/favicon.svg'), type: 'image/svg+xml', sizes: 'any' },
         { src: url('/apple-touch-icon.png'), type: 'image/png', sizes: '180x180' },

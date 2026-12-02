@@ -19,30 +19,54 @@ const { items, title = 'Key Takeaways' } = Astro.props;
 </aside>
 
 <style>
+  /* Corner-bracket box: coral rule on the top-left and bottom-right corners. */
   .key-takeaways {
+    position: relative;
     margin: 2rem 0;
-    padding: 1.5rem 1.75rem 1.4rem;
-    background: var(--color-bordeaux-50);
-    border-radius: 0.5rem;
+  }
+  .key-takeaways::before,
+  .key-takeaways::after {
+    content: '';
+    position: absolute;
+    width: 14rem;
+    height: 3.25rem;
+    pointer-events: none;
+  }
+  .key-takeaways::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--color-accent-500);
+    border-left: 2px solid var(--color-accent-500);
+  }
+  .key-takeaways::after {
+    right: 0;
+    bottom: 0;
+    border-right: 2px solid var(--color-accent-500);
+    border-bottom: 2px solid var(--color-accent-500);
   }
   .kt-title {
-    margin: 0 0 0.6rem !important;
-    font-size: 1.3rem !important;
-    font-weight: 800;
-    letter-spacing: -0.01em;
+    margin: 0 !important;
+    padding: 25px 20px 9px;
+    font-family: var(--font-heading);
+    font-size: 0.875rem !important;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     color: var(--color-ink);
   }
   ul {
     margin: 0 !important;
-    padding-left: 1.25rem;
+    padding: 0 20px 20px 44px !important;
     list-style: disc;
   }
   li {
-    margin: 0.55rem 0 0 !important;
-    font-size: 1.05rem;
-    line-height: 1.55;
+    margin: 0 !important;
+    padding: 0 0 6px !important;
+    font-size: 1.125rem;
+    line-height: 1.5;
   }
   li::marker {
-    color: var(--color-bordeaux-700);
+    color: var(--color-ink);
   }
 </style>

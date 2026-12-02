@@ -69,8 +69,9 @@ const bundle = url('/pagefind/');
   h1 {
     margin-top: 1.5rem;
     font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
   }
   .lead {
     margin: 0.75rem 0 1.75rem;
@@ -78,21 +79,21 @@ const bundle = url('/pagefind/');
   }
   .search-ui {
     --pagefind-ui-scale: 0.95;
-    --pagefind-ui-primary: #7a1f3d;
-    --pagefind-ui-text: #1d1a1b;
+    --pagefind-ui-primary: #333e8b;
+    --pagefind-ui-text: #0d0d0d;
     --pagefind-ui-background: #ffffff;
-    --pagefind-ui-border: #cfc6c1;
-    --pagefind-ui-tag: #fbf3f5;
+    --pagefind-ui-border: #c7c7c7;
+    --pagefind-ui-tag: #eef3fb;
     --pagefind-ui-border-width: 1px;
     --pagefind-ui-border-radius: 6px;
     --pagefind-ui-font: var(--font-sans);
     min-height: 12rem;
   }
   .search-ui :global(.pagefind-ui__result-link) {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
   }
   .search-ui :global(mark) {
-    background: var(--color-brass-100);
+    background: var(--color-accent-100);
     color: inherit;
   }
   .noscript,

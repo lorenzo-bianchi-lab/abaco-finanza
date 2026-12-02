@@ -65,8 +65,8 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
     gap: 1.5rem;
     padding: 2rem;
     border-radius: 0.5rem;
-    background: var(--color-bordeaux-950);
-    color: #f3e9ec;
+    background: var(--color-brand-950);
+    color: #eef0f6;
   }
   @media (min-width: 900px) {
     .newsletter:not(.newsletter--compact) {
@@ -76,22 +76,23 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
     }
   }
   .newsletter :focus-visible {
-    outline-color: var(--color-brass-300);
+    outline-color: var(--color-accent-300);
   }
   .nl-eyebrow {
-    color: var(--color-brass-300);
+    color: var(--color-accent-300);
   }
   .nl-title {
     margin-top: 0.4rem;
     font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
     color: #fff;
   }
   .nl-desc {
     margin-top: 0.6rem;
     font-size: 1rem;
     line-height: 1.55;
-    color: #e5d4d9;
+    color: #dfe3ee;
   }
   .nl-desc a {
     color: #fff;
@@ -125,8 +126,8 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
   }
   .nl-btn {
     min-height: 2.9rem;
-    background: var(--color-brass-300);
-    color: var(--color-bordeaux-950);
+    background: var(--color-accent-300);
+    color: var(--color-brand-950);
     cursor: pointer;
   }
   .nl-btn:hover {
@@ -135,6 +136,6 @@ const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
   .nl-status {
     margin-top: 0.6rem;
     font-size: 0.85rem;
-    color: #d9c9ce;
+    color: #d5d9e6;
   }
 </style>

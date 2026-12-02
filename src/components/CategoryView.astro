@@ -176,13 +176,14 @@ const [lead, ...rest] = entries;
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 0.5rem;
-    background: var(--color-bordeaux-700);
+    background: var(--color-brand-700);
     color: #fff;
   }
   .cat-title {
     font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.1rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
     line-height: 1.05;
   }
   .cat-desc {
@@ -195,7 +196,7 @@ const [lead, ...rest] = entries;
     margin-top: 0.7rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
   }
   .topic-pills ul {
     display: flex;
@@ -275,7 +276,8 @@ const [lead, ...rest] = entries;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--color-line);
     font-size: 1.2rem;
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 600;
   }
   .topic-list li {
     padding: 0.55rem 0;
@@ -286,11 +288,11 @@ const [lead, ...rest] = entries;
     font-weight: 650;
     color: var(--color-ink);
     text-decoration: underline;
-    text-decoration-color: var(--color-bordeaux-200);
+    text-decoration-color: var(--color-brand-200);
     text-underline-offset: 4px;
   }
   .topic-list a:hover {
-    color: var(--color-bordeaux-700);
+    color: var(--color-brand-700);
     text-decoration-color: currentColor;
   }
   .planned {
