@@ -18,6 +18,8 @@ export const ALLOWED_DOMAINS = [
   // Added in Phase 1: official bodies, standard setters and primary documents.
   'irs.gov', 'nber.org', 'cepr.org', 'euronext.com', 'bitcoin.org', 'iso.org', 'swift.com',
   'europeanpaymentscouncil.eu', 'finanze.gov.it', 'senato.it', 'camera.it', 'fsb.org', 'iosco.org',
+  // Added in Phase 2: benchmark administrator (Euribor).
+  'emmi-benchmarks.eu',
 ];
 
 const allowed = (u) => {

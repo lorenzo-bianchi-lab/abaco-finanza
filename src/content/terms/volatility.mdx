@@ -1,0 +1,158 @@
+---
+title: "Volatility"
+description: "Volatility measures how widely an investment’s returns swing around their average. Learn how it is calculated and annualized, and what it does not tell you."
+type: term
+category: investing
+subcategory: portfolio
+tags: [risk, portfolio, statistics, options]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-03
+aka: ["standard deviation", "historical volatility", "implied volatility", "sigma"]
+keyTakeaways:
+  - "Volatility measures how widely an investment’s returns move around their average over a period; it is usually expressed as the annualized standard deviation of returns."
+  - "Daily or monthly volatility is annualized by multiplying it by the square root of the number of periods in a year, such as √252 or √12."
+  - "Historical volatility is calculated from past prices, while implied volatility is derived from current option prices and reflects what the market expects."
+  - "In the EU, the summary risk indicator in a key information document (KID) ranks products from 1 to 7, and for many funds its market risk component rests on a volatility measure."
+  - "Volatility is not the risk of permanent loss: it ignores direction, understates extreme events, and matters most to investors who may have to sell at a bad time."
+bottomLine: "Volatility is the most widely used yardstick of investment risk because it turns price swings into a single, comparable number. It describes how bumpy the ride has been, or is expected to be, but not where it leads: a volatile investment can end well, and a calm one can lose money steadily. Read alongside time horizon, the chance of extreme losses, and the quality of what is owned, it helps match investments to the swings a saver can live with."
+faq:
+  - question: "Is high volatility always bad?"
+    answer: "No. Volatility counts swings in both directions, and higher expected returns usually come with higher volatility. What matters is whether the swings fit the investor’s time horizon and ability to sit through temporary losses without being forced to sell."
+  - question: "What is the difference between volatility and beta?"
+    answer: "Volatility measures the total variability of an investment’s returns. Beta measures only how strongly it tends to move with the market as a whole: a beta above 1 means it tends to amplify market moves, a beta between 0 and 1 that it tends to move the same way but less. Two stocks with equal volatility can have very different betas."
+  - question: "Does diversification reduce volatility?"
+    answer: "Yes, as long as the holdings do not move in perfect lockstep. Combining assets with low correlation produces a portfolio whose volatility is lower than the weighted average of its parts. It cannot remove the swings that hit a whole market at once."
+  - question: "Can past volatility predict future volatility?"
+    answer: "Only roughly. Volatility tends to come in waves, so recent levels say something about the near future, but markets can turn from calm to stress very quickly."
+sources:
+  - title: "Volatilità - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/volatilita-.html"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Le opzioni: definizione e funzionamento"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/notizie/sotto-la-lente/opzioni.htm"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Beta - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/beta.html"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Consolidated questions and answers (Q&A) on the PRIIPs Key Information Document (KID) (JC 2023 22)"
+    publisher: "Joint Committee of the European Supervisory Authorities (ESMA)"
+    url: "https://www.esma.europa.eu/sites/default/files/2023-05/JC_2023_22_-_Consolidated_JC_PRIIPs_Q_As.pdf"
+    accessedAt: 2026-12-02
+  - title: "What is Risk?"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/investing-basics/what-risk"
+    accessedAt: 2026-12-02
+relatedTerms: [diversification, asset-allocation, rate-of-return, stock, bond, option, etf, mutual-fund, stock-market-index, leverage]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is Volatility?
+
+Volatility is a measure of how much an investment's returns move up and down around their average over a given period. It is usually expressed as the **standard deviation** of returns, converted to a yearly figure and stated as a percentage: a fund with 20% volatility swings far more than one with 5%.
+
+Volatility describes the size of price movements, not their direction. It is the most common way to put a number on market risk.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Volatility Works
+
+### Standard Deviation of Returns
+
+The starting point is a series of returns: daily, weekly, or monthly percentage changes in price, including any income. The calculation measures how far each return typically lies from the average: the larger and more frequent the departures, the higher the volatility.
+
+If returns followed a bell-shaped (normal) distribution, about two-thirds of them would fall within one standard deviation of the average and about 95% within two. Real market returns fit this shape only roughly: very large moves, especially falls, happen more often than the bell curve suggests.
+
+### Annualizing Volatility
+
+A daily standard deviation is much smaller than a yearly one, so figures are converted to an annual basis before being compared. The usual rule multiplies by the square root of the number of periods in a year: √12 for monthly returns and √252 for daily returns, 252 being a conventional count of trading days. A daily volatility of 1% therefore corresponds to about 15.9% a year.
+
+The rule assumes that each period's return does not depend on the previous one. **Convention used in this article:** monthly returns, the sample standard deviation (dividing by the number of observations minus one), and annualization with √12.
+
+### Historical and Implied Volatility
+
+- **Historical volatility** (or realized volatility) is calculated from past prices, as described above. It is objective but backward-looking.
+- **Implied volatility** is extracted from the market prices of options. An option is worth more when its underlying asset is expected to move a lot, so a pricing model, such as Black-Scholes, can be run in reverse to find the volatility that today's option price implies. It reflects the market's expectations over the life of the option and tends to jump when investors are nervous.
+
+### Volatility in the EU Key Information Document
+
+Packaged retail investment products sold in the EU, including [investment funds](/terms/mutual-fund/), come with a key information document (KID) that shows a **summary risk indicator** from 1 (lowest) to 7 (highest). It combines a market risk measure with a credit risk measure, which can only push the class up. According to the European Supervisory Authorities' Q&A on the KID (as of December 2026), for many funds the market risk class rests on a "VaR-equivalent volatility" estimated from historical prices, normally covering five years, with a benchmark or proxy filling in when the fund's history is shorter.
+
+## Volatility Formula and Calculation
+
+<Formula tex="\sigma = \sqrt{\frac{\sum_{t=1}^{n} (r_t - \bar{r})^2}{n - 1}}" caption="Standard deviation of returns" label="Sigma equals the square root of the sum of the squared differences between each return and the average return, divided by n minus one">
+
+- **rt**: the return in period t, for example one month.
+- **r̄**: the average return over the n periods.
+- **n**: the number of returns observed.
+
+</Formula>
+
+<Formula tex="\sigma_{\text{annual}} = \sigma_{\text{period}} \times \sqrt{m}" caption="Annualized volatility" label="Annual volatility equals the volatility per period times the square root of the number of periods in a year">
+
+- **σ period**: the standard deviation of daily, weekly, or monthly returns.
+- **m**: the number of periods in a year: 12 for monthly, 52 for weekly, about 252 for daily returns.
+
+</Formula>
+
+## Example of Volatility
+
+<Callout type="example" title="Two funds with the same average return">
+
+Two fictional funds record these monthly returns over one year:
+
+- **Fund A**: +1%, 0%, +2%, +1%, −1%, +1%, +2%, 0%, +1%, +1%, 0%, +1%
+- **Fund B**: +5%, −4%, +6%, −3%, +2%, −5%, +7%, +1%, −2%, +4%, −3%, +1%
+
+Each set adds up to 9%, so both funds average 0.75% a month.
+
+For Fund A, the distances of the returns from 0.75%, squared and added together, total 8.25; divided by 11 (12 months minus one), they give a variance of 0.75. The monthly standard deviation is √0.75, or 0.87%, and the annualized volatility is 0.87% × √12 = 3.0%.
+
+The same steps for Fund B give a total of 188.25, a monthly standard deviation of 4.14%, and an annualized volatility of 14.3%: almost five times that of Fund A.
+
+| | Fund A | Fund B |
+|---|---|---|
+| Average monthly return | 0.75% | 0.75% |
+| Monthly standard deviation | 0.87% | 4.14% |
+| Annualized volatility | 3.0% | 14.3% |
+| €10,000 after 12 months, compounded | €10,934 | €10,837 |
+
+If returns were normally distributed around an average of about 9% a year, Fund A's yearly result would land between 6.0% and 12.0% about two times out of three, while Fund B's range would stretch from −5.3% to 23.3%. With the same average, the more volatile fund also ends the year with less money, because large swings erode compound growth, as explained in [rate of return](/terms/rate-of-return/).
+
+The figures are hypothetical and say nothing about future returns.
+
+</Callout>
+
+## Volatility vs. Risk of Permanent Loss
+
+Volatility measures uncertainty, not loss. The difference shows up in three ways:
+
+- **Direction.** A fund that lost exactly 1% every month would have a standard deviation of zero, yet after a year it would be down about 11.4%. Volatility also counts a sudden jump as much as a sudden drop.
+- **Extreme events.** Standard deviation summarizes typical swings. Rare crashes, defaults, or frauds can cause losses far larger than it suggests. The **maximum drawdown**, the largest fall from a peak to a later low, captures the worst experience over a period.
+- **Temporary vs. permanent.** A fall in price becomes a realized loss when the investment is sold or the issuer fails. [Shares](/terms/stock/) in a company that goes bankrupt are lost for good, which is why [diversification](/terms/diversification/) matters. A broad fund that falls in a downturn may recover, but only an investor who can wait benefits.
+
+Time horizon ties these points together. An investor who may need the money next year is fully exposed, because a downturn could force a sale at a low price. With a long horizon and no need to sell, temporary swings weigh less, and the quality of the investments, their costs, and inflation weigh more. The trade-off between volatility and expected return is explored in [risk and return](/investing/risk-and-return/).
+
+## Advantages and Disadvantages of Volatility
+
+As a risk measure, volatility is useful but incomplete.
+
+<ProsCons pros={['Turns price swings into one number that can be compared across investments', 'Easy to calculate from published prices', 'Central to portfolio construction, option pricing, and EU risk indicators', 'Diversification and asset allocation can be designed to reduce it']} cons={['Treats gains and losses alike and says nothing about direction', 'Understates how often extreme moves such as crashes occur', 'Historical figures depend on the period and frequency chosen', 'Does not capture credit, liquidity, or inflation risk on its own']} />
+
+## Historical vs. Implied Volatility
+
+| Feature | Historical volatility | Implied volatility |
+|---|---|---|
+| Source | Past prices of the asset | Current prices of options on the asset |
+| Time frame | Looks back over a chosen period | Looks ahead over the life of the option |
+| How it is obtained | Standard deviation of past returns | Solved from an option pricing model |
+| Available for | Any asset with a price history | Assets with actively traded options |
+| Main uses | Describing past risk, risk indicators, portfolio analysis | Pricing options, gauging market expectations |
