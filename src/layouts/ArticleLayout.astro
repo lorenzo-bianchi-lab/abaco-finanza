@@ -24,6 +24,7 @@ import Disclaimer from '@/components/article/Disclaimer.astro';
 import ArticleCard from '@/components/cards/ArticleCard.astro';
 import NewsletterBox from '@/components/ui/NewsletterBox.astro';
 import { getCategory } from '@/data/categories';
+import { TOOLS, toolPath } from '@/data/tools';
 import { entryPath, entryReadingTime, getRelatedContent, getTerms, resolveRelatedTerms, type AnyEntry } from '@/lib/content';
 import { countWords } from '@/lib/format';
 import { articleLd, breadcrumbLd, definedTermLd, faqLd, type Crumb } from '@/lib/schema';
@@ -38,6 +39,8 @@ const isTerm = entry.collection === 'terms';
 const cat = getCategory(data.category);
 const sub = cat.subcategories.find((s) => s.slug === data.subcategory);
 const path = entryPath(entry);
+// Calculator that lists this article as related reading (shown in the right rail).
+const tool = TOOLS.find((t) => t.related.some((r) => r.href === path));
 
 const { Content, headings } = await render(entry);
 const hasInlineTakeaways = (entry.body ?? '').includes('<KeyTakeaways');
@@ -160,6 +163,18 @@ const jsonLd = [
             <a class="cta-link" href={url('/dictionary/')}>Browse terms A–Z</a>
           </div>
           {
+            tool && (
+              <div class="rail-box rail-tool">
+                <p class="rail-label">Try the Calculator</p>
+                <p class="rail-tool-name">{tool.name}</p>
+                <p class="rail-text">{tool.lead}</p>
+                <a class="cta-link" href={url(toolPath(tool.slug))} aria-label={`Open the ${tool.name}`}>
+                  Open calculator
+                </a>
+              </div>
+            )
+          }
+          {
             related.length > 0 && (
               <div class="rail-related">
                 <p class="rail-label">Read Next</p>
@@ -273,6 +288,16 @@ const jsonLd = [
   }
   .cta-link:hover {
     background: var(--color-brand-900);
+  }
+  .rail-tool {
+    background: var(--color-brand-50);
+  }
+  .rail-tool-name {
+    margin-top: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.25;
   }
   .rail-related {
     display: grid;
