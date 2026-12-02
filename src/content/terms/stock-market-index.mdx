@@ -1,0 +1,142 @@
+---
+title: "Stock Market Index"
+description: "A stock market index tracks the value of a basket of shares to summarize a market. Learn how indexes are weighted, maintained, and tracked by funds."
+type: term
+category: markets
+subcategory: stock-markets
+tags: [indexes, stock-markets, index-investing, benchmarks]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+aka: ["stock index", "equity index", "market index", "benchmark index"]
+keyTakeaways:
+  - "A stock market index measures the combined value of a defined basket of shares and how it changes over time, summarizing a market, a region, or a sector in one number."
+  - "Indexes can weight their stocks by price, by market capitalization, or equally, and the method can change the result a great deal for the same price moves."
+  - "Most major indexes weight companies by free-float market capitalization, counting only the shares available to the public, and are reviewed periodically."
+  - "A price index ignores dividends, while a total-return index assumes they are reinvested, so the two diverge steadily over time."
+  - "Index funds and ETFs try to replicate an index, but investors cannot buy an index directly, and costs make a fund’s return differ slightly from it."
+bottomLine: "A stock market index condenses the movements of many shares into one figure, making it the standard yardstick for a market and the target of index funds and ETFs. Behind each index are rules on which stocks are included, how they are weighted, and when the basket changes. Those rules matter: the same price moves can produce quite different results, and a price index understates returns that include dividends. Before relying on an index, or on a fund that tracks it, it is worth checking how it is built."
+faq:
+  - question: "Can I invest directly in an index?"
+    answer: "No. An index is a calculation, not a product. Investors gain exposure to it through funds and ETFs that try to replicate it, or through derivatives such as index futures and options, each with its own costs and risks."
+  - question: "Why does an index sometimes fall when most of its stocks rise?"
+    answer: "In a capitalization-weighted index, the largest companies have the biggest influence. If a few heavyweight stocks fall sharply while many smaller ones rise slightly, the index can still decline."
+  - question: "Is a higher index level a sign of a bigger market?"
+    answer: "No. Index levels depend on their starting value, often a round number such as 1,000 at the base date, and on the calculation method. The level of one index cannot be compared with another; only percentage changes over the same period are comparable."
+sources:
+  - title: "Index"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/azioni/mercati/mercati-landingpage/indici.en.htm"
+    accessedAt: 2026-12-02
+  - title: "Indice FTSE MIB - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/indice-ftse-mib.html"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Investor Bulletin: Index Funds"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-26"
+    accessedAt: 2026-12-02
+relatedTerms: [etf, mutual-fund, market-capitalization, diversification, stock-exchange, expense-ratio, stock, volatility, dividend]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is a Stock Market Index?
+
+A stock market index is a number that tracks the combined value of a defined basket of [shares](/terms/stock/), so that the performance of a whole market, region, or sector can be followed through a single figure. When the news reports that "the market rose 1% today," it usually refers to the change in an index.
+
+An index is a set of rules applied to prices: which companies are included, how much weight each one has, and when the basket is updated. Index providers publish both the rules and the resulting values.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How a Stock Market Index Works
+
+An index starts from a base date and a base value, often a round number such as 100 or 1,000. From then on, its level moves with the prices of its components. If the index rises from 1,000 to 1,050, the basket it represents has gained 5% since the base date. The absolute level means little on its own; what matters is the percentage change over a period.
+
+Indexes measure how a market or sector is doing, serve as benchmarks for judging fund returns, and are the basis for products such as index funds, [ETFs](/terms/etf/), futures, and options.
+
+## Price-, Capitalization-, and Equal-Weighted Indexes
+
+The weighting method decides how much each stock moves the index. There are three main approaches:
+
+- **Price-weighted**: each stock counts in proportion to its share price, so a €100 stock moves the index five times as much as a €20 stock, whatever the size of the company. The method is simple but somewhat arbitrary.
+- **Capitalization-weighted** (or value-weighted): each stock counts in proportion to its **market capitalization**, the share price multiplied by the number of shares. Larger companies have more influence. Most major indexes use this method.
+- **Equal-weighted**: every stock has the same weight at each rebalancing date, so a small company counts as much as a large one.
+
+## Stock Market Index Formula and Calculation
+
+For a capitalization-weighted index, the level at any moment is the total float-adjusted value of its components divided by a constant called the **divisor**:
+
+<Formula tex="I_t = \frac{\sum_{i} P_{i,t} \times Q_{i} \times F_{i}}{D}" caption="Capitalization-weighted index level" label="The index level equals the sum of each stock’s price times its number of shares times its free-float factor, divided by the divisor">
+
+- **P**: the share price of company i at time t.
+- **Q**: the number of shares issued by company i.
+- **F**: the free-float factor, the fraction of shares available for trading by the public.
+- **D**: the divisor, set at the base date and adjusted for events such as new share issues or changes in the basket, so that they do not cause artificial jumps in the index.
+
+</Formula>
+
+The **free float** excludes shares held by long-term owners such as founding families, governments, or parent companies, which are unlikely to be traded. Weighting by free float gives each company an influence proportional to the shares investors can actually buy.
+
+## Example of Index Weighting
+
+<Callout type="example" title="One market, three indexes">
+
+Consider a fictional market with three companies. Over one year, their share prices move as follows:
+
+| Company | Shares (millions) | Start price | End price | Change | Market cap at start |
+|---|---|---|---|---|---|
+| Alpha Corp. | 10 | €100 | €110 | +10% | €1,000 million |
+| Beta Corp. | 100 | €20 | €19 | −5% | €2,000 million |
+| Gamma Corp. | 20 | €50 | €52 | +4% | €1,000 million |
+
+Here is how three indexes, each starting at 1,000, would report the same year:
+
+| Method | Calculation | Result | Index level |
+|---|---|---|---|
+| Price-weighted | Sum of prices: €170 to €181 | +6.47% | 1,064.7 |
+| Capitalization-weighted | Total value: €4,000 million to €4,040 million | +1.00% | 1,010.0 |
+| Equal-weighted | Average of the three changes | +3.00% | 1,030.0 |
+
+The price-weighted index is driven by Alpha, which has the highest share price and a 58.8% weight, even though it is a smaller company than Beta. The capitalization-weighted index is held back by Beta, which accounts for 50% of the market's value. The equal-weighted index gives each stock 33.3%.
+
+Now suppose a founding family owns 40% of Beta and never trades. Beta's free float is 60 million shares, worth €1,200 million at the start. On a float-adjusted basis, Beta's weight falls to 37.5% and Alpha's rises to 31.25%, and the index gains 2.50% instead of 1.00%.
+
+</Callout>
+
+## Free Float, Rebalancing, and Index Reviews
+
+Index providers review their baskets on a regular schedule, often quarterly. At each review, they add or remove companies according to the rules on size and liquidity, update share counts and free-float factors, and apply any caps on the weight of a single company. Between reviews, the divisor absorbs corporate events so that the index reflects only market movements.
+
+Additions and removals can affect prices, because funds that track the index must buy the newcomers and sell the departing stocks.
+
+## Price Index vs. Total-Return Index
+
+A **price index** reflects only changes in share prices. When a company pays a [dividend](/terms/dividend/), its share price typically drops by about the amount paid, and a price index records that drop as a loss. A **total-return index** assumes dividends are reinvested, so it captures the full return of holding the shares.
+
+If a price index gains 5% in a year and its companies pay dividends worth 3% of the starting value, a total-return version that reinvests them at year-end gains about 8%. Over decades, the gap compounds, so comparing a fund's returns, including dividends, with a price index flatters the fund.
+
+## Well-Known Stock Market Indexes
+
+A few examples show the variety of indexes in use:
+
+- **FTSE MIB**: Italy's main index, made up of the 40 most liquid and highly capitalized ordinary shares listed on Euronext Milan and Euronext MIV Milan. According to Borsa Italiana, it is a price index weighted by free-float-adjusted market capitalization, and no single stock can weigh more than 15%.
+- **Euro Stoxx 50**: an index of large companies from eurozone countries.
+- **S&P 500**: a benchmark of large U.S. companies.
+- **MSCI World**: a global index of companies from developed markets.
+
+Each provider publishes its own methodology, which is the authoritative reference for how a given index is built.
+
+## How Index Funds and ETFs Track Indexes
+
+An index fund, organized as a [mutual fund](/terms/mutual-fund/) or an ETF, aims to deliver the return of a chosen index. It can hold every stock in the index in the same proportions (full replication), hold a representative sample, or obtain the index return through a derivative contract with a bank (synthetic replication).
+
+No fund matches its index exactly: fees, trading costs, cash holdings, and taxes on dividends create a **tracking difference**, usually a small shortfall. An index fund also carries the full risk of the market it follows. Because it can hold hundreds of stocks, it offers [diversification](/terms/diversification/), though only within the market the index covers.
+
+## Advantages and Disadvantages of Stock Market Indexes
+
+Indexes are indispensable tools, but each one reflects choices made by its designers.
+
+<ProsCons pros={['Summarize the performance of a whole market in one comparable number', 'Rules are public, so anyone can see how the index is built', 'Provide a neutral benchmark for judging funds and portfolios', 'Make low-cost, diversified index funds and ETFs possible']} cons={['Capitalization weighting can concentrate the index in a few very large companies', 'Price indexes ignore dividends and understate investors’ returns', 'Each index covers only part of the market, defined by its own rules', 'Changes to the basket can push up the prices of stocks about to be added']} />

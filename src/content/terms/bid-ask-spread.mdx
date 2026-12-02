@@ -1,0 +1,132 @@
+---
+title: "Bid-Ask Spread"
+description: "The bid-ask spread is the gap between the best price to buy and the best price to sell a security. Learn how to measure it and why it is a trading cost."
+type: term
+category: markets
+subcategory: orders
+tags: [trading-costs, liquidity, orders, market-makers]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+aka: ["bid-offer spread", "buy-sell spread", "spread"]
+keyTakeaways:
+  - "The bid is the highest price a buyer is currently willing to pay; the ask, or offer, is the lowest price a seller is willing to accept. The difference is the bid-ask spread."
+  - "The percentage spread divides the spread by the mid price, the average of bid and ask, and allows securities with different prices to be compared."
+  - "The spread is an implicit trading cost: an investor who buys at the ask and sells at the bid loses the full spread even if the market price has not changed."
+  - "Spreads tend to be narrow for heavily traded securities and wider for thinly traded ones, in volatile markets, and outside normal trading hours."
+  - "A market order crosses the spread to trade immediately; a limit order can avoid part of it, but may not be executed."
+bottomLine: "The bid-ask spread is the price of immediacy: the cost of buying or selling right now rather than waiting for a better price. It does not appear on any statement, yet it is paid on every round trip and adds up quickly for frequent traders or for thinly traded securities. Checking the spread before placing an order, comparing it in percentage terms, and choosing between market and limit orders with care are simple ways to keep this hidden cost under control."
+faq:
+  - question: "Who earns the bid-ask spread?"
+    answer: "Whoever provides liquidity by leaving orders on the book or quoting prices. Market makers earn it as compensation for being ready to buy and sell at any time and for the risk of holding securities whose price may move against them. Investors who place limit orders can also earn part of it when others trade against their orders."
+  - question: "Is the spread included in the commission my broker charges?"
+    answer: "No. The commission is an explicit fee shown on the trade confirmation. The spread is implicit: it is reflected in the execution price itself, so it never appears as a separate line item."
+  - question: "Why is the spread wider at the market open or in a crisis?"
+    answer: "When uncertainty is high, market makers face a greater risk that prices will move against them before they can offset a trade, so they quote wider prices or smaller sizes. At the open and close, and in thin markets, fewer orders are on the book, which also leaves larger gaps between the best bid and the best ask."
+  - question: "Do ETFs and bonds have spreads too?"
+    answer: "Yes. Every security traded on a market has a bid and an ask. ETF spreads depend on the liquidity of the fund’s underlying holdings and on market makers’ activity, while many bonds trade less often than shares and can have noticeably wider spreads."
+sources:
+  - title: "Bid-Ask Spread - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/bid-ask-spread.html"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Book di Negoziazione - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/book-di-negoziazione.html"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Types of Orders"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+    accessedAt: 2026-12-02
+  - title: "Executing an Order"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order"
+    accessedAt: 2026-12-02
+relatedTerms: [limit-order, stock-exchange, etf, bond, volatility, short-selling, expense-ratio, market-capitalization]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is the Bid-Ask Spread?
+
+The bid-ask spread is the difference between the highest price at which someone is currently willing to buy a security (the **bid**) and the lowest price at which someone is willing to sell it (the **ask**, also called the offer). If a share is quoted at €9.98 bid and €10.02 ask, the spread is €0.04.
+
+The spread exists in every market where buyers and sellers meet: [stocks](/terms/stock/), [bonds](/terms/bond/), [ETFs](/terms/etf/), currencies, and derivatives. For investors, it is an implicit cost of trading. For market makers and other liquidity providers, it is the reward for standing ready to trade.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How the Bid-Ask Spread Works
+
+On an electronic [stock exchange](/terms/stock-exchange/), the bid and the ask come from the order book. Buy orders waiting to be filled are ranked from the highest price down, and sell orders from the lowest price up. The best bid is the top of the buy side, the best ask the top of the sell side, and the spread is the gap between them. On markets that rely on dealers or market makers, the spread is the difference between the prices a dealer quotes for buying and for selling.
+
+A trade happens when someone accepts a price on the other side. An investor who wants to buy immediately pays the ask; one who wants to sell immediately receives the bid. The price halfway between the two, the **mid price**, is often used as a fair reference value for the security at that moment.
+
+The spread is not a fee set by anyone. It reflects the balance between supply and demand and the willingness of liquidity providers to take risk. Unlike a broker's commission, which is shown separately, it is built into the execution price and never appears on a statement.
+
+## Bid-Ask Spread Formula and Calculation
+
+The absolute spread is a simple subtraction:
+
+<Formula tex="\text{Spread} = P_{\text{ask}} - P_{\text{bid}}" caption="Absolute bid-ask spread" label="The spread equals the ask price minus the bid price">
+
+- **P ask**: the lowest price at which a seller is willing to sell.
+- **P bid**: the highest price at which a buyer is willing to buy.
+
+</Formula>
+
+To compare securities with different prices, the spread is expressed as a percentage of the mid price:
+
+<Formula tex="\text{Spread}\,\% = \frac{P_{\text{ask}} - P_{\text{bid}}}{(P_{\text{ask}} + P_{\text{bid}})/2} \times 100" caption="Percentage bid-ask spread" label="The percentage spread equals the ask minus the bid, divided by the mid price, times 100">
+
+- **Mid price**: the average of the ask and the bid.
+
+</Formula>
+
+A €0.04 spread on a €10 share (0.40%) is a very different cost from the same €0.04 on a €100 share (0.04%), which is why the percentage measure is more useful.
+
+## Example of the Cost of a Round Trip
+
+<Callout type="example" title="Buying and immediately selling 1,000 shares">
+
+Two fictional companies are quoted as follows:
+
+| Company | Bid | Ask | Spread | Mid price | Percentage spread |
+|---|---|---|---|---|---|
+| Alpha Corp. (heavily traded) | €9.98 | €10.02 | €0.04 | €10.00 | 0.40% |
+| Delta Corp. (thinly traded) | €4.90 | €5.10 | €0.20 | €5.00 | 4.00% |
+
+An investor buys 1,000 Alpha shares at the ask, paying €10,020, and sells them a moment later at the bid, receiving €9,980. Even though the mid price has not moved, the round trip costs €40, or 0.40% of the €10,000 mid-price value: half the spread, €20, on each leg. With a commission of €5 per order, the total cost rises to €50, or 0.50%. To break even on the spread alone, the bid must rise about 0.40%, from €9.98 to €10.02.
+
+For 1,000 Delta shares, the same round trip costs €200 (€5,100 paid, €4,900 received): in percentage terms, 10 times as much as for Alpha.
+
+</Callout>
+
+The example assumes the quotes are good for the full 1,000 shares. A larger order may exhaust the best prices and be filled partly at worse ones, adding a further cost known as market impact.
+
+## Why Spreads Differ
+
+Several factors explain why some securities trade with a spread of a fraction of a percent and others with several percent:
+
+- **Liquidity**: shares of large companies, traded by many investors every second, attract many competing orders, which keeps the best bid and ask close together. Shares of small companies, some bonds, and niche ETFs trade less often and tend to have wider spreads.
+- **Volatility**: when prices move fast, liquidity providers risk being caught on the wrong side, so they widen their quotes. Spreads typically widen around major news and in market turmoil.
+- **Market makers and competition**: the presence of market makers committed to quoting both sides helps keep spreads in check, and competition among them narrows the gap further.
+- **Time of day**: spreads are often wider at the open and close of trading, when the order book is thinner, and for foreign securities traded outside their home market's hours.
+- **Price level and tick size**: exchanges set a minimum price increment, the tick. For very low-priced shares, even a one-tick spread can be large in percentage terms.
+
+## Limit Orders vs. Market Orders
+
+The choice of order type determines how an investor interacts with the spread:
+
+- A **market order** asks to buy or sell immediately at the best available price. It guarantees execution but not the price: a buy order normally fills at or near the ask, a sell order at or near the bid, so the investor pays the spread.
+- A **limit order** sets the worst price the investor will accept. A buy limit order placed at the mid price, €10.00 in the Alpha example, would save €0.02 per share, €20 on 1,000 shares, if a seller agrees to that price. The risk is that the price moves away and the order is never filled.
+
+For thinly traded securities with wide spreads, market orders can lead to unpleasant surprises, and limit orders give the investor control over the price paid.
+
+## Advantages and Disadvantages of Bid-Ask Spreads
+
+The spread has a role in making markets work, but it is a real cost for investors.
+
+<ProsCons pros={['Rewards market makers and others for providing liquidity, so investors can usually trade at once', 'Easy to observe in real time before placing an order', 'A narrow spread signals a liquid, competitive market', 'Limit orders let investors avoid paying the full spread']} cons={['A hidden cost that never appears on statements but is paid on every round trip', 'Can widen sharply in volatile markets or for thinly traded securities', 'Adds up quickly for investors who trade often', 'Quoted prices may hold only for small sizes, so large orders can cost more']} />

@@ -1,0 +1,170 @@
+---
+title: "How the Stock Market Works"
+description: "Follow a share from its IPO to an investor’s account: who takes part in the stock market, how orders are matched and settled, and what moves prices."
+type: guide
+category: markets
+subcategory: stock-markets
+tags: [stock-markets, trading, settlement, ipo, market-structure]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+keyTakeaways:
+  - "In the primary market, companies sell new shares to raise capital through an IPO or a capital increase; in the secondary market, investors trade existing shares among themselves."
+  - "A single trade involves many players: issuers, investors, brokers, market makers, the exchange, a central counterparty (CCP), a central securities depository (CSD), and supervisors."
+  - "Orders meet in an electronic order book through opening and closing auctions and continuous trading; on Euronext Milan, continuous trading runs from 9:00 a.m. to 5:30 p.m. CET as of December 2026."
+  - "After execution, trades are cleared and settled. In the EU, settlement takes place two business days after the trade (T+2) and will move to one business day (T+1) on October 11, 2027."
+  - "Prices move with expectations about company profits, interest rates, and the economy, and stock market indexes summarize these movements across many shares."
+bottomLine: "Behind every share purchase lies a chain of specialized institutions: the broker that routes the order, the exchange that matches it, the central counterparty that guarantees it, and the depository that records the transfer, all under public supervision. Understanding that chain helps investors choose orders wisely, read prices and quotes correctly, and recognize the costs they pay, from commissions to spreads. Prices themselves reflect constantly changing expectations, which is why they can move sharply and why no one can reliably predict them."
+faq:
+  - question: "Why does settlement take a day or two if trades are executed instantly?"
+    answer: "Execution only fixes the terms of the deal. Afterward, the trade must be confirmed, matched with the counterparty’s records, cleared, and funded, with securities and cash moving between the accounts of several intermediaries. The settlement cycle gives these steps time to complete. The EU’s move to T+1 requires more automated post-trade processes to fit them into a single business day."
+  - question: "What happens if the other party to my trade defaults?"
+    answer: "For trades cleared through a central counterparty, the CCP steps in as buyer to every seller and seller to every buyer, so the investor does not depend on the original counterparty. The CCP protects itself by collecting margin from its members and by maintaining default funds."
+  - question: "Can I place an order when the market is closed?"
+    answer: "Many brokers accept orders outside trading hours and send them to the market when it opens, where they take part in the opening auction. An order placed overnight can therefore be executed at a price quite different from the previous close, which is one reason to use limit orders."
+  - question: "Does the company receive money when I buy its shares on the exchange?"
+    answer: "No. On the secondary market, the money goes to the investor who sold the shares. A company receives money only when it issues new shares, in an IPO or a capital increase."
+sources:
+  - title: "T+1 settlement"
+    publisher: "European Commission"
+    url: "https://finance.ec.europa.eu/news/t1-settlement-2025-02-14_en"
+    accessedAt: 2026-12-02
+  - title: "One year to go for T+1 settlement: the regulatory framework is complete, now let’s make it happen"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/press-news/esma-news/one-year-go-t1-settlement-regulatory-framework-complete-now-lets-make-it"
+    accessedAt: 2026-12-02
+  - title: "Trading on Euronext Milan and Euronext Growth Milan"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/azioni/mercati/negoziazioni/negoziazioni/negoziazioni.en.htm"
+    accessedAt: 2026-12-02
+  - title: "Euronext Securities Milan"
+    publisher: "Euronext"
+    url: "https://www.euronext.com/en/csd/milan"
+    accessedAt: 2026-12-02
+  - title: "Executing an Order"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order"
+    accessedAt: 2026-12-02
+relatedTerms: [stock, stock-exchange, stock-market-index, bid-ask-spread, limit-order, short-selling, market-capitalization, dividend, volatility]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+When an investor clicks "buy" in a banking app, the order seems to turn into shares almost instantly. In reality, it sets off a sequence of steps involving several institutions, each with a precise job, from the exchange that matches buyers and sellers to the depository that records who owns what.
+
+This guide follows that sequence. It starts with how shares come into existence and reach the market, introduces the main participants, and then traces the path of a single order through the order book, execution, clearing, and settlement. It closes with what makes prices move, how indexes summarize the market, and a worked example of what a trade really costs.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## Primary Market vs. Secondary Market
+
+The stock market has two layers, which serve different purposes.
+
+In the **primary market**, a company sells newly created shares to investors and receives the money. The best-known case is the **initial public offering** (IPO), when a company offers its shares to the public for the first time and has them admitted to trading on an exchange. Banks usually organize the offer, gather investors' demand, and help set the price, and the company must publish a prospectus approved by the competent authority describing its business, finances, and risks. Not every share sold in an IPO is new: existing owners, such as founders or private equity funds, often sell part of their holdings at the same time, and that money goes to them rather than to the company.
+
+A company that is already listed can raise more capital through a **capital increase**, issuing new shares. Existing shareholders typically receive rights to subscribe in proportion to the shares they already hold, so that they can avoid having their stake diluted.
+
+In the **secondary market**, investors buy and sell shares that already exist. When one investor buys from another on an exchange, the company receives nothing. Yet the secondary market matters to companies too: investors are far more willing to buy shares in an IPO if they know they can sell them later, and the market price signals how investors value the business.
+
+## Who Takes Part in the Stock Market
+
+A single trade involves more participants than most investors realize:
+
+| Participant | Role | Example |
+|---|---|---|
+| Issuers | Companies whose [shares](/terms/stock/) are listed and that must keep the market informed | Any listed company |
+| Investors | Individuals (retail investors) and institutions such as funds, pension funds, and insurers | |
+| Brokers | Banks and investment firms that receive clients' orders and route them to a trading venue | The investor's bank or online broker |
+| Market makers | Firms that continuously quote prices to buy and sell, adding liquidity | Specialist trading firms and banks |
+| The exchange | Runs the trading venue, sets its rules, and publishes prices | Borsa Italiana, part of the Euronext group |
+| Central counterparty (CCP) | Becomes the buyer to every seller and the seller to every buyer, guaranteeing that trades are completed | The clearing house serving the market |
+| Central securities depository (CSD) | Records securities electronically and settles trades by transferring them against cash | In Italy, Monte Titoli, which operates under the name Euronext Securities Milan |
+| Supervisors | Authorize and oversee markets, intermediaries, and issuers | Consob and the Bank of Italy; ESMA at EU level; the SEC in the United States |
+
+Only members of an exchange, mostly banks and investment firms, can send orders to it directly. Individual investors always go through an intermediary. For more on the venue itself and the rules that govern it, see [stock exchange](/terms/stock-exchange/).
+
+## The Path of an Order
+
+### Step 1: Placing the Order
+
+An investor tells the broker what to trade, how much, and on what terms. The most important choice is the order type:
+
+- A **market order** buys or sells right away at the best price available. It is sure to be executed, but the price is not known in advance.
+- A **limit order** sets a maximum price for a purchase or a minimum price for a sale. The price is protected, but the order may never be filled.
+
+The broker checks that the client has the necessary cash or securities and then routes the order. Brokers must seek the best possible result for their clients, weighing price, costs, speed, and the likelihood of execution. Execution is fast but not instantaneous, and in a fast-moving market the price can change between the moment an investor sees a quote and the moment the order arrives.
+
+### Step 2: The Order Book
+
+On the exchange, every order that is not filled immediately joins the **order book**, which lists buy orders from the highest price down and sell orders from the lowest price up. The best buy price is the bid, the best sell price is the ask, and the gap between them is the [bid-ask spread](/terms/bid-ask-spread/). Orders at the same price usually queue in the order in which they arrived.
+
+### Step 3: Auctions and Continuous Trading
+
+A trading day on Euronext Milan, Borsa Italiana's main share market, has several phases. As of December 2026, Borsa Italiana publishes the following schedule (Central European Time):
+
+| Phase | Time | What happens |
+|---|---|---|
+| Opening auction | 7:30 to 9:00 a.m. | Orders are collected without trades, then a single opening price is set |
+| Continuous trading | 9:00 a.m. to 5:30 p.m. | Each new order is matched against the book as soon as a counterparty is available |
+| Closing auction | 5:30 to 5:35 p.m. | Orders are collected again, and a single closing price is set |
+| Trading at last | 5:35 to 5:40 p.m. | Orders can be executed at the closing auction price |
+
+In an auction, all compatible orders trade at a single price, generally the one that allows the largest number of shares to change hands. Auctions concentrate liquidity at key moments of the day, which is why opening and closing prices are widely used as references, including by index funds.
+
+### Step 4: Execution
+
+When a buy order and a sell order match, the trade is executed: the price and quantity are fixed, the trade is published, and the broker sends a confirmation. A large order may be filled in several pieces at different prices, or only partly if it is a limit order.
+
+### Step 5: Clearing
+
+After execution, the trade is **cleared**. For most exchange trades, a central counterparty steps in between the two sides: it becomes the buyer to the seller and the seller to the buyer. If a participant fails, the CCP still completes the trade, using margin collected in advance from its members and other financial resources. The CCP also nets each member's purchases and sales of the same security, so that only the balance needs to be delivered.
+
+### Step 6: Settlement
+
+**Settlement** is the actual exchange: the shares move to the buyer's side and the cash to the seller's, through accounts held at the central securities depository. Settlement is organized as "delivery versus payment," meaning the securities are delivered only if the cash is paid, and vice versa. From then on, the investor's bank or broker holds the shares on the client's behalf in a securities account.
+
+Settlement does not happen on the trade date. In the EU, the settlement cycle has been harmonized at two business days after the trade, known as **T+2**, since 2015 under the Central Securities Depositories Regulation (CSDR). An amendment to the CSDR, published in October 2025, shortens it to **T+1** from October 11, 2027, a move the European Commission linked to aligning with other major markets, cutting the risk that one side fails to deliver, and reducing margin requirements. According to ESMA, the regulatory framework for the transition was complete by October 2026, and a first set of requirements on trade allocations and confirmations applies to investment firms from December 7, 2026.
+
+## A Worked Example: One Order and Its Costs
+
+<Callout type="example" title="Buying and later selling 200 shares">
+
+An investor buys 200 shares of a fictional company, Alpha Corp., on a Monday during continuous trading. The best bid is €24.96 and the best ask €25.00. The broker charges a flat commission of €7 per order. Taxes are ignored.
+
+- **Purchase**: a limit order at €25.00 is filled at the ask. The shares cost €5,000, and with the commission the total outlay is €5,007.
+- **Hidden cost**: the mid price is €24.98, so crossing half the spread costs €0.02 per share, or €4, already included in the price paid.
+- **Settlement**: with T+2, the shares and cash change hands on Wednesday. Under T+1, the same trade would settle on Tuesday.
+- **Immediate resale**: selling right away at the bid of €24.96 would bring in €4,992, minus €7, or €4,985: a loss of €22 with no change in the market, made up of the €8 spread and €14 in commissions.
+- **Break-even**: to cover both commissions, the investor must sell at €25.07 or more.
+- **Later sale**: a few months later, the shares trade at €26.50. Selling all 200 brings €5,300, minus €7, or €5,293. The gain is €286, about 5.71% on the €5,007 invested, compared with a 6% rise in the share price. Commissions take €14 of the €300 price gain.
+
+The figures are hypothetical. In practice, capital gains taxes and, in some countries, taxes on share purchases also apply; see [capital gains tax](/terms/capital-gains-tax/).
+
+</Callout>
+
+## What Moves Stock Prices
+
+A share price reflects what investors collectively expect a company to earn and pay out in the future, and how much they are willing to pay today for those uncertain earnings. Anything that changes these expectations moves the price:
+
+- **Company results and news**: earnings, new products, management changes, acquisitions, and [dividends](/terms/dividend/). What matters is the surprise relative to expectations: a company can report record profits and still see its shares fall if investors were hoping for more.
+- **Interest rates**: higher [interest rates](/terms/interest-rate/) make bonds and deposits more attractive and reduce the present value of future profits, which tends to weigh on share prices. This is why central bank decisions, such as those described in [ECB monetary policy](/economy/ecb-monetary-policy/), are closely watched.
+- **The economy**: growth, inflation, and the risk of recession affect the profits of whole sectors at once.
+- **Flows and sentiment**: large purchases or sales by funds, changes to index baskets, and shifts between optimism and fear can move prices in the short term, sometimes well beyond what the news justifies.
+
+Because new information arrives continuously and is quickly reflected in prices, short-term movements are very hard to predict.
+
+## How Indexes Summarize the Market
+
+With hundreds of listed companies, investors need a way to see the big picture. A [stock market index](/terms/stock-market-index/) follows the combined value of a basket of shares. Italy's main index, the FTSE MIB, includes 40 of the most liquid and highly capitalized shares listed in Milan, and most major indexes weight each company by its market value. Indexes serve as benchmarks for judging investment results and as the basis for index funds and ETFs.
+
+## Safeguards Built Into the Market
+
+Several mechanisms protect the orderly functioning of the market:
+
+- **Volatility controls**: exchanges can pause continuous trading in a stock, or move it into an auction, when its price moves beyond preset limits, giving investors time to react.
+- **Suspensions**: trading in a stock can be suspended, for example while important news is pending.
+- **Market abuse rules**: insider trading and market manipulation are prohibited, and supervisors monitor trading to detect them.
+- **Segregation of client assets**: securities held by a broker for its clients are kept separate from the firm's own assets.
+
+None of these protects investors from the normal risk of prices falling. They aim to keep trading fair and orderly, not to guarantee results.

@@ -1,0 +1,128 @@
+---
+title: "Leverage"
+description: "Leverage means using borrowed money or derivatives to control a larger position than your own capital allows, amplifying both gains and losses."
+type: term
+category: markets
+subcategory: derivatives
+tags: [leverage, margin, derivatives, cfds, risk]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+aka: ["financial leverage", "gearing", "trading on margin"]
+keyTakeaways:
+  - "Leverage is the use of borrowed money or derivatives to take on an investment exposure larger than one’s own capital."
+  - "Leverage amplifies results in both directions: with 2:1 leverage, a 10% fall in the investment becomes a loss of more than 20% of one’s own money once interest is counted."
+  - "When losses eat into the collateral, brokers issue margin calls and can sell positions without the investor’s consent; losses can exceed the money invested."
+  - "In the EU, contracts for difference (CFDs) sold to retail clients are subject to leverage caps, a 50% margin close-out rule, and negative balance protection."
+  - "For companies, leverage refers to the use of debt to finance assets, often measured by the debt-to-equity ratio."
+bottomLine: "Leverage lets investors and companies do more with less of their own money, but it multiplies losses as faithfully as gains, and borrowing costs add up even when prices stand still. A leveraged position can be closed out at the worst moment through a margin call, and in some cases losses can exceed the original stake. EU rules limit leverage on CFDs for retail clients and cap their losses at the money in the account, but they do not make these products safe. Anyone considering leverage should first work out how large a price move would wipe out their capital."
+faq:
+  - question: "Is leverage always risky?"
+    answer: "Leverage always makes results more sensitive to price changes, so it always adds risk. How much depends on the amount borrowed, the volatility of the investment, and the cost of the debt. A modest fixed-rate mortgage and a 20:1 currency CFD are both leverage, with very different risks."
+  - question: "Can I lose more than I invested with leverage?"
+    answer: "With margin loans, yes: if the investment falls far enough, the investor still owes the loan plus interest. For CFDs sold to retail clients in the EU, negative balance protection limits losses to the funds in the CFD account, but those funds can still be lost entirely."
+  - question: "What does a leverage ratio of 10:1 mean?"
+    answer: "It means that each euro of the investor’s own money controls ten euros of exposure. A 1% move in the underlying asset then changes the investor’s capital by about 10%, and a 10% adverse move can wipe it out."
+  - question: "Are leveraged ETFs the same as buying on margin?"
+    answer: "No. Leveraged ETFs use derivatives to deliver a multiple of an index’s daily return, and their results over longer periods can differ sharply from that multiple. Buying on margin means borrowing from a broker to buy securities outright, with interest charged on the loan."
+sources:
+  - title: "ESMA adopts final product intervention measures on CFDs and binary options"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options"
+    accessedAt: 2026-12-02
+  - title: "Product Intervention"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/investor-corner/product-intervention"
+    accessedAt: 2026-12-02
+  - title: "Opzioni binarie e Contratti per Differenza: la Consob adotta misure di divieto e restrizione (comunicato stampa del 21 giugno 2019)"
+    publisher: "Consob"
+    url: "https://www.consob.it/web/area-pubblica/dettaglio-news/-/asset_publisher/qjVSo44Lk1fI/content/comunicato-stampa-21-6-2019/10194"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Investor Bulletin: Understanding Margin Accounts"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-29"
+    accessedAt: 2026-12-02
+relatedTerms: [futures, option, short-selling, volatility, return-on-equity, balance-sheet, etf, interest-rate, wacc]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is Leverage?
+
+Leverage is the use of borrowed money, or of financial instruments such as derivatives, to take on an investment exposure larger than one's own capital. An investor with €10,000 who controls €20,000 of shares is using leverage of 2:1, often written "2x."
+
+The word comes from the physical lever, which lets a small force move a heavy load. In finance, the same small force works in both directions: leverage magnifies gains when prices move the right way and magnifies losses when they do not.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Leverage Works
+
+There are three common ways for an investor to use leverage:
+
+- **Borrowed money**: a loan, such as a mortgage on a property or a loan taken out to buy securities.
+- **Margin**: a margin account lets an investor buy securities partly with money lent by the broker, with the account itself serving as collateral. Interest is charged on the loan.
+- **Derivatives**: futures, options, and contracts for difference (CFDs) give exposure to the full value of an underlying asset in exchange for a much smaller deposit, called margin. A CFD is a contract that pays the difference between an asset's price when the position is opened and when it is closed, without the investor owning the asset.
+
+In every case, the investor's own money is only a fraction of the exposure. Since gains and losses are calculated on the whole exposure, each percentage move in the asset becomes a larger percentage move in the investor's capital.
+
+## Leverage Formula and Calculation
+
+<Formula tex="\text{Leverage ratio} = \frac{\text{Total exposure}}{\text{Own capital}}" caption="Leverage ratio" label="The leverage ratio equals total exposure divided by own capital">
+
+- **Total exposure**: the full market value of the position, including the part financed with borrowed money or obtained through derivatives.
+- **Own capital**: the investor's money at risk, also called equity or margin.
+
+</Formula>
+
+As a rule of thumb, a leverage ratio of L multiplies the effect of a price change by L. With 5:1 leverage, a 20% fall in the asset wipes out the entire stake before costs.
+
+## Example of Leverage
+
+<Callout type="example" title="Buying shares with borrowed money">
+
+An investor has €10,000 and borrows another €10,000 at 5% a year to buy €20,000 of shares of a fictional company, Alpha Corp. The leverage ratio is 2. After one year, the investor sells, repays the €10,000 loan, and pays €500 of interest (taxes and fees are ignored):
+
+| Share price after one year | Value of the position | Left after repaying €10,500 | Return on own money | Return without borrowing |
+|---|---|---|---|---|
+| +10% | €22,000 | €11,500 | +15% | +10% |
+| −10% | €18,000 | €7,500 | −25% | −10% |
+| −50% | €10,000 | −€500 | −105% | −50% |
+
+When the price rises 10%, borrowing turns it into a 15% gain. When it falls 10%, the loss on the investor's money is 25%, worse than double, because the interest is owed either way. If the price halves, the investor loses everything and still owes €500. Just to break even, the shares must rise 2.5% to cover the interest.
+
+</Callout>
+
+## Margin Calls
+
+A broker that lends against securities requires the investor's equity, the value of the position minus the loan, to stay above a minimum share of the position, known as the **maintenance margin**. If losses push equity below that level, the broker issues a **margin call**: the investor must deposit more cash or securities, or the broker will sell positions to reduce the loan.
+
+In the example above, with a hypothetical 30% maintenance requirement and interest ignored, a margin call would arrive once the €20,000 position fell below about €14,286, a fall of about 28.6%. At that point the investor's equity would be about €4,286. Brokers can generally sell without consulting the client, choose which securities to sell, and raise their margin requirements at short notice, so a temporary dip can turn into a permanent loss.
+
+## CFDs and EU Retail Protections
+
+CFDs are complex products, typically offered with high leverage, and European regulators identified significant investor protection concerns about selling them to retail clients. In 2018 the European Securities and Markets Authority (ESMA) adopted temporary product intervention measures for CFDs sold to retail clients, applicable from August 1, 2018. They included:
+
+- **Leverage limits on opening a position**, depending on the volatility of the underlying asset: 30:1 for major currency pairs; 20:1 for non-major currency pairs, gold, and major stock indexes; 10:1 for commodities other than gold and for non-major equity indexes; 5:1 for individual shares and other underlying assets; and 2:1 for cryptocurrencies.
+- **Margin close-out**: the provider must close one or more of the client's positions when the client's funds in the account, including unrealized gains and losses, fall to 50% of the minimum margin required, assessed per account.
+- **Negative balance protection**: a retail client's losses on a CFD account cannot exceed the funds in that account.
+- A standardized **risk warning** that shows the share of the provider's retail accounts that lose money, and a ban on trading **incentives** such as bonuses.
+
+Between 2019 and 2020, national authorities replaced ESMA's temporary measures with their own. In Italy, Consob adopted permanent measures on June 20, 2019, built on the same five elements; they have applied to CFDs since August 1, 2019, and remain in force until revoked.
+
+<Callout type="warning" title="What the caps mean in practice">
+
+With €1,000 of margin, a CFD on an individual share at the 5:1 cap controls €5,000 of exposure. A 10% move against the position loses €500, half the margin, and triggers the close-out. On a major index CFD at 20:1, the same €1,000 controls €20,000, and a move of just 2.5% has the same effect. If a share's price gaps down 30% overnight, the loss on €5,000 would be €1,500, but negative balance protection caps it at the €1,000 in the account.
+
+</Callout>
+
+## Corporate Leverage
+
+For a company, leverage means financing assets with debt rather than with shareholders' money. A common measure is the **debt-to-equity ratio**: a fictional company, Beta Corp., with €60 million of debt and €40 million of equity on its [balance sheet](/terms/balance-sheet/) has a ratio of 1.5. Debt can raise the [return on equity](/terms/return-on-equity/) when the business earns more on its assets than the [interest rate](/terms/interest-rate/) it pays, but interest is a fixed obligation: in a downturn, a highly leveraged company has less room before it struggles to pay its creditors.
+
+## Advantages and Disadvantages of Leverage
+
+Leverage is a tool, and like any tool it can be useful or harmful depending on how it is used.
+
+<ProsCons pros={['Allows a larger exposure than one’s own capital would permit', 'Can increase the return on own money when the investment earns more than the cost of borrowing', 'Derivatives make it possible to hedge or adjust a portfolio with a small outlay', 'For companies, debt can be a cheaper source of funding than new shares']} cons={['Losses are magnified as much as gains, and can exceed the money invested with margin loans', 'Interest and financing costs reduce returns even when prices do not move', 'Margin calls can force sales at the worst possible time', 'High leverage leaves little room for error, for investors and companies alike']} />
