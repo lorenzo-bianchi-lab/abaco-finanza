@@ -49,7 +49,8 @@ export default [
   // Effective marginal rate from the shrinking employment credit
   { id: 'credit-28k', text: 'Employment credit at €28,000: €1,910', compute: () => employmentCredit(28000), expected: 1910 },
   { id: 'credit-50k', text: 'Employment credit at €50,000: zero', compute: () => employmentCredit(50000), expected: 0 },
-  { id: 'credit-loss-100', text: 'Each extra €100 cuts the credit by about €8.68', compute: () => employmentCredit(35000) - employmentCredit(35100), expected: 8.68 },
-  { id: 'effective-100', text: 'Tax on that €100 rises by about €41.68', compute: () => (tax(35100) - tax(35000)) + (employmentCredit(35000) - employmentCredit(35100)), expected: 41.68 },
+  { id: 'credit-loss-100', text: 'Each extra €100 cuts the credit by about €8.68', compute: () => employmentCredit(45000) - employmentCredit(45100), expected: 8.68 },
+  { id: 'effective-100', text: 'Tax on that €100 rises by about €41.68', compute: () => (tax(45100) - tax(45000)) + (employmentCredit(45000) - employmentCredit(45100)), expected: 41.68 },
+  { id: 'extra-credit-taper', text: 'The €1,000 credit of Law 207/2024 tapers to zero between €32,000 and €40,000: about 12.5 points', compute: () => (1000 / (40000 - 32000)) * 100, expected: 12.5 },
   { id: 'effective-rate', text: 'Effective marginal rate of roughly 41.7%', compute: () => 33 + (1910 / 22000) * 100, expected: 41.7, tolerance: 0.05 },
 ];
