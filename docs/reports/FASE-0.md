@@ -232,8 +232,9 @@ the reference portal** (colors, fonts, layout), keeping only the name/logo disti
   to be written from scratch on chosen topics, without reading the reference's article on
   the same topic.
 - **Photos and illustrations:** the reference's images are copyrighted (photo agencies,
-  illustrators). The site keeps its generated SVG illustrations; freely licensed photos
-  can be added with attribution once the owner approves the files to download.
+  illustrators) and are not used. Instead, with the owner's approval, 10 photos under the
+  Unsplash License were downloaded (2.4 MB in total) and used as lead and card images,
+  each credited in its caption and listed in `docs/CREDITS.md`.
 
 **Open question for the supervisor:** the owner's decision makes the site's look very
 close to an existing commercial brand. Even with a different name and logo, an identical

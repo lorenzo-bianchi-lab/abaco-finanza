@@ -17,6 +17,8 @@ All notable changes to the project. Format inspired by
   48 px headline with dek, uppercase byline, "Abaco / Illustration" caption, Key
   Takeaways and callouts with coral corner brackets, topic chips at the end.
 - Brand assets regenerated in the new palette; contrast checks updated (29/29 pass).
+- Lead and card images: 10 freely licensed Unsplash photos (downloaded with the owner's
+  approval, credited in captions and `docs/CREDITS.md`), optimized to AVIF/WebP.
 
 ### Unchanged by design
 - Name, logo, texts and images remain original; no text, photo or illustration from the
