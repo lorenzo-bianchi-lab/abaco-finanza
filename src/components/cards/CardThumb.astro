@@ -4,7 +4,9 @@
  * slug (deterministic) in the category's art palette, plus the category icon.
  * Purely decorative: no external images.
  */
+import { Picture } from 'astro:assets';
 import CategoryIcon from '@/components/ui/CategoryIcon.astro';
+import { photoFor } from '@/data/photos';
 
 interface Props {
   category: string;
@@ -13,6 +15,14 @@ interface Props {
   size?: 'sm' | 'md' | 'lg' | 'hero';
 }
 const { category, seed, kind, size = 'md' } = Astro.props;
+// A licensed photo replaces the generated illustration when one is registered for the slug.
+const photo = photoFor(seed);
+const SIZES: Record<string, string> = {
+  sm: '(min-width: 640px) 144px, 120px',
+  md: '(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw',
+  lg: '(min-width: 1024px) 760px, 100vw',
+  hero: '(min-width: 1024px) 600px, 100vw',
+};
 
 // Decorative art palettes per category (background, shapes, accent).
 const ART: Record<string, [string, string, string]> = {
@@ -40,30 +50,40 @@ const circle = { cx: 230 + Math.round(rand() * 70), cy: 20 + Math.round(rand() *
 const variant = kind === 'term' ? 'bars' : 'line';
 ---
 
-<div class:list={['thumb', `thumb--${size}`]} aria-hidden="true">
-  <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" class="thumb-art">
-    <rect width="320" height="120" fill={bg}></rect>
-    <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={shape} opacity="0.7"></circle>
-    {bars.map((b) => <rect x={b.x} y={120 - b.hgt} width="18" height={b.hgt} rx="2" fill={shape} opacity={variant === 'bars' ? 0.95 : 0.45} />)}
-    {
-      variant === 'line' && (
-        <path d={path} fill="none" stroke={accent} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85" />
-      )
-    }
-    {variant === 'line' && pts.map((p) => <circle cx={p[0]} cy={p[1]} r="3" fill={accent} />)}
-    {
-      variant === 'bars' && (
-        <g>
-          <line x1="0" y1="34" x2="320" y2="34" stroke={accent} stroke-opacity="0.3" stroke-width="1.5" />
-          {pts.slice(0, 4).map((p) => <circle cx={p[0] * 0.9 + 20} cy="34" r="5" fill={accent} opacity="0.85" />)}
-        </g>
-      )
-    }
-  </svg>
-  <span class="thumb-icon" style={`color:${accent}`}>
-    <CategoryIcon category={category} size={size === 'hero' || size === 'lg' ? 28 : 20} />
-  </span>
-</div>
+{
+  photo ? (
+    <div class:list={['thumb', 'thumb--photo', `thumb--${size}`]}>
+      <Picture
+        src={photo.src}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[320, 640, 960, 1280]}
+        sizes={SIZES[size]}
+        class="thumb-art"
+        loading={size === 'hero' || size === 'lg' ? 'eager' : 'lazy'}
+      />
+    </div>
+  ) : (
+    <div class:list={['thumb', `thumb--${size}`]} aria-hidden="true">
+      <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" class="thumb-art">
+        <rect width="320" height="120" fill={bg} />
+        <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={shape} opacity="0.7" />
+        {bars.map((b) => <rect x={b.x} y={120 - b.hgt} width="18" height={b.hgt} rx="2" fill={shape} opacity={variant === 'bars' ? 0.95 : 0.45} />)}
+        {variant === 'line' && <path d={path} fill="none" stroke={accent} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85" />}
+        {variant === 'line' && pts.map((p) => <circle cx={p[0]} cy={p[1]} r="3" fill={accent} />)}
+        {variant === 'bars' && (
+          <g>
+            <line x1="0" y1="34" x2="320" y2="34" stroke={accent} stroke-opacity="0.3" stroke-width="1.5" />
+            {pts.slice(0, 4).map((p) => <circle cx={p[0] * 0.9 + 20} cy="34" r="5" fill={accent} opacity="0.85" />)}
+          </g>
+        )}
+      </svg>
+      <span class="thumb-icon" style={`color:${accent}`}>
+        <CategoryIcon category={category} size={size === 'hero' || size === 'lg' ? 28 : 20} />
+      </span>
+    </div>
+  )
+}
 
 <style>
   .thumb {
@@ -78,10 +98,17 @@ const variant = kind === 'term' ? 'bars' : 'line';
   .thumb--sm {
     aspect-ratio: 4 / 3;
   }
-  .thumb-art {
+  .thumb :global(picture) {
     display: block;
     width: 100%;
     height: 100%;
+  }
+  .thumb-art,
+  .thumb :global(img.thumb-art) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .thumb-icon {
     position: absolute;

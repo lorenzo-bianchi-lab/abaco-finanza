@@ -1,9 +1,11 @@
 ---
 /**
- * Article lead image: an original, deterministic SVG illustration generated
- * from the article slug and category (no stock photos, no third-party art).
+ * Article lead image: a licensed photo when one is registered for the slug
+ * (credited in the caption), otherwise an original generated illustration.
  */
+import { Picture } from 'astro:assets';
 import CardThumb from '@/components/cards/CardThumb.astro';
+import { photoFor } from '@/data/photos';
 
 interface Props {
   category: string;
@@ -12,21 +14,61 @@ interface Props {
   title: string;
 }
 const { category, seed, kind, title } = Astro.props;
+const photo = photoFor(seed);
 ---
 
 <figure class="hero">
-  <CardThumb category={category} seed={seed} kind={kind} size="hero" />
-  <figcaption>Abaco / Illustration · {title}</figcaption>
+  {
+    photo ? (
+      <Picture
+        src={photo.src}
+        alt={photo.alt}
+        formats={['avif', 'webp']}
+        widths={[480, 640, 960, 1280]}
+        sizes="(min-width: 1024px) 600px, 100vw"
+        class="hero-img"
+        loading="eager"
+        fetchpriority="high"
+      />
+    ) : (
+      <CardThumb category={category} seed={seed} kind={kind} size="hero" />
+    )
+  }
+  <figcaption>
+    {
+      photo ? (
+        <>
+          Abaco / Photo: <a href={photo.authorUrl} rel="noopener">{photo.author}</a> on{' '}
+          <a href={photo.sourceUrl} rel="noopener">Unsplash</a>
+        </>
+      ) : (
+        <>Abaco / Illustration · {title}</>
+      )
+    }
+  </figcaption>
 </figure>
 
 <style>
   .hero {
     margin: 1.75rem 0 0;
   }
+  .hero :global(picture),
+  .hero :global(.hero-img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--color-line);
+  }
   figcaption {
     margin-top: 0.4rem;
     font-size: 0.75rem;
     line-height: 1.3;
     color: var(--color-ink-faint);
+  }
+  figcaption a {
+    color: inherit;
+    text-decoration: underline;
   }
 </style>
