@@ -6,14 +6,57 @@
 @import 'tailwindcss';
 
 /*
+ * Metric-matched fallback faces: while the web fonts load, text is set in Arial
+ * scaled to the same width and line height, so the swap does not move the layout
+ * (cumulative layout shift). Values computed from the font files with
+ * @capsizecss/unpack (size-adjust = ratio of average character widths).
+ */
+@font-face {
+  font-family: 'Source Sans Pro Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  size-adjust: 93.76%;
+  ascent-override: 104.94%;
+  descent-override: 29.12%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Source Sans Pro Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 700;
+  size-adjust: 93.76%;
+  ascent-override: 104.94%;
+  descent-override: 29.12%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cabin Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400 500;
+  size-adjust: 94.66%;
+  ascent-override: 101.94%;
+  descent-override: 26.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cabin Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 700;
+  size-adjust: 94.66%;
+  ascent-override: 101.94%;
+  descent-override: 26.41%;
+  line-gap-override: 0%;
+}
+
+/*
  * Abaco design tokens (see docs/BRAND.md). Colors, fonts and sizes follow the
  * reference finance portal, as decided by the project owner on December 2, 2026.
  * Contrast ratios are verified by scripts/check-contrast.mjs (WCAG 2.1 AA).
  */
 @theme {
   /* Body: Source Sans Pro · Headings: Cabin semi-bold (both SIL Open Font License). */
-  --font-sans: 'Source Sans Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Cabin Variable', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Source Sans Pro', 'Source Sans Pro Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Cabin Variable', 'Cabin Fallback', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #0d0d0d;
   --color-ink-soft: #4d4d4d;
