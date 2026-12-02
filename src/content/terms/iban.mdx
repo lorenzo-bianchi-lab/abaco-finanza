@@ -1,0 +1,172 @@
+---
+title: "IBAN (International Bank Account Number)"
+description: "An IBAN identifies a bank account in a standard international format. Learn its structure, how the mod-97 check works, IBAN vs. BIC, and safe use."
+type: term
+category: banking
+subcategory: payments
+tags: [payments, sepa, bank-transfers, iban, verification-of-payee]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+aka: ["IBAN", "International Bank Account Number", "IBAN code"]
+keyTakeaways:
+  - "An IBAN identifies a bank or payment account in the ISO 13616 format: a two-letter country code, two check digits, and a national account number (the BBAN)."
+  - "An Italian IBAN has 27 characters: IT, two check digits, the CIN control letter, the five-digit ABI bank code, the five-digit CAB branch code, and a 12-character account number."
+  - "The check digits come from a mod-97 calculation that catches most typing errors, but a valid IBAN does not prove who owns the account."
+  - "The IBAN identifies an account; the BIC identifies a bank. Under the SEPA Regulation, a payer or payee may not refuse an account just because it is held in another EU country."
+  - "Since October 9, 2025, euro-area payment providers must check, free of charge, that the payee’s name matches the IBAN before a credit transfer."
+bottomLine: "The IBAN is the address of a bank account: a country code, two check digits, and a national account number, 27 characters long in Italy. Its mod-97 check catches most typing mistakes, and since October 2025 euro-area banks also check the payee’s name. Sharing an IBAN is generally low-risk, but fraudsters may swap IBANs on invoices, so read the name-check result before confirming any transfer."
+faq:
+  - question: "Where can I find my IBAN?"
+    answer: "It appears in your banking app, on account statements, and in the account contract. Some prepaid cards also have one: in Italy they are known as carte conto."
+  - question: "Does a valid IBAN guarantee that the money reaches the right person?"
+    answer: "No. The check digits only confirm that the code is internally consistent. A wrong but valid IBAN sends money to someone else, and it may be impossible to recover. The verification-of-payee name check addresses exactly this risk."
+  - question: "Do all countries use the IBAN?"
+    answer: "No. According to the Bank of Italy, some large economies, including the United States, China, and Brazil, use different systems to identify bank accounts. Transfers there need local account details and usually the receiving bank’s BIC."
+  - question: "Can my employer insist on an Italian IBAN to pay my salary?"
+    answer: "For euro payments within SEPA, no. Refusing an account because it is located in another EU country is IBAN discrimination, which the SEPA Regulation does not allow."
+sources:
+  - title: "International Bank Account Number (IBAN)"
+    publisher: "Swift"
+    url: "https://www.swift.com/standards/data-standards/iban-international-bank-account-number"
+    accessedAt: 2026-12-02
+  - title: "IBAN"
+    publisher: "Banca d’Italia (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/aree-tematiche/pagamenti/iban/index.html"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Instant Payments Regulation"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html"
+    accessedAt: 2026-12-02
+  - title: "IBAN discrimination"
+    publisher: "European Commission, Finance"
+    url: "https://finance.ec.europa.eu/consumer-finance-and-payments/payment-services/payment-services/iban-discrimination_en"
+    accessedAt: 2026-12-02
+  - title: "Payments, transfers and cheques in the EU"
+    publisher: "European Union (Your Europe)"
+    url: "https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/payments-transfers-cheques/index_en.htm"
+    accessedAt: 2026-12-02
+relatedTerms: [current-account, bank-transfer, digital-euro, deposit-insurance, apr]
+needsFactCheck: false
+factCheckNotes:
+  - "Swift pages return 403 to automated clients (check-sources may show ⚠): the IBAN page and the BIC page (https://www.swift.com/standards/data-standards/bic-business-identifier-code, not listed because of the five-source limit) were opened and read in a browser on December 2, 2026. BIC facts (ISO 9362; 8 characters: 4-character party prefix, 2-letter ISO 3166-1 country code, 2-character suffix; optional 3-character branch code; Swift as registration authority) come from that page."
+  - "The mod-97 algorithm (ISO 7064 MOD 97-10 as used by ISO 13616) is described from the standard’s well-known procedure; iso.org is behind bot protection and the Swift IBAN Registry PDF was not downloaded. The worked example is verified by script, including the typo tests."
+  - "The fictional IBAN IT90 X123 4567 8900 0000 0123 456 has correct IBAN check digits but a deliberately wrong CIN letter (the Italian CIN algorithm would give J), so it cannot correspond to a real account."
+  - "Time-sensitive rules as of December 2, 2026: verification of payee mandatory in the euro area from October 9, 2025, for standard and instant credit transfers, free for the payer; non-euro member states from July 9, 2027 (ECB IPR page; Bank of Italy IBAN page says ‘from July 2027’). Outcomes and liability rules (match, close match, no match; provider liable if a reported match still sends money to the wrong account) from the Bank of Italy IBAN page."
+  - "EUR-Lex (Regulations 260/2012 and 2024/886) could not be opened because of its bot protection; the regulation numbers and the IBAN discrimination rule were checked on the Commission IBAN discrimination page and the ECB page, which links to OJ L 2024/886. The statement that the BIC is generally not needed for SEPA transfers is not taken from a listed source."
+draft: false
+featured: false
+---
+
+## What Is an IBAN?
+
+An International Bank Account Number (IBAN) is a standardized code that identifies a specific bank or payment account. It works like a postal address for money: it tells the payment system which account, at which bank, in which country, should receive a transfer.
+
+The format is defined by the international standard **ISO 13616**. Each country registers its own national layout with Swift, the cooperative that runs the global interbank messaging network and publishes the official IBAN Registry. The IBAN identifies accounts for euro transfers and direct debits across the Single Euro Payments Area (SEPA), and Italian banks show it on [current account](/terms/current-account/) statements.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How an IBAN Works
+
+### The Structure Under ISO 13616
+
+Every IBAN has the same three building blocks:
+
+- **Country code**: two letters, such as IT for Italy or DE for Germany.
+- **Check digits**: two digits calculated from the rest of the code to detect typing errors.
+- **BBAN** (Basic Bank Account Number): the national account number, whose format each country defines.
+
+Length varies with the BBAN: according to the Bank of Italy, from 15 characters in Norway to 31 in Malta. On paper, IBANs are printed in groups of four characters; the spaces are not part of the code.
+
+### The Italian IBAN
+
+An Italian IBAN always has **27 characters**:
+
+| Position | Element | Length | What it identifies |
+|---|---|---|---|
+| 1–2 | Country code | 2 letters | IT for Italy |
+| 3–4 | Check digits | 2 digits | International check on the whole code |
+| 5 | CIN | 1 letter | National control character |
+| 6–10 | ABI code | 5 digits | The bank |
+| 11–15 | CAB code | 5 digits | The branch |
+| 16–27 | Account number | 12 characters | The individual account |
+
+### How the Mod-97 Check Works
+
+The check digits rest on a simple piece of arithmetic: the remainder after dividing by 97. To validate an IBAN:
+
+1. Move the first four characters (country code and check digits) to the end.
+2. Replace each letter with two digits: A = 10, B = 11, and so on up to Z = 35.
+3. Divide the resulting number by 97. The IBAN is valid only if the remainder is **1**.
+
+To *create* the check digits, run the same steps with 00 in their place and subtract the remainder from 98. The long number can be processed in chunks: take the remainder of the first nine digits, write it in front of the next seven, and repeat.
+
+## Example of an IBAN Check
+
+<Callout type="example" title="Computing the check digits of a fictional Italian IBAN">
+
+Take a made-up account: CIN letter X (picked at random, so the code matches no real account), ABI 12345, CAB 67890, account number 000000123456.
+
+1. **BBAN**: X1234567890000000123456 (23 characters).
+2. **Rearrange** with placeholder check digits: X1234567890000000123456IT00.
+3. **Convert letters**: X = 33, I = 18, T = 29, giving 331234567890000000123456182900.
+4. **Divide by 97 in chunks**:
+   - 331234567 ÷ 97 leaves a remainder of 34.
+   - 348900000 leaves 21.
+   - 210012345 leaves 70.
+   - 706182900 leaves 8.
+5. **Check digits**: 98 − 8 = 90.
+
+The full IBAN is **IT90 X123 4567 8900 0000 0123 456**. To validate it, rearrange it to 331234567890000000123456182990: dividing by 97 leaves a remainder of exactly 1.
+
+Mistype the last digit as 7 and the remainder becomes 28, not 1, so the code is rejected. Swapping the last two digits gives 50; swapping the first two digits of the ABI code gives 86. All three errors are caught.
+
+</Callout>
+
+The mod-97 check catches any single mistyped character and almost all swaps of neighboring characters, the most common typing errors. It cannot tell whether a correct IBAN belongs to the person you intend to pay.
+
+## IBAN vs. BIC/SWIFT Code
+
+The **BIC** (Business Identifier Code, defined by ISO 9362 and often called the SWIFT code) identifies a financial institution, not an account. It has eight characters: a four-character code for the institution, the two-letter country code, and a two-character suffix, sometimes followed by a three-character branch code.
+
+| Feature | IBAN | BIC |
+|---|---|---|
+| What it identifies | A specific account | A bank or other institution |
+| Standard | ISO 13616 | ISO 9362 |
+| Length | Varies by country (27 in Italy) | 8 or 11 characters |
+| Contains a checksum | Yes, two check digits | No |
+| Typical use | Euro transfers and direct debits in SEPA | International transfers, especially outside SEPA |
+
+For euro transfers within SEPA, the IBAN is generally all a bank needs; payments to countries that do not use the IBAN still require the BIC and local account details.
+
+## IBAN Discrimination and the SEPA Rules
+
+The SEPA Regulation, Regulation (EU) No 260/2012, sets common rules for euro credit transfers and direct debits. It also targets **IBAN discrimination**: being unable to make or receive a SEPA transfer, or to pay by SEPA direct debit, because your account is located in another member state.
+
+According to the EU's Your Europe portal, a counterpart that accepts payments from domestic accounts may not refuse yours because it is held in another EU country. The European Commission encourages people to report cases to the competent national authority.
+
+## Is It Safe to Share Your IBAN?
+
+Sharing an IBAN is generally low-risk: it lets people send you money, which is why it appears on invoices. Taking money out requires more: a direct debit needs a mandate, and under EU rules you can ask your bank to refund a SEPA direct debit within eight weeks.
+
+The real risks come from fraud around the IBAN:
+
+- **Invoice redirection**: a fraudster imitates an invoice and replaces the supplier's IBAN with their own.
+- **Fake payment requests**: messages urging you to "move money to a safe account" or pay an urgent bill.
+- **Identity misuse**: an IBAN combined with stolen personal data can be used to set up unauthorized mandates.
+
+Our guide to [online financial scams](/banking/online-financial-scams/) covers these tactics.
+
+### The Name Check: Verification of Payee
+
+The Instant Payments Regulation, Regulation (EU) 2024/886 adopted on March 13, 2024, added a safeguard. Since **October 9, 2025**, euro-area payment providers must offer a free **verification of payee** service for standard and instant euro credit transfers. Before you confirm, your bank compares the name you entered with the IBAN holder and returns a result such as:
+
+- **Match**: the name corresponds. If the money still reaches the wrong account, your provider is liable and must refund you.
+- **Close match**: the name is similar; the bank shows the correct name so you can fix it.
+- **No match**: the name does not correspond. You can still proceed, but you bear the risk if the IBAN is wrong.
+
+Non-euro EU countries must offer the service from July 9, 2027. The check makes a swapped IBAN easier to spot, but only if you read the result before pressing "send."
+
+## Advantages and Disadvantages of the IBAN
+
+<ProsCons pros={['One standard format for accounts across the EU and many other countries', 'Built-in check digits catch most typing errors before a payment leaves', 'Enough on its own to identify the account for euro transfers in SEPA', 'Low-risk to share, since it lets others pay you rather than debit you']} cons={['Long and easy to mistype when entered by hand', 'A valid IBAN does not prove who owns the account', 'Not used in some large economies, such as the United States', 'Payments sent to a wrong but valid IBAN may be hard to recover']} />
