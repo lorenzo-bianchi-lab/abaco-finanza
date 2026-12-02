@@ -16,6 +16,9 @@ All notable changes to the project. Format inspired by
   equity; guides on starting to invest, household budgets, fixed vs. variable mortgages,
   how the stock market works, online scams and crypto risks. 161 primary sources; every
   derived number verified by script (891 checks in total).
+- 36 lead photos for the new articles, freely licensed (Unsplash License) and
+  downloaded after the owner approved the proposed set; credited in each caption,
+  registered in `src/data/photos.ts` and listed in `docs/CREDITS.md`.
 - Six in-browser calculators under `/tools/` (compound interest, mortgage, savings goal,
   inflation, investment return, emergency fund), with formulas, worked examples and
   assumptions; nothing typed is sent or stored. Linked from the header ("Calculators"),

@@ -13,6 +13,8 @@ delivers:
   eight categories. The site now has **46 articles**; every category has at least four.
 - **Six in-browser calculators** under `/tools/`, each with formula, worked example and
   assumptions, linked from the navigation and from related articles.
+- **36 lead photos**, one per new article, freely licensed (Unsplash License) and
+  downloaded only after the owner approved the proposed set.
 - Unchanged rules: every text is original, every source is a primary institution, every
   derived number is verified by script, time-sensitive figures are dated, and unverified
   points are flagged with `needsFactCheck`.
@@ -106,6 +108,33 @@ the four corporate-finance terms) and state their assumptions.
   Senate and Chamber of Deputies, FSB, IOSCO, and bitcoin.org (for the 2008 white paper).
 - The editorial plan now labels published items as "Phase 0 pilot" or "Phase 1".
 
+### 2.4 Photos
+
+After the articles were published, the owner approved a proposed set of 36 photos, one
+per new article. Process:
+
+- Candidates were searched on Unsplash with the free-license filter; Unsplash+ images
+  were excluded. No image comes from the reference site or any other editorial site.
+- Each chosen photo's own page was opened to confirm the author and the "free to use
+  under the Unsplash License" notice. One candidate tagged as a stock exchange turned out
+  to be a church in Dubrovnik and was replaced.
+- The owner reviewed the full set (thumbnail, author, source link, alt text) before
+  anything was downloaded. Files were saved at 1,600 px width in `src/assets/photos/`
+  (8.4 MB in total; Astro serves AVIF/WebP in responsive sizes) and registered in
+  `src/data/photos.ts` with an English alt text and the author credit. Every photo is
+  listed in `docs/CREDITS.md`.
+
+Points the owner may want to revisit:
+
+- *Stablecoin* uses a generic photo of a smartphone payment, as no free photo shows a
+  stablecoin as such.
+- *Stock Exchange* (London Stock Exchange Group sign) and *How the Stock Market Works*
+  (New York Stock Exchange facade) show the names of real exchanges, as documentary
+  photos of the buildings.
+- Some photos show recognizable people (Mutual Fund, TFR, Income Statement; very small
+  figures in the Rome chamber used for Public Debt). The Unsplash License allows the use,
+  but Unsplash does not supply model releases.
+
 ## 3. How the Articles Were Produced
 
 The articles were drafted with AI assistance, as disclosed in the editorial guidelines,
@@ -138,6 +167,7 @@ for the Phase 0 pilots) and should be completed before the site is presented as 
 | Content structure and lengths (`content-stats --strict`) | ✓ 46/46 |
 | Sources (`npm run check:sources`) | ✓ 207 · ⚠ 5 bot-protected, read manually (2 CEPR, 1 European Parliament PDF, 2 COVIP) · ✗ 0 |
 | Responsive 375 / 768 / 1280 px | ✓ 49 pages × 3 widths (all new articles and calculators plus home, topic pages, dictionary, site map): no horizontal overflow, exactly one H1 |
+| Photos (after approval) | ✓ 36 JPEG files, 1,600 px wide, all landscape; each article page shows its photo, alt text and credit; build, links (16,728) and responsive check (46 pages × 3 widths) re-run with no problems |
 | Calculators in the browser | ✓ inputs, live results, charts, tables, reset, invalid input, edge cases (0% rate, goal already met, losses, down payment ≥ price) |
 | Chart colors (WCAG 1.4.11) | ✓ `#333e8b` 9.5:1, `#b8401f` 5.5:1 on white |
 
@@ -150,6 +180,10 @@ for the Phase 0 pilots) and should be completed before the site is presented as 
 | Term: Mortgage | 95 | 100 | 100 | 100 |
 | Term: Bitcoin | 100 | 100 | 100 | 100 |
 | Guide: Online Financial Scams | 100 | 100 | 100 | 100 |
+
+Re-run after the photos were added: Home 99/100/100/100 (LCP 2.1 s), Term: Mortgage
+99/100/100/100 (LCP 2.3 s), Guide: How the Stock Market Works 99/100/100/100 (LCP 2.3 s);
+cumulative layout shift at most 0.034.
 
 ## 5. Content With `needsFactCheck`
 
@@ -208,22 +242,21 @@ frontmatter (`factCheckNotes`).
   - investor compensation schemes described in general terms.
 - **Sources per article:** "Stock" has only two sources (Investor.gov and Consob), both
   primary.
-- **Photos:** the new articles use the generated illustrations. New photos need the
-  owner's approval before download (see `docs/BRAND.md`), so none were downloaded in this
-  phase.
+- **Photos:** added after the owner's approval (section 2.4); the generated
+  illustrations remain as a fallback for articles without a photo.
 - **Legal pages** remain drafts marked `[TO BE COMPLETED]`.
 
 ## 8. Open Questions for the Owner
 
-1. **Photos for the 36 new articles:** should we propose freely licensed photos
-   (Unsplash License) for approval, as in Phase 0?
-2. **Author review:** when can the Phase 0 and Phase 1 articles be reviewed? Until then,
+1. **Author review:** when can the Phase 0 and Phase 1 articles be reviewed? Until then,
    the "reviewed by the author" statement in the editorial guidelines is not yet true for
    them.
-3. **Next batch:** which of the 54 remaining plan items should come first? Nine
+2. **Next batch:** which of the 54 remaining plan items should come first? Nine
    high-priority items are still to write: volatility, yield spread, supplementary
    pension, risk and return, how to choose an ETF, how to choose a bank account, how
    inflation is measured, how investments are taxed in Italy, and the 730 tax return.
+3. **Photos to revisit** (section 2.4): keep the generic Stablecoin photo and the
+   photos with recognizable people, or replace them?
 4. Still open from Phase 0:
    - license for texts and code;
    - contact email;
