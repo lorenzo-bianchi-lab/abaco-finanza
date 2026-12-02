@@ -1,0 +1,157 @@
+---
+title: "Fixed-Rate vs. Variable-Rate Mortgages"
+description: "How fixed and variable mortgage rates are set, how installments react when Euribor moves, what caps and hybrid loans do, and who bears the interest rate risk."
+type: guide
+category: personal-finance
+subcategory: credit
+tags: [mortgages, interest rates, Euribor, swap rates, home-buying, risk]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-02
+keyTakeaways:
+  - "A fixed-rate mortgage locks the installment for the whole term; lenders typically price it off long-term swap rates (EURIRS or IRS) plus a spread."
+  - "A variable-rate mortgage is usually priced at a benchmark such as Euribor plus a fixed spread, so installments rise and fall with short-term market rates."
+  - "With a fixed rate the lender bears the risk of rising rates and the borrower pays for that protection; with a variable rate the borrower bears the risk and keeps the benefit if rates fall."
+  - "Caps, floors, and hybrid products such as fixed-then-variable or switchable loans sit between the two, each with its own costs and trade-offs."
+  - "In a hypothetical €200,000, 25-year loan, a rise in Euribor from 2% to 4% after five years lifts the monthly installment by about 19%, from €948.42 to €1,128.60."
+bottomLine: "Choosing between a fixed and a variable rate is mainly a decision about who bears interest rate risk. A fixed rate, priced off long-term swap rates, buys certainty, usually at a higher starting cost. A variable rate, tied to Euribor, starts lower and follows the market in both directions, so the borrower needs room in the budget for higher installments. Caps and hybrid loans offer middle paths at a price. In Italy, penalty-free early repayment and free portability keep later options open, but the decision should rest on how much installment variability the household can actually absorb."
+faq:
+  - question: "Which is cheaper over the life of the loan, fixed or variable?"
+    answer: "It cannot be known in advance. A variable rate is cheaper if short-term rates stay low or fall, and more expensive if they rise enough. The fixed rate already reflects the market’s expectations about future rates plus a margin for the lender."
+  - question: "Can I switch from a variable to a fixed rate later?"
+    answer: "Some contracts include a switch option at set dates. Otherwise, the borrower can ask the lender to renegotiate or, in Italy, move the loan to another lender through portability (surroga) at no cost, subject to the new lender’s approval."
+  - question: "Do ECB decisions change my mortgage rate directly?"
+    answer: "Not directly. ECB policy rates influence Euribor, which moves variable-rate installments at each reset. Fixed rates on new loans depend more on long-term swap rates, which reflect expectations about growth and inflation over many years."
+  - question: "What is a floor in a variable-rate mortgage?"
+    answer: "A floor is a minimum rate below which the mortgage rate cannot fall, even if Euribor drops further. It protects the lender and limits the borrower’s benefit from falling rates; it is worth checking for one in the contract."
+sources:
+  - title: "Mortgage loan"
+    publisher: "Bank of Italy (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/aree-tematiche/prestiti/mutuo-ipotecario/index.html?com.dotmarketing.htmlpage.language=3"
+    accessedAt: 2026-12-02
+  - title: "EURO INTERBANK OFFERED RATE (Euribor)"
+    publisher: "Bank of Italy (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/strumenti/glossario/euro-interbank-offered-rate-euribor?com.dotmarketing.htmlpage.language=3"
+    accessedAt: 2026-12-02
+  - title: "EURIRS"
+    publisher: "Bank of Italy (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/strumenti/glossario/eurirs/"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "La BCE taglia ancora i tassi: buone notizie per i mutui?"
+    publisher: "Bank of Italy (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/la-bce-taglia-ancora-i-tassi-buone-notizie-per-i-mutui/"
+    accessedAt: 2026-12-02
+    language: it
+  - title: "Decreto legislativo 1 settembre 1993, n. 385 (Testo unico bancario), art. 120-quater – Surrogazione nei contratti di finanziamento. Portabilità"
+    publisher: "Normattiva (Presidenza del Consiglio dei Ministri)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art120quater"
+    accessedAt: 2026-12-02
+    language: it
+relatedTerms: [mortgage, interest-rate, euribor, apr, amortization-schedule, inflation, ecb-key-interest-rates, emergency-fund]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+The interest rate is the single most important choice in a mortgage after the amount borrowed. A fixed rate keeps the installment identical for 20 or 30 years; a variable rate lets it move with the market. Both can be the right choice for different households, and neither is cheaper by definition.
+
+This guide explains how lenders set each type of rate, what caps and hybrid products add, and how a variable installment reacts when Euribor rises or falls, using a worked example with hypothetical rates. It closes with who bears the risk and a side-by-side comparison. For the basics of how a home loan works, see [mortgage](/terms/mortgage/).
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How a Fixed Rate Is Set
+
+A fixed-rate mortgage charges the same [interest rate](/terms/interest-rate/) from the first installment to the last. Because the lender commits to that rate for decades, it needs a benchmark for the cost of long-term money. In the euro area, the usual reference is the **swap rate** for the loan's maturity, published daily and known as **EURIRS** (Euro Interest Rate Swap) or simply IRS.
+
+A swap rate is the fixed rate that market participants agree to exchange for a floating rate, such as Euribor, over a given number of years. It therefore reflects what the market expects short-term rates to average over that period, plus compensation for uncertainty. Lenders typically add a **spread** to the swap rate to cover their funding costs, credit risk, and margin:
+
+<Formula tex="\text{Fixed rate} = \text{IRS for the loan's maturity} + \text{Spread}" caption="Typical pricing of a fixed-rate mortgage" label="Fixed rate equals the swap rate for the loan's maturity plus a spread" />
+
+Once the contract is signed, later movements in swap rates do not affect it. They only change the rates offered on new loans. Long-term rates depend mostly on expectations about growth and inflation over many years, so they do not always move in step with the European Central Bank's policy rates.
+
+## How a Variable Rate Is Set
+
+A variable-rate mortgage is usually priced as a benchmark rate plus a fixed spread. In the euro area, the most common benchmark is **Euribor** (Euro Interbank Offered Rate), an interbank rate calculated daily for several maturities; one-month, three-month, and six-month Euribor are typical choices.
+
+<Formula tex="\text{Variable rate} = \text{Euribor} + \text{Spread}" caption="Typical pricing of a variable-rate mortgage" label="Variable rate equals Euribor plus a spread" />
+
+The spread is fixed in the contract; Euribor is not. At each reset date set in the contract, the rate is recalculated with the current Euribor value and the installment is adjusted. Euribor responds quickly to changes in the ECB's policy rates and to expectations about them; see [ECB monetary policy](/economy/ecb-monetary-policy/).
+
+Some variable-rate contracts keep the installment constant and let the term lengthen or shorten instead, which limits month-to-month changes but makes the end date uncertain.
+
+## Caps, Floors, and Hybrid Options
+
+Between a pure fixed rate and a pure variable rate lie several variants:
+
+- **Variable rate with a cap.** The rate follows Euribor but cannot rise above a ceiling set in the contract. The protection usually comes at a price, through a higher spread or a fee.
+- **Floor.** A minimum rate below which the mortgage rate cannot fall, which limits the borrower's benefit when Euribor drops. A cap and a floor together form a **collar**: the rate moves only within a band.
+- **Mixed or switchable rate.** The contract allows the borrower to switch between fixed and variable at set intervals, for example every five years, on terms defined in advance.
+- **Fixed-then-variable.** The rate is fixed for an initial period, often several years, and then becomes variable.
+- **Dual rate.** Part of the interest is calculated at a fixed rate and part at a variable rate, spreading the risk.
+
+Each option shifts some risk back to the lender or limits the borrower's upside, and the price of that shift is built into the spread or fees. Comparing offers through the annual percentage rate of charge ([APR](/terms/apr/)) helps, but for variable-rate loans the APR assumes the rate stays at its current level.
+
+## How the Installment Changes When Euribor Moves
+
+<Callout type="example" title="A €200,000 mortgage under different rate paths">
+
+A household borrows €200,000 over 25 years (300 monthly installments) with French-style amortization. All rates are **hypothetical** and chosen for illustration, not market quotes.
+
+- **Variable**: Euribor at 2.00% plus a 1.00% spread, for a starting rate of 3.00% and an installment of **€948.42**.
+- **Fixed**: a 25-year swap rate of 2.50% plus a 1.20% spread, for a rate of 3.70% and an installment of **€1,022.83** for the whole term.
+
+The variable loan starts €74.41 a month cheaper, about €4,465 over the first five years. After five years, about €171,011 of the variable loan remains. Suppose Euribor then moves once and stays at its new level for the remaining 20 years:
+
+| Scenario after year 5 | Variable rate | Monthly installment | Total interest over 25 years |
+|---|---|---|---|
+| Euribor rises to 4.00% | 5.00% | €1,128.60 | about €127,769 |
+| Euribor rises to 4.00%, with a 4.50% cap | 4.50% | €1,081.90 | about €116,561 |
+| Euribor stays at 2.00% | 3.00% | €948.42 | about €84,527 |
+| Euribor falls to 0.50% | 1.50% | €825.21 | about €54,955 |
+| Fixed rate, for comparison | 3.70% | €1,022.83 | about €106,848 |
+
+If Euribor rises to 4%, the installment jumps by €180.18, or about 19%. If it falls to 0.5%, the installment drops by €123.21.
+
+</Callout>
+
+The example simplifies reality in two ways: Euribor actually changes at every reset, often monthly or quarterly, and rarely jumps once and stays put. The cap is shown as free, while in practice it would usually come with a higher spread. Past or hypothetical rate paths say nothing about future ones. The [mortgage calculator](/tools/mortgage-calculator/) lets you test other amounts, terms, and rates.
+
+## Who Bears the Risk
+
+The core difference between the two choices is **who bears interest rate risk**:
+
+- **Fixed rate: the lender bears it.** If market rates rise, the lender keeps receiving the agreed rate while its own funding costs may go up, so it typically hedges in the swap market and charges for the protection. The borrower gives up the benefit of falling rates in exchange for certainty.
+- **Variable rate: the borrower bears it.** Higher rates feed directly into higher installments; lower rates bring them down. The starting rate is usually lower, partly because the borrower is not paying for protection.
+
+In Italy, two legal rights soften the downside of a fixed rate when market rates fall. Mortgages taken out by individuals to buy or renovate a home can be repaid early without penalty, and borrowers can move the loan to another lender through portability (*surroga*) without fees or charges, as provided by the Consolidated Banking Act. Switching still requires a new lender willing to grant the loan, so it is not guaranteed.
+
+Questions that help weigh the choice include:
+
+- **How much of income does the installment absorb?** A variable installment that is already a heavy burden leaves little room for increases.
+- **How stable is income?** A household with secure, rising income can absorb higher installments more easily than one with uncertain earnings.
+- **How long is the loan?** The longer the term, the more time there is for rates to move in either direction.
+- **Is there a cushion?** An [emergency fund](/terms/emergency-fund/) can cover a period of higher installments.
+- **How would the household feel?** Some borrowers value a predictable installment above a possible saving.
+
+[Inflation](/terms/inflation/) also plays a role: with a fixed rate, rising prices and wages gradually reduce the real weight of the installment, whereas with a variable rate, inflation that pushes the ECB to raise rates tends to increase it.
+
+## Fixed vs. Variable: Side-by-Side Comparison
+
+| Feature | Fixed rate | Variable rate |
+|---|---|---|
+| How the rate is set | Swap rate (EURIRS/IRS) for the term plus a spread | Euribor plus a spread |
+| Installment | Constant for the whole term | Changes at each reset date |
+| Starting rate | Usually higher | Usually lower |
+| Who bears interest rate risk | The lender | The borrower |
+| If market rates rise | No effect on the installment | Installment rises |
+| If market rates fall | No effect, unless the loan is moved or renegotiated | Installment falls, down to any floor |
+| Total cost known in advance | Yes | No |
+| Suits | Households that prioritize certainty or have little budget margin | Households able to absorb higher installments |
+| Middle-ground options | Fixed-then-variable, switchable | Cap, collar, dual rate |
+
+<ProsCons pros={['Fixed: certainty over the installment and the total cost', 'Fixed: protection against rising rates and the inflation that may cause them', 'Variable: usually a lower starting rate and installment', 'Variable: installments fall automatically when rates drop']} cons={['Fixed: usually costs more at the start, as payment for protection', 'Fixed: no automatic benefit if rates fall', 'Variable: installments can rise sharply and stay high for years', 'Variable: total cost of the loan is unknown at signing']} />
+
+<Callout type="important" title="Read the contract details">
+Before signing, check the benchmark and its maturity, the spread, the reset dates, any cap or floor, the conditions of any switch option, and the APR in the European Standardised Information Sheet (ESIS). This guide does not recommend a rate type or a specific product.
+</Callout>
