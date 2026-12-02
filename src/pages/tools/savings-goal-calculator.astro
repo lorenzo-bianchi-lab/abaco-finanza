@@ -1,0 +1,153 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import Formula from '@/components/article/Formula.astro';
+import { getTool } from '@/data/tools';
+import { formatEur, savingsGoal } from '@/lib/calculators';
+import { url } from '@/lib/url';
+
+const tool = getTool('savings-goal-calculator');
+const d = savingsGoal(20000, 2000, 5, 0.04);
+const share = (x: number) => `${Math.max(0, Math.min(100, (x / 20000) * 100)).toFixed(2)}%`;
+---
+
+<ToolLayout tool={tool}>
+  <form class="calc" data-calc="goal" novalidate aria-labelledby="sg-form-title">
+    <div class="calc-inputs two-col">
+      <p class="calc-heading span-2" id="sg-form-title">Your Inputs</p>
+      <div class="calc-field">
+        <label for="sg-goal">Savings goal</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="sg-goal" name="goal" type="text" inputmode="decimal" autocomplete="off" value="20,000" />
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="sg-current">Already saved</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="sg-current" name="current" type="text" inputmode="decimal" autocomplete="off" value="2,000" />
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="sg-years">Time to reach it</label>
+        <div class="calc-input">
+          <input id="sg-years" name="years" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="sg-years-hint" />
+          <span class="calc-affix" aria-hidden="true">years</span>
+        </div>
+        <p class="calc-hint" id="sg-years-hint">From 0.5 to 50; decimals allowed (1.5 = 18 months).</p>
+      </div>
+      <div class="calc-field">
+        <label for="sg-rate">Expected annual return</label>
+        <div class="calc-input">
+          <input id="sg-rate" name="rate" type="text" inputmode="decimal" autocomplete="off" value="4" aria-describedby="sg-rate-hint" />
+          <span class="calc-affix" aria-hidden="true">%</span>
+        </div>
+        <p class="calc-hint" id="sg-rate-hint">Net of costs. Use 0 for a plain cash account.</p>
+      </div>
+      <div class="calc-actions span-2">
+        <button type="reset" class="calc-reset">Reset to example</button>
+      </div>
+    </div>
+
+    <div class="calc-results" data-calc-results>
+      <p class="calc-error" data-calc-error role="alert" hidden></p>
+      <p class="result-label">Save each month</p>
+      <p class="result-main" data-out="monthly">{formatEur(d.monthly)}</p>
+      <p class="result-sub" data-out="status">for 60 months, at the end of each month</p>
+      <dl class="result-list">
+        <div><dt>Current savings will grow to</dt><dd data-out="grows">{formatEur(d.currentGrows)}</dd></div>
+        <div><dt>Total new deposits</dt><dd data-out="deposits">{formatEur(d.totalDeposits)}</dd></div>
+        <div><dt>Investment growth</dt><dd data-out="growth">{formatEur(d.growth)}</dd></div>
+      </dl>
+      <div class="calc-meter">
+        <p class="result-label">How the goal is reached</p>
+        <div class="meter-track" aria-hidden="true">
+          <span class="meter-fill" data-meter="current" style={`width:${share(2000)};background:#262f6b`}></span>
+          <span class="meter-fill" data-meter="deposits" style={`width:${share(d.totalDeposits)};background:#0758a7`}></span>
+          <span class="meter-fill" data-meter="growth" style={`width:${share(d.growth)};background:#b8401f`}></span>
+        </div>
+        <div class="calc-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#262f6b"></span>Already saved</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#0758a7"></span>New deposits</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#b8401f"></span>Growth</span>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-calc-live></p>
+    </div>
+  </form>
+
+  <Fragment slot="about">
+    <h2>How This Calculator Works</h2>
+    <p>
+      The calculator first works out what your current savings would grow to by the deadline with no further deposits. It
+      then finds the fixed amount that, deposited at the end of every month and growing at the same rate, closes the gap to
+      your goal. The expected return is treated as an effective annual rate and converted to its monthly equivalent.
+    </p>
+    <Formula
+      tex={String.raw`C = \bigl(G - S\,(1+i)^{n}\bigr)\cdot\frac{i}{(1+i)^{n}-1}, \qquad i = (1+r)^{1/12}-1`}
+      caption="Monthly saving needed to reach a goal"
+      label="The monthly saving equals the goal minus the future value of current savings, times the monthly rate divided by one plus the monthly rate to the n minus one"
+    >
+      <ul>
+        <li><strong>G</strong>: savings goal; <strong>S</strong>: amount already saved</li>
+        <li><strong>r</strong>: expected annual return; <strong>i</strong>: equivalent monthly rate</li>
+        <li><strong>n</strong>: number of months until the deadline. With a 0% return, the formula becomes (G − S) ÷ n.</li>
+      </ul>
+    </Formula>
+
+    <h2>Example</h2>
+    <p>
+      Someone wants €20,000 in five years and already has €2,000 set aside. Assuming a 4% annual return, the €2,000 would grow to
+      about €2,433.31 on its own, so the remaining gap has to come from monthly deposits: €265.44 a month for 60 months. Those
+      deposits add up to €15,926.52, and investment growth provides the remaining €2,073.48.
+    </p>
+
+    <h2>Assumptions and Limits</h2>
+    <ul>
+      <li><strong>Steady return.</strong> A return that is not guaranteed can turn out lower or negative, especially over short periods. For money needed within a few years, many savers prefer low-risk options and enter a lower rate here.</li>
+      <li><strong>Taxes and costs.</strong> Enter a return that is already net of fees and taxes.</li>
+      <li><strong>Inflation.</strong> A goal set in today’s euros will cost more in the future; the <a href={url('/tools/inflation-calculator/')}>inflation calculator</a> can estimate by how much.</li>
+      <li><strong>Budget first.</strong> A monthly target is only useful if it fits the household budget: see <a href={url('/personal-finance/household-budget/')}>how to make a household budget</a>.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { formatEur, savingsGoal } from '@/lib/calculators';
+  import { bindCalculator, output, readFields } from '@/lib/calc-ui';
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc="goal"]');
+  if (form) {
+    const meter = (key: string, value: number, goal: number) => {
+      const el = form.querySelector<HTMLElement>(`[data-meter="${key}"]`);
+      if (el) el.style.width = `${Math.max(0, Math.min(100, (value / goal) * 100)).toFixed(2)}%`;
+    };
+    bindCalculator(form, () => {
+      const v = readFields(form, [
+        { name: 'goal', label: 'Savings goal', min: 1, max: 100_000_000 },
+        { name: 'current', label: 'Already saved', min: 0, max: 100_000_000, optional: true },
+        { name: 'years', label: 'Time to reach it', min: 0.5, max: 50 },
+        { name: 'rate', label: 'Expected annual return', min: -20, max: 30 },
+      ]);
+      if (!v) return;
+      const r = savingsGoal(v.goal, v.current, v.years, v.rate / 100);
+      const months = Math.round(v.years * 12);
+      output(form, 'monthly', formatEur(r.monthly));
+      output(
+        form,
+        'status',
+        r.onTrack ? 'Your current savings are expected to reach the goal on their own.' : `for ${months} months, at the end of each month`,
+      );
+      output(form, 'grows', formatEur(r.currentGrows));
+      output(form, 'deposits', formatEur(r.totalDeposits));
+      output(form, 'growth', formatEur(r.growth));
+      const total = Math.max(v.goal, r.currentGrows);
+      meter('current', Math.min(v.current, total), total);
+      meter('deposits', r.totalDeposits, total);
+      meter('growth', Math.max(r.onTrack ? r.currentGrows - v.current : r.growth, 0), total);
+      return r.onTrack
+        ? 'Your current savings are expected to reach the goal without new deposits.'
+        : `Save ${formatEur(r.monthly)} a month for ${months} months to reach ${formatEur(v.goal)}.`;
+    });
+  }
+</script>

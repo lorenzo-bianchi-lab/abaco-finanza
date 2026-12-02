@@ -1,6 +1,7 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import { CATEGORIES } from '@/data/categories';
+import { TOOLS, toolPath } from '@/data/tools';
 import { SITE } from '@/site.config';
 import { entryPath, getGuides, getTerms } from '@/lib/content';
 import { authorPath, categoryPath, termPath, url } from '@/lib/url';
@@ -11,6 +12,7 @@ const pages = [
   { label: 'Home', href: '/' },
   { label: 'Financial Dictionary', href: '/dictionary/' },
   { label: 'All Guides', href: '/guides/' },
+  { label: 'Financial Calculators', href: '/tools/' },
   { label: 'Search', href: '/search/' },
   { label: 'About Us', href: '/about/' },
   { label: 'Editorial Guidelines', href: '/editorial-guidelines/' },
@@ -27,7 +29,7 @@ const legal = [
 ];
 ---
 
-<PageLayout title="Site Map" description="Every page on Abaco: topics, guides, dictionary terms and information pages." path="/sitemap/">
+<PageLayout title="Site Map" description="Every page on Abaco: topics, guides, dictionary terms, calculators and information pages." path="/sitemap/">
   <h2>Main Pages</h2>
   <ul>{pages.map((p) => <li><a href={url(p.href)}>{p.label}</a></li>)}</ul>
 
@@ -55,6 +57,9 @@ const legal = [
       );
     })
   }
+
+  <h2>Calculators</h2>
+  <ul>{TOOLS.map((t) => <li><a href={url(toolPath(t.slug))}>{t.name}</a></li>)}</ul>
 
   <h2>Dictionary</h2>
   <ul>{terms.map((t) => <li><a href={url(termPath(t.id))}>{t.data.title}</a></li>)}</ul>

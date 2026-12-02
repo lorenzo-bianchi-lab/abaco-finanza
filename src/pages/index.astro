@@ -4,6 +4,7 @@ import ArticleCard from '@/components/cards/ArticleCard.astro';
 import CategoryIcon from '@/components/ui/CategoryIcon.astro';
 import NewsletterBox from '@/components/ui/NewsletterBox.astro';
 import { CATEGORIES, getCategory } from '@/data/categories';
+import { TOOLS, toolPath } from '@/data/tools';
 import { SITE } from '@/site.config';
 import { entryPath, getAllContent, getGuides, getTerms } from '@/lib/content';
 import { buildDictionary } from '@/lib/dictionary';
@@ -162,6 +163,30 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
           ))
         }
       </div>
+    </section>
+
+    <!-- Calculators -->
+    <section class="block" aria-labelledby="calculators">
+      <div class="section-rule">
+        <h2 id="calculators" class="section-title">Financial Calculators</h2>
+        <a class="link" href={url('/tools/')}>All calculators →</a>
+      </div>
+      <ul class="calc-grid">
+        {
+          TOOLS.map((t) => (
+            <li>
+              <a class="calc-tile" href={url(toolPath(t.slug))}>
+                <span class="calc-tile-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d={t.icon} />
+                  </svg>
+                </span>
+                <span class="calc-tile-name">{t.short}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <!-- Standards -->
@@ -435,6 +460,57 @@ const topicBlocks = CATEGORIES.map((c) => ({ c, items: all.filter((e) => e.data.
   }
   .topic-soon {
     color: var(--color-ink-faint);
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .calc-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .calc-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .calc-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.5rem;
+    color: var(--color-ink);
+    transition: border-color 0.15s;
+  }
+  .calc-tile:hover {
+    border-color: var(--color-brand-700);
+  }
+  .calc-tile:hover .calc-tile-name {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+  }
+  .calc-tile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-brand-50);
+    color: var(--color-brand-800);
+  }
+  .calc-tile-name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.25;
   }
   .standards-grid {
     display: grid;

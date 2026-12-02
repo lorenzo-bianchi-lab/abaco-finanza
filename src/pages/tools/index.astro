@@ -1,0 +1,179 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import { TOOLS, toolPath } from '@/data/tools';
+import { breadcrumbLd } from '@/lib/schema';
+import { url } from '@/lib/url';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Calculators', path: '/tools/' },
+];
+---
+
+<BaseLayout
+  title="Financial Calculators"
+  description="Free financial calculators for compound interest, mortgages, savings goals, inflation, investment returns and emergency funds. Private: nothing is stored."
+  path="/tools/"
+  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
+>
+  <div class="container-wide tools-shell">
+    <Breadcrumb crumbs={crumbs} />
+    <header class="tools-header">
+      <p class="tools-eyebrow">Tools</p>
+      <h1 class="tools-title">Financial Calculators</h1>
+      <p class="tools-lead">
+        Simple calculators to put numbers on everyday money questions, each with the formula behind it and a worked example.
+        They run entirely in your browser: nothing you type is sent, saved or tracked.
+      </p>
+    </header>
+
+    <ul class="tools-grid">
+      {
+        TOOLS.map((t) => (
+          <li class="tool-card">
+            <span class="tool-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={t.icon} />
+              </svg>
+            </span>
+            <h2 class="tool-name">
+              <a href={url(toolPath(t.slug))}>{t.name}</a>
+            </h2>
+            <p class="tool-desc">{t.lead}</p>
+            <p class="tool-go" aria-hidden="true">Open calculator →</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <aside class="tools-note" aria-label="About these calculators">
+      <p>
+        <strong>Estimates, not advice.</strong> Results depend entirely on the assumptions you enter, such as a constant rate of
+        return or inflation, and leave out taxes and costs unless stated. They are educational illustrations, not offers,
+        quotes or recommendations. <a href={url('/disclaimer/')}>Read the full disclaimer</a>.
+      </p>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .tools-shell {
+    padding-top: 1.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .tools-header {
+    max-width: 48rem;
+    margin-top: 1.25rem;
+  }
+  .tools-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .tools-title {
+    margin-top: 0.4rem;
+    font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3rem);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .tools-lead {
+    margin-top: 0.85rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .tools-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 3px solid var(--color-ink);
+  }
+  @media (min-width: 640px) {
+    .tools-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .tools-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .tool-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.4rem 1.25rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.5rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .tool-card:hover,
+  .tool-card:focus-within {
+    border-color: var(--color-brand-700);
+    box-shadow: 0 2px 10px rgb(13 13 13 / 0.08);
+  }
+  .tool-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    background: var(--color-brand-50);
+    color: var(--color-brand-800);
+  }
+  .tool-name {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .tool-name a {
+    color: var(--color-ink);
+  }
+  .tool-name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 0.5rem;
+  }
+  .tool-name a:hover {
+    color: var(--color-brand-700);
+  }
+  .tool-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .tool-go {
+    margin-top: auto;
+    padding-top: 0.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-brand-700);
+  }
+  .tools-note {
+    max-width: 48rem;
+    margin-top: 2.5rem;
+    padding: 1rem 1.15rem;
+    border-radius: 0.5rem;
+    background: var(--color-cream);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  .tools-note strong {
+    color: var(--color-ink);
+  }
+  .tools-note a {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+  }
+</style>

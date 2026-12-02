@@ -1,0 +1,167 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { getTool } from '@/data/tools';
+import { emergencyFund, formatEur } from '@/lib/calculators';
+import { url } from '@/lib/url';
+
+const tool = getTool('emergency-fund-calculator');
+const EXPENSES = [
+  { name: 'housing', label: 'Rent or mortgage', value: 900 },
+  { name: 'utilities', label: 'Utilities and phone', value: 150 },
+  { name: 'food', label: 'Groceries', value: 400 },
+  { name: 'transport', label: 'Transportation', value: 150 },
+  { name: 'health', label: 'Insurance and health', value: 100 },
+  { name: 'debt', label: 'Minimum debt payments', value: 0 },
+  { name: 'other', label: 'Other essentials', value: 100 },
+];
+const d = emergencyFund(EXPENSES.map((e) => e.value), 6, 3000, 300);
+const fmt = (v: number) => v.toLocaleString('en-US');
+const duration = (m: number) => {
+  if (!Number.isFinite(m)) return '—';
+  if (m === 0) return 'Target reached';
+  const y = Math.floor(m / 12);
+  const r = m % 12;
+  return [y ? `${y} year${y > 1 ? 's' : ''}` : '', r ? `${r} month${r > 1 ? 's' : ''}` : ''].filter(Boolean).join(' ');
+};
+---
+
+<ToolLayout tool={tool}>
+  <form class="calc" data-calc="emergency" novalidate aria-labelledby="ef-form-title">
+    <div class="calc-inputs two-col">
+      <p class="calc-heading span-2" id="ef-form-title">Essential Monthly Expenses</p>
+      {
+        EXPENSES.map((e) => (
+          <div class="calc-field">
+            <label for={`ef-${e.name}`}>{e.label}</label>
+            <div class="calc-input">
+              <span class="calc-affix" aria-hidden="true">€</span>
+              <input id={`ef-${e.name}`} name={e.name} type="text" inputmode="decimal" autocomplete="off" value={fmt(e.value)} />
+            </div>
+          </div>
+        ))
+      }
+      <p class="calc-heading span-2">Your Cushion</p>
+      <div class="calc-field">
+        <label for="ef-months">Months to cover</label>
+        <div class="calc-input">
+          <select id="ef-months" name="months">
+            <option value="3">3 months</option>
+            <option value="6" selected>6 months</option>
+            <option value="9">9 months</option>
+            <option value="12">12 months</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="ef-current">Already set aside</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="ef-current" name="current" type="text" inputmode="decimal" autocomplete="off" value="3,000" />
+        </div>
+      </div>
+      <div class="calc-field span-2">
+        <label for="ef-saving">Monthly amount you can add (optional)</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="ef-saving" name="saving" type="text" inputmode="decimal" autocomplete="off" value="300" />
+        </div>
+      </div>
+      <div class="calc-actions span-2">
+        <button type="reset" class="calc-reset">Reset to example</button>
+      </div>
+    </div>
+
+    <div class="calc-results" data-calc-results>
+      <p class="calc-error" data-calc-error role="alert" hidden></p>
+      <p class="result-label">Emergency fund target</p>
+      <p class="result-main" data-out="target">{formatEur(d.target, 0)}</p>
+      <p class="result-sub"><span data-out="months">6</span> months of essential expenses</p>
+      <dl class="result-list">
+        <div><dt>Essential expenses per month</dt><dd data-out="monthly">{formatEur(d.monthlyEssentials, 0)}</dd></div>
+        <div><dt>Still to set aside</dt><dd data-out="gap">{formatEur(d.gap, 0)}</dd></div>
+        <div><dt>Time to reach the target</dt><dd data-out="time">{duration(d.monthsToTarget)}</dd></div>
+      </dl>
+      <div class="calc-meter">
+        <p class="result-label">Progress: <span data-out="progress">{Math.round((3000 / d.target) * 100)}%</span></p>
+        <div class="meter-track" aria-hidden="true">
+          <span class="meter-fill" data-meter style={`width:${((3000 / d.target) * 100).toFixed(2)}%;background:#333e8b`}></span>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-calc-live></p>
+    </div>
+  </form>
+
+  <Fragment slot="about">
+    <h2>How This Calculator Works</h2>
+    <p>
+      An <a href={url('/terms/emergency-fund/')}>emergency fund</a> is money kept aside for unexpected events, such as losing a
+      job, a medical bill or an urgent repair. The calculator sizes it from <strong>essential</strong> spending only, the costs
+      that would continue in a crisis, and multiplies the monthly total by the number of months you want to cover. It then
+      compares the target with what you have already set aside and, if you enter a monthly amount, estimates how long it
+      would take to close the gap.
+    </p>
+    <p>
+      There is no official rule for how many months to cover. A larger cushion can make sense for people with irregular
+      income, a single income supporting a household, or dependents; a smaller one may suffice where income is very stable.
+    </p>
+
+    <h2>Example</h2>
+    <p>
+      A household spends €900 on rent, €150 on utilities, €400 on groceries, €150 on transportation, €100 on insurance and
+      health and €100 on other essentials: €1,800 a month. Covering six months requires €10,800. With €3,000 already saved, the
+      gap is €7,800; setting aside €300 a month closes it in 26 months, or 2 years and 2 months.
+    </p>
+
+    <h2>Assumptions and Limits</h2>
+    <ul>
+      <li><strong>Today’s prices.</strong> The target does not grow with inflation; review it once a year.</li>
+      <li><strong>No interest.</strong> The time estimate ignores interest earned on the fund, which would shorten it slightly.</li>
+      <li><strong>Where to keep it.</strong> An emergency fund needs to be available quickly and without large swings in value, which usually means a bank account or similar instrument rather than investments that can fall in price. See <a href={url('/terms/current-account/')}>current account</a>.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { emergencyFund, formatEur } from '@/lib/calculators';
+  import { bindCalculator, output, readFields } from '@/lib/calc-ui';
+
+  const NAMES = [
+    ['housing', 'Rent or mortgage'],
+    ['utilities', 'Utilities and phone'],
+    ['food', 'Groceries'],
+    ['transport', 'Transportation'],
+    ['health', 'Insurance and health'],
+    ['debt', 'Minimum debt payments'],
+    ['other', 'Other essentials'],
+  ];
+  const duration = (m: number) => {
+    if (!Number.isFinite(m)) return '—';
+    if (m === 0) return 'Target reached';
+    const y = Math.floor(m / 12);
+    const r = m % 12;
+    return [y ? `${y} year${y > 1 ? 's' : ''}` : '', r ? `${r} month${r > 1 ? 's' : ''}` : ''].filter(Boolean).join(' ');
+  };
+  const form = document.querySelector<HTMLFormElement>('[data-calc="emergency"]');
+  if (form) {
+    bindCalculator(form, () => {
+      const v = readFields(form, [
+        ...NAMES.map(([name, label]) => ({ name, label, min: 0, max: 10_000_000, optional: true })),
+        { name: 'months', label: 'Months to cover', min: 1, max: 24 },
+        { name: 'current', label: 'Already set aside', min: 0, max: 100_000_000, optional: true },
+        { name: 'saving', label: 'Monthly amount you can add', min: 0, max: 10_000_000, optional: true },
+      ]);
+      if (!v) return;
+      const r = emergencyFund(NAMES.map(([n]) => v[n]), v.months, v.current, v.saving);
+      output(form, 'target', formatEur(r.target, 0));
+      output(form, 'months', String(v.months));
+      output(form, 'monthly', formatEur(r.monthlyEssentials, 0));
+      output(form, 'gap', formatEur(r.gap, 0));
+      output(form, 'time', duration(r.monthsToTarget));
+      const pct = r.target > 0 ? Math.min(100, (v.current / r.target) * 100) : 0;
+      output(form, 'progress', `${Math.round(pct)}%`);
+      const bar = form.querySelector<HTMLElement>('[data-meter]');
+      if (bar) bar.style.width = `${pct.toFixed(2)}%`;
+      return `Target ${formatEur(r.target, 0)}; still to set aside ${formatEur(r.gap, 0)}.`;
+    });
+  }
+</script>

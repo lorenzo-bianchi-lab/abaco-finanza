@@ -1,0 +1,183 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import Formula from '@/components/article/Formula.astro';
+import { getTool } from '@/data/tools';
+import { formatEur, formatPct, mortgage } from '@/lib/calculators';
+import { url } from '@/lib/url';
+
+const tool = getTool('mortgage-calculator');
+const d = mortgage(250000, 50000, 0.03, 25);
+---
+
+<ToolLayout tool={tool}>
+  <form class="calc" data-calc="mortgage" novalidate aria-labelledby="mc-form-title">
+    <div class="calc-inputs two-col">
+      <p class="calc-heading span-2" id="mc-form-title">Your Inputs</p>
+      <div class="calc-field">
+        <label for="mc-price">Property price</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="mc-price" name="price" type="text" inputmode="decimal" autocomplete="off" value="250,000" />
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="mc-down">Down payment</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="mc-down" name="down" type="text" inputmode="decimal" autocomplete="off" value="50,000" aria-describedby="mc-down-hint" />
+        </div>
+        <p class="calc-hint" id="mc-down-hint">Your own money; the rest is borrowed.</p>
+      </div>
+      <div class="calc-field">
+        <label for="mc-rate">Interest rate</label>
+        <div class="calc-input">
+          <input id="mc-rate" name="rate" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="mc-rate-hint" />
+          <span class="calc-affix" aria-hidden="true">%</span>
+        </div>
+        <p class="calc-hint" id="mc-rate-hint">Nominal annual rate, fixed for the whole term.</p>
+      </div>
+      <div class="calc-field">
+        <label for="mc-years">Loan term</label>
+        <div class="calc-input">
+          <input id="mc-years" name="years" type="text" inputmode="numeric" autocomplete="off" value="25" aria-describedby="mc-years-hint" />
+          <span class="calc-affix" aria-hidden="true">years</span>
+        </div>
+        <p class="calc-hint" id="mc-years-hint">From 1 to 40.</p>
+      </div>
+      <div class="calc-actions span-2">
+        <button type="reset" class="calc-reset">Reset to example</button>
+      </div>
+    </div>
+
+    <div class="calc-results" data-calc-results>
+      <p class="calc-error" data-calc-error role="alert" hidden></p>
+      <p class="result-label">Monthly payment</p>
+      <p class="result-main" data-out="payment">{formatEur(d.payment)}</p>
+      <p class="result-sub">for <span data-out="months">300</span> months</p>
+      <dl class="result-list">
+        <div><dt>Loan amount</dt><dd data-out="loan">{formatEur(d.loan)}</dd></div>
+        <div><dt>Loan-to-value (LTV)</dt><dd data-out="ltv">{formatPct(d.loanToValue, 1)}</dd></div>
+        <div><dt>Total interest</dt><dd data-out="interest">{formatEur(d.totalInterest)}</dd></div>
+        <div><dt>Total of payments</dt><dd data-out="total">{formatEur(d.totalPaid)}</dd></div>
+      </dl>
+      <p class="calc-note">Excludes fees, insurance, taxes and other costs included in the APRC. Not an offer or a quote.</p>
+      <p class="sr-only" aria-live="polite" data-calc-live></p>
+    </div>
+  </form>
+
+  <figure class="calc-figure" aria-labelledby="mc-chart-title">
+    <figcaption id="mc-chart-title">Where Your Payments Go Each Year</figcaption>
+    <div class="calc-legend" data-legend></div>
+    <div data-chart></div>
+    <details class="calc-table">
+      <summary>Show the amortization schedule by year</summary>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Amortization schedule by year">
+        <table>
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Principal paid</th><th scope="col">Interest paid</th><th scope="col">Remaining balance</th></tr>
+          </thead>
+          <tbody data-rows>
+            {
+              d.schedule.map((r) => (
+                <tr>
+                  <th scope="row">{r.year}</th>
+                  <td>{formatEur(r.principalPaid, 0)}</td>
+                  <td>{formatEur(r.interestPaid, 0)}</td>
+                  <td>{formatEur(r.balance, 0)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <Fragment slot="about">
+    <h2>How This Calculator Works</h2>
+    <p>
+      The calculator assumes the most common repayment plan for European <a href={url('/terms/mortgage/')}>mortgages</a>: a
+      constant monthly installment, often called French amortization. Every month, interest is charged on the balance still
+      owed, and the rest of the installment repays principal. As the balance shrinks, the interest portion falls and the
+      principal portion grows, while the installment stays the same.
+    </p>
+    <Formula
+      tex={String.raw`M = L \cdot \frac{i}{1-(1+i)^{-n}}, \qquad i = \frac{r}{12}`}
+      caption="Monthly installment of a fixed-rate loan"
+      label="The monthly payment equals the loan times the monthly rate, divided by one minus one plus the monthly rate raised to minus the number of payments"
+    >
+      <ul>
+        <li><strong>L</strong>: loan amount (property price minus down payment)</li>
+        <li><strong>r</strong>: nominal annual interest rate; <strong>i</strong>: monthly rate</li>
+        <li><strong>n</strong>: number of monthly payments (years × 12)</li>
+      </ul>
+    </Formula>
+
+    <h2>Example</h2>
+    <p>
+      A buyer pays €250,000 for a home and puts down €50,000, so the loan is €200,000 and the loan-to-value ratio (LTV), the
+      share of the price that is borrowed, is 80%. At a fixed 3% over 25 years, the installment is €948.42 a month. Over 300
+      payments the buyer repays €284,526.79, of which €84,526.79 is interest. In the first month, €500 of the payment is interest
+      (€200,000 × 3% ÷ 12) and only €448.42 reduces the debt.
+    </p>
+
+    <h2>Assumptions and Limits</h2>
+    <ul>
+      <li><strong>Fixed rate.</strong> With a variable rate, the installment changes when the reference rate moves. See <a href={url('/personal-finance/fixed-vs-variable-mortgage/')}>fixed-rate vs. variable-rate mortgages</a>.</li>
+      <li><strong>Interest only.</strong> Arrangement fees, valuation, insurance, notary costs and taxes are not included. The <a href={url('/terms/apr/')}>annual percentage rate</a> of charge (APRC) shown in a lender’s offer includes many of these costs and is the better figure for comparing offers.</li>
+      <li><strong>No early repayment.</strong> Paying off part of the loan early lowers the interest due; the effect depends on the contract.</li>
+      <li><strong>Rounding.</strong> Lenders round each installment and may use slightly different day-count conventions.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { formatEur, formatPct, mortgage } from '@/lib/calculators';
+  import { bindCalculator, fillTable, legend, output, readFields, stackedBars, type Series } from '@/lib/calc-ui';
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc="mortgage"]');
+  const chart = document.querySelector<HTMLElement>('[data-chart]');
+  const legendBox = document.querySelector<HTMLElement>('[data-legend]');
+  const rows = document.querySelector<HTMLElement>('[data-rows]');
+  const errorBox = form?.querySelector<HTMLElement>('[data-calc-error]');
+
+  if (form) {
+    bindCalculator(form, () => {
+      const v = readFields(form, [
+        { name: 'price', label: 'Property price', min: 1, max: 100_000_000 },
+        { name: 'down', label: 'Down payment', min: 0, max: 100_000_000, optional: true },
+        { name: 'rate', label: 'Interest rate', min: 0, max: 30 },
+        { name: 'years', label: 'Loan term', min: 1, max: 40 },
+      ]);
+      if (!v) return;
+      if (v.down >= v.price) {
+        if (errorBox) {
+          errorBox.hidden = false;
+          errorBox.textContent = 'The down payment covers the whole price: there is nothing to borrow.';
+        }
+        form.querySelector('[data-calc-results]')?.classList.add('is-stale');
+        return;
+      }
+      const years = Math.round(v.years);
+      const r = mortgage(v.price, v.down, v.rate / 100, years);
+      output(form, 'payment', formatEur(r.payment));
+      output(form, 'months', String(years * 12));
+      output(form, 'loan', formatEur(r.loan));
+      output(form, 'ltv', formatPct(r.loanToValue, 1));
+      output(form, 'interest', formatEur(r.totalInterest));
+      output(form, 'total', formatEur(r.totalPaid));
+
+      const series: Series[] = [
+        { label: 'Principal', values: r.schedule.map((x) => x.principalPaid), color: '#333e8b' },
+        { label: 'Interest', values: r.schedule.map((x) => x.interestPaid), color: '#b8401f' },
+      ];
+      if (chart) chart.innerHTML = stackedBars(r.schedule.map((x) => String(x.year)), series);
+      if (legendBox) legendBox.innerHTML = legend(series);
+      fillTable(
+        rows,
+        r.schedule.map((x) => [String(x.year), formatEur(x.principalPaid, 0), formatEur(x.interestPaid, 0), formatEur(x.balance, 0)]),
+      );
+      return `Monthly payment ${formatEur(r.payment)} for ${years * 12} months; total interest ${formatEur(r.totalInterest)}.`;
+    });
+  }
+</script>

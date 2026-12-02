@@ -1,0 +1,185 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import Formula from '@/components/article/Formula.astro';
+import { getTool } from '@/data/tools';
+import { compoundInterest, formatEur, formatPct } from '@/lib/calculators';
+import { url } from '@/lib/url';
+
+const tool = getTool('compound-interest-calculator');
+// Default example, rendered at build time so the page is useful without JavaScript.
+const d = compoundInterest({ initial: 10000, monthly: 200, annualRate: 0.05, years: 20, periodsPerYear: 12 });
+---
+
+<ToolLayout tool={tool}>
+  <form class="calc" data-calc="compound" novalidate aria-labelledby="ci-form-title">
+    <div class="calc-inputs two-col">
+      <p class="calc-heading span-2" id="ci-form-title">Your Inputs</p>
+      <div class="calc-field">
+        <label for="ci-initial">Initial deposit</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="ci-initial" name="initial" type="text" inputmode="decimal" autocomplete="off" value="10,000" aria-describedby="ci-initial-hint" />
+        </div>
+        <p class="calc-hint" id="ci-initial-hint">Amount invested at the start.</p>
+      </div>
+      <div class="calc-field">
+        <label for="ci-monthly">Monthly contribution</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="ci-monthly" name="monthly" type="text" inputmode="decimal" autocomplete="off" value="200" aria-describedby="ci-monthly-hint" />
+        </div>
+        <p class="calc-hint" id="ci-monthly-hint">Added at the end of each month. Enter 0 for none.</p>
+      </div>
+      <div class="calc-field">
+        <label for="ci-rate">Annual interest rate</label>
+        <div class="calc-input">
+          <input id="ci-rate" name="rate" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="ci-rate-hint" />
+          <span class="calc-affix" aria-hidden="true">%</span>
+        </div>
+        <p class="calc-hint" id="ci-rate-hint">Nominal yearly rate, assumed constant.</p>
+      </div>
+      <div class="calc-field">
+        <label for="ci-years">Number of years</label>
+        <div class="calc-input">
+          <input id="ci-years" name="years" type="text" inputmode="numeric" autocomplete="off" value="20" aria-describedby="ci-years-hint" />
+          <span class="calc-affix" aria-hidden="true">years</span>
+        </div>
+        <p class="calc-hint" id="ci-years-hint">From 1 to 60.</p>
+      </div>
+      <div class="calc-field span-2">
+        <label for="ci-freq">Compounding frequency</label>
+        <div class="calc-input">
+          <select id="ci-freq" name="freq">
+            <option value="1">Yearly</option>
+            <option value="4">Quarterly</option>
+            <option value="12" selected>Monthly</option>
+            <option value="365">Daily</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-actions span-2">
+        <button type="reset" class="calc-reset">Reset to example</button>
+      </div>
+    </div>
+
+    <div class="calc-results" data-calc-results>
+      <p class="calc-error" data-calc-error role="alert" hidden></p>
+      <p class="result-label">Future value</p>
+      <p class="result-main" data-out="fv">{formatEur(d.futureValue)}</p>
+      <p class="result-sub">after <span data-out="years">20</span> years</p>
+      <dl class="result-list">
+        <div><dt>Total contributions</dt><dd data-out="contrib">{formatEur(d.totalContributed)}</dd></div>
+        <div><dt>Interest earned</dt><dd data-out="growth">{formatEur(d.totalGrowth)}</dd></div>
+        <div><dt>Effective annual rate</dt><dd data-out="ear">{formatPct(d.effectiveRate)}</dd></div>
+      </dl>
+      <p class="calc-note">Hypothetical projection with a constant rate, before taxes, fees and inflation. Not a forecast.</p>
+      <p class="sr-only" aria-live="polite" data-calc-live></p>
+    </div>
+  </form>
+
+  <figure class="calc-figure" aria-labelledby="ci-chart-title">
+    <figcaption id="ci-chart-title">Balance by Year</figcaption>
+    <div class="calc-legend" data-legend></div>
+    <div data-chart></div>
+    <details class="calc-table">
+      <summary>Show the year-by-year table</summary>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Year-by-year balance">
+        <table>
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Contributions</th><th scope="col">Interest</th><th scope="col">Balance</th></tr>
+          </thead>
+          <tbody data-rows>
+            {
+              d.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.year}</th>
+                  <td>{formatEur(r.contributed, 0)}</td>
+                  <td>{formatEur(r.growth, 0)}</td>
+                  <td>{formatEur(r.balance, 0)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <Fragment slot="about">
+    <h2>How This Calculator Works</h2>
+    <p>
+      <a href={url('/terms/compound-interest/')}>Compound interest</a> means that interest, once credited, starts earning interest
+      of its own. The calculator applies this month by month: each month the balance grows at the monthly rate equivalent to the
+      annual rate and compounding frequency you chose, and then your contribution is added.
+    </p>
+    <Formula
+      tex={String.raw`FV = P\,(1+i)^{n} + C\,\frac{(1+i)^{n}-1}{i}, \qquad i = \left(1+\frac{r}{m}\right)^{m/12} - 1`}
+      caption="Future value with monthly contributions"
+      label="Future value equals the initial deposit grown for n months, plus the monthly contributions grown at the same monthly rate"
+    >
+      <ul>
+        <li><strong>P</strong>: initial deposit; <strong>C</strong>: monthly contribution, paid at the end of each month</li>
+        <li><strong>r</strong>: nominal annual rate; <strong>m</strong>: compounding periods per year (1, 4, 12 or 365)</li>
+        <li><strong>i</strong>: equivalent monthly rate; <strong>n</strong>: number of months (years × 12)</li>
+      </ul>
+    </Formula>
+
+    <h2>Example</h2>
+    <p>
+      With the default inputs, €10,000 invested at 5% compounded monthly, plus €200 at the end of every month for 20 years, grows to
+      about €109,333.14. Of that amount, €58,000 is money paid in and €51,333.14 is interest. At this rate the
+      <strong>effective annual rate</strong>, the yearly growth once compounding is taken into account, is 5.12%; with daily
+      compounding it would be 5.13%.
+    </p>
+
+    <h2>Assumptions and Limits</h2>
+    <ul>
+      <li><strong>Constant rate.</strong> Real investments do not earn a fixed return: stock and bond prices go up and down, and past returns do not guarantee future results.</li>
+      <li><strong>No taxes or fees.</strong> Taxes on interest and gains, account fees and fund costs all reduce the final amount, and their effect compounds too.</li>
+      <li><strong>Nominal euros.</strong> Results are not adjusted for inflation. To see what a future amount is worth in today’s money, use the <a href={url('/tools/inflation-calculator/')}>inflation calculator</a>.</li>
+      <li><strong>Rounding.</strong> Banks may credit interest on specific dates and round each payment, so their figures can differ slightly.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { compoundInterest, formatEur, formatPct } from '@/lib/calculators';
+  import { bindCalculator, fillTable, legend, output, readFields, stackedBars, type Series } from '@/lib/calc-ui';
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc="compound"]');
+  const chart = document.querySelector<HTMLElement>('[data-chart]');
+  const legendBox = document.querySelector<HTMLElement>('[data-legend]');
+  const rows = document.querySelector<HTMLElement>('[data-rows]');
+
+  if (form) {
+    bindCalculator(form, () => {
+      const v = readFields(form, [
+        { name: 'initial', label: 'Initial deposit', min: 0, max: 100_000_000 },
+        { name: 'monthly', label: 'Monthly contribution', min: 0, max: 10_000_000, optional: true },
+        { name: 'rate', label: 'Annual interest rate', min: -50, max: 100 },
+        { name: 'years', label: 'Number of years', min: 1, max: 60 },
+        { name: 'freq', label: 'Compounding frequency', min: 1, max: 365 },
+      ]);
+      if (!v) return;
+      const years = Math.round(v.years);
+      const r = compoundInterest({ initial: v.initial, monthly: v.monthly, annualRate: v.rate / 100, years, periodsPerYear: v.freq });
+      output(form, 'fv', formatEur(r.futureValue));
+      output(form, 'years', String(years));
+      output(form, 'contrib', formatEur(r.totalContributed));
+      output(form, 'growth', formatEur(r.totalGrowth));
+      output(form, 'ear', formatPct(r.effectiveRate));
+
+      const series: Series[] = [
+        { label: 'Contributions', values: r.rows.map((x) => x.contributed), color: '#333e8b' },
+        { label: 'Interest', values: r.rows.map((x) => x.growth), color: '#b8401f' },
+      ];
+      if (chart) chart.innerHTML = stackedBars(r.rows.map((x) => String(x.year)), series);
+      if (legendBox) legendBox.innerHTML = legend(series);
+      fillTable(
+        rows,
+        r.rows.map((x) => [String(x.year), formatEur(x.contributed, 0), formatEur(x.growth, 0), formatEur(x.balance, 0)]),
+      );
+      return `Future value after ${years} years: ${formatEur(r.futureValue)}, of which ${formatEur(r.totalGrowth)} is interest.`;
+    });
+  }
+</script>

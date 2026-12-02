@@ -1,0 +1,131 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import Formula from '@/components/article/Formula.astro';
+import { getTool } from '@/data/tools';
+import { formatEur, formatPct, inflation } from '@/lib/calculators';
+import { url } from '@/lib/url';
+
+const tool = getTool('inflation-calculator');
+const d = inflation(1000, 0.02, 10, 0.03);
+---
+
+<ToolLayout tool={tool}>
+  <form class="calc" data-calc="inflation" novalidate aria-labelledby="in-form-title">
+    <div class="calc-inputs two-col">
+      <p class="calc-heading span-2" id="in-form-title">Your Inputs</p>
+      <div class="calc-field">
+        <label for="in-amount">Amount today</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="in-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="1,000" />
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="in-rate">Average annual inflation</label>
+        <div class="calc-input">
+          <input id="in-rate" name="rate" type="text" inputmode="decimal" autocomplete="off" value="2" aria-describedby="in-rate-hint" />
+          <span class="calc-affix" aria-hidden="true">%</span>
+        </div>
+        <p class="calc-hint" id="in-rate-hint">Your assumption, not official data.</p>
+      </div>
+      <div class="calc-field">
+        <label for="in-years">Number of years</label>
+        <div class="calc-input">
+          <input id="in-years" name="years" type="text" inputmode="decimal" autocomplete="off" value="10" />
+          <span class="calc-affix" aria-hidden="true">years</span>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="in-return">Return on savings (optional)</label>
+        <div class="calc-input">
+          <input id="in-return" name="ret" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="in-return-hint" />
+          <span class="calc-affix" aria-hidden="true">%</span>
+        </div>
+        <p class="calc-hint" id="in-return-hint">Nominal yearly interest or return; 0 for cash.</p>
+      </div>
+      <div class="calc-actions span-2">
+        <button type="reset" class="calc-reset">Reset to example</button>
+      </div>
+    </div>
+
+    <div class="calc-results" data-calc-results>
+      <p class="calc-error" data-calc-error role="alert" hidden></p>
+      <p class="result-label">Future cost of the same purchases</p>
+      <p class="result-main" data-out="future">{formatEur(d.futureCost)}</p>
+      <p class="result-sub">in <span data-out="years">10</span> years</p>
+      <dl class="result-list">
+        <div><dt>Today’s value of the same amount then</dt><dd data-out="real">{formatEur(d.realValue)}</dd></div>
+        <div><dt>Purchasing power lost</dt><dd data-out="loss">{formatPct(d.purchasingPowerLoss)}</dd></div>
+        <div><dt>Real annual return on savings</dt><dd data-out="realret">{formatPct(d.realReturn)}</dd></div>
+        <div><dt>Savings, in today’s money</dt><dd data-out="savings">{formatEur(d.savingsRealValue)}</dd></div>
+      </dl>
+      <p class="calc-note">Assumes the same inflation rate every year. Actual inflation varies from year to year and across households.</p>
+      <p class="sr-only" aria-live="polite" data-calc-live></p>
+    </div>
+  </form>
+
+  <Fragment slot="about">
+    <h2>How This Calculator Works</h2>
+    <p>
+      <a href={url('/terms/inflation/')}>Inflation</a> is the general rise in prices over time. If prices rise at a steady
+      annual rate, a basket of goods and services that costs a given amount today will cost more each year, compounding just
+      like interest. Turned around, the same number of euros buys less: its purchasing power falls.
+    </p>
+    <Formula
+      tex={String.raw`\text{Future cost} = A\,(1+\pi)^{t}, \qquad \text{Real value} = \frac{A}{(1+\pi)^{t}}, \qquad r_{\text{real}} = \frac{1+r}{1+\pi} - 1`}
+      caption="Inflation, purchasing power and real return"
+      label="Future cost equals the amount times one plus inflation to the t; real value equals the amount divided by the same factor; the real return equals one plus the nominal return divided by one plus inflation, minus one"
+    >
+      <ul>
+        <li><strong>A</strong>: amount today; <strong>π</strong>: average annual inflation; <strong>t</strong>: number of years</li>
+        <li><strong>r</strong>: nominal annual return on savings; <strong>r real</strong>: return after inflation</li>
+      </ul>
+    </Formula>
+
+    <h2>Example</h2>
+    <p>
+      With inflation at 2% a year, purchases that cost €1,000 today would cost about €1,218.99 in ten years. Put the other way,
+      €1,000 received in ten years would buy only what €820.35 buys today, a loss of 17.97% of purchasing power. If the €1,000 is
+      saved at 3% a year instead, the real return is only about 0.98% a year, and the balance after ten years is worth about
+      €1,102.48 in today’s money.
+    </p>
+    <p>
+      For reference, the European Central Bank aims for inflation of 2% over the medium term: see
+      <a href={url('/economy/ecb-monetary-policy/')}>how ECB monetary policy works</a>. Past inflation has often been very
+      different from that target, so it is worth testing several rates.
+    </p>
+
+    <h2>Assumptions and Limits</h2>
+    <ul>
+      <li><strong>One average rate.</strong> The calculator applies the same rate every year. It does not use historical price indexes.</li>
+      <li><strong>Your basket may differ.</strong> Official indexes measure an average basket; rent, energy or food may weigh more or less in your own spending.</li>
+      <li><strong>Before taxes.</strong> Taxes on interest lower the real return further.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { formatEur, formatPct, inflation } from '@/lib/calculators';
+  import { bindCalculator, output, readFields } from '@/lib/calc-ui';
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc="inflation"]');
+  if (form) {
+    bindCalculator(form, () => {
+      const v = readFields(form, [
+        { name: 'amount', label: 'Amount today', min: 0, max: 1_000_000_000 },
+        { name: 'rate', label: 'Average annual inflation', min: -10, max: 100 },
+        { name: 'years', label: 'Number of years', min: 0, max: 100 },
+        { name: 'ret', label: 'Return on savings', min: -50, max: 100, optional: true },
+      ]);
+      if (!v) return;
+      const r = inflation(v.amount, v.rate / 100, v.years, v.ret / 100);
+      output(form, 'future', formatEur(r.futureCost));
+      output(form, 'years', String(v.years));
+      output(form, 'real', formatEur(r.realValue));
+      output(form, 'loss', formatPct(r.purchasingPowerLoss));
+      output(form, 'realret', formatPct(r.realReturn));
+      output(form, 'savings', formatEur(r.savingsRealValue));
+      return `In ${v.years} years the same purchases would cost ${formatEur(r.futureCost)}; purchasing power lost ${formatPct(r.purchasingPowerLoss)}.`;
+    });
+  }
+</script>

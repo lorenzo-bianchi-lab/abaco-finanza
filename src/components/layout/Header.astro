@@ -97,6 +97,9 @@ const isActive = (p: string) => current.startsWith(url(p));
       <li class="topic-item">
         <a class="topic-link" href={url('/guides/')} aria-current={isActive('/guides/') ? 'page' : undefined}>Guides</a>
       </li>
+      <li class="topic-item">
+        <a class="topic-link" href={url('/tools/')} aria-current={isActive('/tools/') ? 'page' : undefined}>Calculators</a>
+      </li>
     </ul>
   </nav>
 
@@ -138,6 +141,7 @@ const isActive = (p: string) => current.startsWith(url(p));
         <ul class="mobile-links">
           <li><a href={url('/dictionary/')}>Financial Dictionary</a></li>
           <li><a href={url('/guides/')}>All Guides</a></li>
+          <li><a href={url('/tools/')}>Financial Calculators</a></li>
           <li><a href={url('/about/')}>About Abaco</a></li>
           <li><a href={url('/editorial-guidelines/')}>Editorial Guidelines</a></li>
           <li><a href={url('/newsletter/')}>Newsletters</a></li>

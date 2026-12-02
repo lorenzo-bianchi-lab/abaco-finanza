@@ -1,0 +1,130 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import Formula from '@/components/article/Formula.astro';
+import { getTool } from '@/data/tools';
+import { formatEur, formatPct, investmentReturn } from '@/lib/calculators';
+import { url } from '@/lib/url';
+
+const tool = getTool('investment-return-calculator');
+const d = investmentReturn(10000, 16000, 5);
+const yrs = (v: number) => (Number.isFinite(v) ? `${v.toFixed(1)} years` : '—');
+---
+
+<ToolLayout tool={tool}>
+  <form class="calc" data-calc="return" novalidate aria-labelledby="ir-form-title">
+    <div class="calc-inputs two-col">
+      <p class="calc-heading span-2" id="ir-form-title">Your Inputs</p>
+      <div class="calc-field">
+        <label for="ir-start">Starting value</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="ir-start" name="start" type="text" inputmode="decimal" autocomplete="off" value="10,000" />
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="ir-end">Ending value</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="ir-end" name="end" type="text" inputmode="decimal" autocomplete="off" value="16,000" />
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="ir-years">Holding period</label>
+        <div class="calc-input">
+          <input id="ir-years" name="years" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="ir-years-hint" />
+          <span class="calc-affix" aria-hidden="true">years</span>
+        </div>
+        <p class="calc-hint" id="ir-years-hint">Decimals allowed (2.5 = 30 months).</p>
+      </div>
+      <div class="calc-field">
+        <label for="ir-income">Income received (optional)</label>
+        <div class="calc-input">
+          <span class="calc-affix" aria-hidden="true">€</span>
+          <input id="ir-income" name="income" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="ir-income-hint" />
+        </div>
+        <p class="calc-hint" id="ir-income-hint">Dividends or interest paid out and not reinvested.</p>
+      </div>
+      <div class="calc-actions span-2">
+        <button type="reset" class="calc-reset">Reset to example</button>
+      </div>
+    </div>
+
+    <div class="calc-results" data-calc-results>
+      <p class="calc-error" data-calc-error role="alert" hidden></p>
+      <p class="result-label">Annualized return (CAGR)</p>
+      <p class="result-main" data-out="cagr">{formatPct(d.cagr)}</p>
+      <p class="result-sub">per year over <span data-out="years">5</span> years</p>
+      <dl class="result-list">
+        <div><dt>Total return</dt><dd data-out="total">{formatPct(d.totalReturn)}</dd></div>
+        <div><dt>Gain or loss</dt><dd data-out="gain">{formatEur(d.gain)}</dd></div>
+        <div><dt>Doubling time, rule of 72</dt><dd data-out="r72">{yrs(d.doublingRule72)}</dd></div>
+        <div><dt>Doubling time, exact</dt><dd data-out="exact">{yrs(d.doublingExact)}</dd></div>
+      </dl>
+      <p class="calc-note">Describes the past period you enter. It does not predict future returns.</p>
+      <p class="sr-only" aria-live="polite" data-calc-live></p>
+    </div>
+  </form>
+
+  <Fragment slot="about">
+    <h2>How This Calculator Works</h2>
+    <p>
+      The <strong>total return</strong> compares what you ended up with, including any income paid out, to what you started
+      with. Because a 60% gain over five years and a 60% gain over two years are very different results, the calculator also
+      reports the <strong>compound annual growth rate</strong> (CAGR): the constant yearly rate that would turn the starting
+      value into the ending value over the same period. See <a href={url('/terms/rate-of-return/')}>rate of return</a> for more
+      on the different ways returns are measured.
+    </p>
+    <Formula
+      tex={String.raw`R = \frac{V_{\text{end}} + D - V_{\text{start}}}{V_{\text{start}}}, \qquad \text{CAGR} = (1+R)^{1/t} - 1`}
+      caption="Total return and compound annual growth rate"
+      label="Total return equals ending value plus income minus starting value, divided by starting value; CAGR equals one plus total return raised to one over t, minus one"
+    >
+      <ul>
+        <li><strong>V start, V end</strong>: starting and ending values; <strong>D</strong>: income received and not reinvested</li>
+        <li><strong>t</strong>: holding period in years</li>
+      </ul>
+    </Formula>
+
+    <h2>Example</h2>
+    <p>
+      An investment bought for €10,000 is worth €16,000 five years later. The total return is 60%, but the annualized return is
+      9.86% a year, because each year’s growth builds on the previous one. If the investment had also paid out €1,000 of
+      dividends along the way, the CAGR would rise to 11.20%. At 9.86% a year, money doubles in about 7.4 years; the
+      <a href={url('/terms/compound-interest/')}>rule of 72</a> (72 divided by the rate) gives a quick estimate of 7.3 years.
+    </p>
+
+    <h2>Assumptions and Limits</h2>
+    <ul>
+      <li><strong>Lump sum only.</strong> CAGR assumes a single investment with no deposits or withdrawals in between. With regular contributions, a money-weighted measure such as the internal rate of return is more appropriate.</li>
+      <li><strong>Smooths the path.</strong> A steady CAGR hides the ups and downs along the way: two investments with the same CAGR can have very different risk.</li>
+      <li><strong>Before costs and taxes</strong> unless the values you enter are already net of them, and not adjusted for inflation.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { formatEur, formatPct, investmentReturn } from '@/lib/calculators';
+  import { bindCalculator, output, readFields } from '@/lib/calc-ui';
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc="return"]');
+  const yrs = (v: number) => (Number.isFinite(v) ? `${v.toFixed(1)} years` : '—');
+  if (form) {
+    bindCalculator(form, () => {
+      const v = readFields(form, [
+        { name: 'start', label: 'Starting value', min: 0.01, max: 1_000_000_000 },
+        { name: 'end', label: 'Ending value', min: 0, max: 1_000_000_000 },
+        { name: 'years', label: 'Holding period', min: 0.1, max: 100 },
+        { name: 'income', label: 'Income received', min: 0, max: 1_000_000_000, optional: true },
+      ]);
+      if (!v) return;
+      const r = investmentReturn(v.start, v.end, v.years, v.income);
+      output(form, 'cagr', formatPct(r.cagr));
+      output(form, 'years', String(v.years));
+      output(form, 'total', formatPct(r.totalReturn));
+      output(form, 'gain', formatEur(r.gain));
+      output(form, 'r72', yrs(r.doublingRule72));
+      output(form, 'exact', yrs(r.doublingExact));
+      return `Annualized return ${formatPct(r.cagr)} a year; total return ${formatPct(r.totalReturn)}.`;
+    });
+  }
+</script>
