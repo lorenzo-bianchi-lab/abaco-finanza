@@ -6,17 +6,17 @@ import { url } from '@/lib/url';
 
 <PageLayout
   title="Terms of Use"
-  description="The terms for using Abaco: educational purpose of the content, intellectual property, quoting, links and limitation of liability."
+  description="The terms for using Abaco: educational purpose, the Creative Commons license for texts, the MIT license for code, links and liability."
   path="/terms-of-use/"
   eyebrow="Legal"
   lead="By using the site you accept these terms. They are short and written in plain English, like the rest of Abaco."
-  updatedAt={new Date('2026-11-28')}
-  draftLegal
+  updatedAt={new Date('2026-12-03')}
 >
   <h2>1. Who Runs the Site</h2>
   <p>
-    Abaco is a university project by {SITE.author.name}. Owner: [TO BE COMPLETED: identification details and contact
-    information].
+    Abaco is a non-commercial university project run by {SITE.author.name} (see <a href={url('/about/')}>About Abaco</a>).
+    Requests and reports go through the project’s public <a href={SITE.issuesUrl} rel="noopener">issue tracker on GitHub</a>,
+    as described on the <a href={url('/contact/')}>contact page</a>.
   </p>
 
   <h2>2. Purpose of the Content</h2>
@@ -25,33 +25,58 @@ import { url } from '@/lib/url';
     advice. The <a href={url('/disclaimer/')}>financial disclaimer</a> applies and is an integral part of these terms.
   </p>
 
-  <h2>3. Intellectual Property</h2>
+  <h2>3. License for Texts</h2>
   <p>
-    Texts, graphics, the logo and the “Abaco” name are original works of the project. Unless stated otherwise, all rights
-    are reserved. [TO BE COMPLETED: consider an open license for the texts (for example Creative Commons) and a license
-    for the source code.]
+    Unless stated otherwise, Abaco’s texts are licensed under
+    <a href={SITE.license.content.url} rel="license noopener">{SITE.license.content.name}</a>. You may copy, share and
+    adapt them, provided that you:
   </p>
-  <p>You may quote short excerpts, crediting the source (“Abaco”) with a link to the original page.</p>
-
-  <h2>4. Acceptable Use</h2>
   <ul>
-    <li>You may read, print and share links to the pages for personal and educational use.</li>
-    <li>You may not republish the content in full, present it as your own, or use it to suggest an affiliation with Abaco.</li>
-    <li>You may not interfere with the operation of the site.</li>
+    <li>credit “Abaco” as the source, with a link to the original page, and say whether you made changes;</li>
+    <li>do not use them for commercial purposes;</li>
+    <li>distribute any adaptation under the same license.</li>
   </ul>
 
-  <h2>5. Links to Other Websites</h2>
+  <h2>4. What the License Does Not Cover</h2>
+  <ul>
+    <li>
+      <strong>The Abaco name and logo</strong>: they identify the project and may not be used in a way that suggests an
+      affiliation with, or endorsement by, Abaco.
+    </li>
+    <li>
+      <strong>Photographs</strong>: they belong to their authors, are used under the Unsplash License and are credited in
+      each caption and in the project’s credits file.
+    </li>
+    <li><strong>Fonts</strong>: they are distributed under their own license (SIL Open Font License).</li>
+  </ul>
+
+  <h2>5. License for Source Code</h2>
+  <p>
+    The site’s source code is published on <a href={SITE.repoUrl} rel="noopener">GitHub</a> under the
+    <a href={SITE.license.code.url} rel="license noopener">{SITE.license.code.name}</a>.
+  </p>
+
+  <h2>6. Acceptable Use</h2>
+  <ul>
+    <li>Do not present Abaco’s content as your own or remove the credit required by the license.</li>
+    <li>Do not interfere with the operation of the site.</li>
+  </ul>
+
+  <h2>7. Links to Other Websites</h2>
   <p>
     The site links to external sources, mostly official institutions. We do not control these websites and are not
     responsible for their content or privacy practices.
   </p>
 
-  <h2>6. Availability and Changes</h2>
+  <h2>8. Availability and Changes</h2>
   <p>
     The site is provided “as is”, without any guarantee of continuous availability. Content and terms may change; the
     date of the last update is shown at the top.
   </p>
 
-  <h2>7. Governing Law</h2>
-  <p>[TO BE COMPLETED: governing law and jurisdiction, to be defined with a qualified professional.]</p>
+  <h2>9. Governing Law</h2>
+  <p>
+    These terms are governed by Italian law. If you use the site as a consumer, you keep the protection of the mandatory
+    rules of your country of residence.
+  </p>
 </PageLayout>

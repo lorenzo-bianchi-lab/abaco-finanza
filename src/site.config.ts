@@ -18,8 +18,21 @@ export const SITE = {
   byline: 'By Lorenzo Bianchi · Abaco Editorial',
   repoUrl: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza',
   issuesUrl: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza/issues',
-  /** Editorial contact email: to be defined by the site owner. null = no mailto link. */
+  /** Editorial contact email. The owner chose GitHub issues as the only contact channel (December 2026). */
   contactEmail: null as string | null,
+  /** Licenses chosen by the owner on December 3, 2026. */
+  license: {
+    content: {
+      name: 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)',
+      short: 'CC BY-NC-SA 4.0',
+      url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    },
+    code: {
+      name: 'MIT License',
+      short: 'MIT',
+      url: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza/blob/main/LICENSE',
+    },
+  },
   /** Year the project started (copyright line). */
   startYear: 2026,
   disclaimer:

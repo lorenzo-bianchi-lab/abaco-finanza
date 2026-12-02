@@ -2,41 +2,37 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import { SITE } from '@/site.config';
 import { url } from '@/lib/url';
-const email = SITE.contactEmail;
 ---
 
 <PageLayout
   title="Contact Us"
-  description="How to contact Abaco to report an error, suggest a topic or ask about the project."
+  description="How to contact Abaco to report an error, suggest a topic or ask about the project, through the public GitHub issue tracker."
   path="/contact/"
   eyebrow="Get in touch"
   lead="Error reports, topic suggestions, questions about the project: we read every message."
-  updatedAt={new Date('2026-11-28')}
+  updatedAt={new Date('2026-12-03')}
 >
-  <h2>Email</h2>
-  {
-    email ? (
-      <p>
-        You can write to the editorial team at <a href={`mailto:${email}`}>{email}</a>.
-      </p>
-    ) : (
-      <p>
-        Editorial email address: <strong>[TO BE COMPLETED]</strong>. In the meantime, please use the public GitHub issues
-        described below.
-      </p>
-    )
-  }
+  <h2>How to Reach Us</h2>
   <p>
-    Abaco does not use contact forms and does not collect data through the site: if you send an email, we will use your
-    address only to reply (see our <a href={url('/privacy-policy/')}>privacy policy</a>).
+    Abaco has a single contact channel: the public <a href={SITE.issuesUrl} rel="noopener">issue tracker</a> of the
+    project repository on GitHub. Opening an issue requires a free GitHub account. There is no email address and no
+    contact form, so the site itself collects no data (see our <a href={url('/privacy-policy/')}>privacy policy</a>).
+  </p>
+  <p>
+    Issues are public: please do not include personal or financial details about yourself. For privacy requests, follow
+    the steps in section 1 of the privacy policy.
   </p>
 
   <h2>Report an Error</h2>
   <p>
-    The fastest way is to open a public issue in the project repository on
-    <a href={SITE.issuesUrl} rel="noopener">GitHub</a> (a GitHub account is required). Include the page address, the
-    passage to correct and, if possible, an official source. Corrections follow our
-    <a href={url('/editorial-guidelines/')}>corrections policy</a>.
+    Open an issue with the page address, the passage to correct and, if possible, an official source. Corrections follow
+    our <a href={url('/editorial-guidelines/')}>corrections policy</a>.
+  </p>
+
+  <h2>Suggest a Topic</h2>
+  <p>
+    Topic suggestions are welcome, especially terms you could not find in the <a href={url('/dictionary/')}>dictionary</a>.
+    We plan new articles following our editorial plan, so a suggestion may take some time to appear.
   </p>
 
   <h2>What We Can’t Do</h2>

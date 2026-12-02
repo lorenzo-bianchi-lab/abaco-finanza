@@ -81,8 +81,9 @@ const columns = [
       <a href={url('/disclaimer/')}>Read the full disclaimer</a>.
     </p>
     <p class="footer-copy">
-      © {years} {SITE.name} · A university project by {SITE.author.name} ·
-      <a href={SITE.repoUrl} rel="noopener">Source code on GitHub</a>
+      © {years} {SITE.name} · A university project by {SITE.author.name} · Texts licensed under
+      <a href={SITE.license.content.url} rel="license noopener">{SITE.license.content.short}</a> ·
+      <a href={SITE.repoUrl} rel="noopener">Source code on GitHub</a> ({SITE.license.code.short})
     </p>
   </div>
 </footer>

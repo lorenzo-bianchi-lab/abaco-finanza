@@ -9,21 +9,19 @@ import { url } from '@/lib/url';
   path="/accessibility/"
   eyebrow="Accessibility"
   lead="We want Abaco to be readable and usable by everyone, on any device and with any assistive technology."
-  updatedAt={new Date('2026-11-28')}
-  draftLegal
+  updatedAt={new Date('2026-12-03')}
 >
   <h2>Our Goal</h2>
   <p>
     The site is designed to meet the
     <a href="https://www.w3.org/TR/WCAG21/" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.1</a> at Level
-    AA. Abaco is a university project and is not among the organizations legally required to publish an accessibility
-    statement: this statement is voluntary and describes the current state. [TO BE COMPLETED: confirm the regulatory
-    framework with a qualified professional.]
+    AA. Abaco is a non-commercial university project, and this statement is published voluntarily to describe the
+    current state of the site.
   </p>
 
   <h2>Conformance Status</h2>
   <p>
-    <strong>Partially conformant</strong>, based on a self-assessment carried out on November 28, 2026, with automated
+    <strong>Partially conformant</strong>, based on a self-assessment last carried out on December 3, 2026, with automated
     checks (Lighthouse) and manual checks of keyboard navigation, heading structure and color contrast. No testing with
     users of assistive technologies has been carried out yet.
   </p>
@@ -42,6 +40,7 @@ import { url } from '@/lib/url';
   <ul>
     <li>Site search requires JavaScript; the <a href={url('/dictionary/')}>A–Z dictionary</a> and the <a href={url('/sitemap/')}>site map</a> are available as alternatives.</li>
     <li>Some comparison tables require horizontal scrolling on small screens.</li>
+    <li>The calculators’ charts are hidden from screen readers; the same figures are always given in a data table.</li>
   </ul>
 
   <h2>Feedback</h2>

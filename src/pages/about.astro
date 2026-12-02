@@ -10,14 +10,15 @@ import { authorPath, url } from '@/lib/url';
   path="/about/"
   eyebrow="About us"
   lead="Abaco explains finance in plain English, clearly and verifiably. It is an independent project, with no advertising and nothing to sell."
-  updatedAt={new Date('2026-11-28')}
+  updatedAt={new Date('2026-12-03')}
 >
   <h2>Why Abaco Exists</h2>
   <p>
     Financial decisions, from opening a bank account to joining a pension fund, affect everyone, yet the language of
     finance often stays opaque. Abaco exists to close that gap: a <a href={url('/dictionary/')}>financial dictionary</a>
-    of essential terms and a library of practical <a href={url('/guides/')}>guides</a> that explain how products,
-    markets and rules work, with worked examples and references to official sources.
+    of essential terms, a library of practical <a href={url('/guides/')}>guides</a> that explain how products,
+    markets and rules work, and free <a href={url('/tools/')}>calculators</a> that run entirely in your browser. Every
+    article has worked examples and references to official sources.
   </p>
   <p>
     The name comes from the Italian word for abacus, the counting tool that merchants and bankers relied on for
@@ -54,9 +55,17 @@ import { authorPath, url } from '@/lib/url';
     change history are public on <a href={SITE.repoUrl} rel="noopener">GitHub</a>.
   </p>
 
-  <h2>A Work in Progress</h2>
+  <h2>Reusing Our Content</h2>
   <p>
-    Abaco is in its first phase: the editorial plan includes 100 dictionary terms and guides that will be published
-    gradually. If you spot a mistake or want to suggest a topic, <a href={url('/contact/')}>get in touch</a>.
+    Abaco’s texts are licensed under <a href={SITE.license.content.url} rel="license noopener">{SITE.license.content.short}</a>:
+    you may share and adapt them for non-commercial purposes, with credit and under the same license. The code is
+    released under the {SITE.license.code.short} license. Details are in the <a href={url('/terms-of-use/')}>terms of use</a>.
+  </p>
+
+  <h2>A Growing Library</h2>
+  <p>
+    New articles are published gradually, following an editorial plan of 100 dictionary terms and guides, and figures
+    that change over time are reviewed periodically. If you spot a mistake or want to suggest a topic,
+    <a href={url('/contact/')}>get in touch</a>.
   </p>
 </PageLayout>
