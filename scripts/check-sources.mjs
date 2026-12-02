@@ -2,7 +2,7 @@
 /**
  * Checks that every cited source URL answers (HTTP 2xx/3xx) and belongs to an
  * allowed institutional domain (see docs/STYLE_GUIDE.md).
- * Usage: node scripts/check-sources.mjs
+ * Usage: node scripts/check-sources.mjs [slug ...]   (with slugs, checks only those articles)
  */
 import { readContentFiles } from './lib/content-files.mjs';
 
@@ -15,6 +15,9 @@ export const ALLOWED_DOMAINS = [
   'ifrs.org', 'fondazioneoic.eu', 'eur-lex.europa.eu', 'arbitrobancariofinanziario.it',
   'acf.consob.it', 'fitd.it', 'europarl.europa.eu', 'federalreserve.gov', 'worldbank.org',
   'finra.org', 'treasury.gov', 'bls.gov', 'bea.gov', 'consumerfinance.gov', 'lavoro.gov.it', 'oecd-ilibrary.org',
+  // Added in Phase 1: official bodies, standard setters and primary documents.
+  'irs.gov', 'nber.org', 'cepr.org', 'euronext.com', 'bitcoin.org', 'iso.org', 'swift.com',
+  'europeanpaymentscouncil.eu', 'finanze.gov.it', 'senato.it', 'camera.it', 'fsb.org', 'iosco.org',
 ];
 
 const allowed = (u) => {
@@ -22,7 +25,8 @@ const allowed = (u) => {
   return ALLOWED_DOMAINS.some((d) => host === d || host.endsWith('.' + d));
 };
 
-const files = readContentFiles();
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const files = readContentFiles().filter((f) => !only.length || only.includes(f.slug));
 let bad = 0;
 for (const f of files) {
   for (const s of f.data.sources ?? []) {

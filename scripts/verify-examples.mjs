@@ -7,14 +7,19 @@
  *   ];
  * `expected` is the value WRITTEN in the text (already rounded); `tolerance` is
  * the absolute error allowed for rounding (default 0.005).
- * Usage: node scripts/verify-examples.mjs   (exit code 1 if any check fails)
+ * Usage: node scripts/verify-examples.mjs [slug ...]   (exit code 1 if any check fails)
+ * With slugs, only scripts/examples/<slug>.mjs for those slugs are run.
  */
 import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
 const dir = new URL('./examples/', import.meta.url).pathname;
-const files = readdirSync(dir).filter((f) => f.endsWith('.mjs')).sort();
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const files = readdirSync(dir)
+  .filter((f) => f.endsWith('.mjs'))
+  .filter((f) => !only.length || only.includes(f.replace(/\.mjs$/, '')))
+  .sort();
 let failed = 0;
 let total = 0;
 

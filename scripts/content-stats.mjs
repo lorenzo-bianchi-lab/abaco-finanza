@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Editorial report on content files: word counts, structure, frontmatter.
- * Usage: node scripts/content-stats.mjs [--strict]
+ * Usage: node scripts/content-stats.mjs [--strict] [slug ...]   (with slugs, reports only those)
  * With --strict it exits with code 1 if any file breaks the STYLE_GUIDE rules.
  */
 import { countWords, readContentFiles } from './lib/content-files.mjs';
@@ -10,7 +10,10 @@ const RANGES = { term: [800, 1500], guide: [1500, 2500] };
 const strict = process.argv.includes('--strict');
 let problems = 0;
 
-const rows = readContentFiles().map((f) => {
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const rows = readContentFiles()
+  .filter((f) => !only.length || only.includes(f.slug))
+  .map((f) => {
   const d = f.data;
   const body = countWords(f.body);
   const extra = countWords(
