@@ -60,16 +60,27 @@ src/
   content/guides/*.mdx       guides             → /[category]/[slug]/
   content.config.ts          content schema
   data/categories.ts         taxonomy (8 categories, topics)
+  data/tools.ts              calculator registry      → /tools/[slug]/
+  lib/calculators.ts         calculator math (tested by scripts/examples/tools-calculators.mjs)
   data/content-plan.json     editorial plan (100 items)
   components/                UI and editorial components
   layouts/                   BaseLayout, ArticleLayout, PageLayout
-  pages/                     routes
+  pages/                     routes (pages/tools/: in-browser calculators)
   lib/                       URLs, content, dictionary, JSON-LD
   site.config.ts             name, author, URLs, disclaimer
 scripts/                     quality checks and generators
 scripts/examples/            numeric example checks, one file per article
 docs/                        brand, style, plan, roadmap, credits, phase reports
 ```
+
+## Calculators
+
+The six calculators under `/tools/` (compound interest, mortgage, savings goal, inflation,
+investment return, emergency fund) run entirely in the reader's browser: nothing is sent
+or stored. Their math lives in `src/lib/calculators.ts` and is checked against
+independently computed values by `node scripts/verify-examples.mjs tools-calculators`. To
+add one, register it in `src/data/tools.ts` and create `src/pages/tools/<slug>.astro` with
+`ToolLayout`.
 
 ## Writing an article
 
@@ -78,6 +89,8 @@ docs/                        brand, style, plan, roadmap, credits, phase reports
    [style guide](docs/STYLE_GUIDE.md) (frontmatter, anatomy, components).
 3. Add `scripts/examples/<slug>.mjs` to verify every number in the text.
 4. Run `npm run check`, `npm run build`, `npm run check:links` and `npm run check:sources`.
+   The example, structure and source checks accept slugs to check a subset, for example
+   `node scripts/check-sources.mjs dividend stock`.
 5. Regenerate the plan with `npm run content-plan` and update `CHANGELOG.md`.
 
 ## Deployment

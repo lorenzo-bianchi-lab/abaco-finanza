@@ -4,6 +4,29 @@ All notable changes to the project. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] — 2026-12-02 · Phase 1: content expansion and calculators
+
+### Added
+- 36 new articles (30 dictionary terms, 6 guides) across all eight categories, chosen from
+  the editorial plan's high-priority items: stock, dividend, mutual fund, rate of return,
+  asset allocation, emergency fund, mortgage, APR, TFR, GDP, interest rate, recession,
+  public debt, current account, IBAN, stock exchange, stock market index, leverage,
+  bid-ask spread, blockchain, bitcoin, stablecoin, marginal tax rate, capital gains tax,
+  withholding tax, tax deduction, balance sheet, income statement, EBITDA, return on
+  equity; guides on starting to invest, household budgets, fixed vs. variable mortgages,
+  how the stock market works, online scams and crypto risks. 161 primary sources; every
+  derived number verified by script (891 checks in total).
+- Six in-browser calculators under `/tools/` (compound interest, mortgage, savings goal,
+  inflation, investment return, emergency fund), with formulas, worked examples and
+  assumptions; nothing typed is sent or stored. Linked from the header ("Calculators"),
+  mobile menu, footer, home page, site map and the right rail of related articles.
+- Check scripts accept slugs to check a subset of articles; more official domains are
+  allowed as sources (IRS, NBER, CEPR, Euronext, ISO, SWIFT, EPC, Italian Finance
+  Department and Parliament, FSB, IOSCO, the Bitcoin white paper on bitcoin.org).
+
+### Changed
+- The editorial plan labels published items by phase (Phase 0 pilot / Phase 1).
+
 ## [0.2.0] — 2026-12-02 · Phase 0: visual alignment with the reference
 
 ### Changed

@@ -65,6 +65,11 @@ Functional colors: Pros `#1d6b43` on `#eef7f1`, Cons `#a1302b` on `#fcf0ef`, war
   and bottom-right), uppercase 14 px heading.
 - Topic chips: rounded pills with 1 px black border.
 - Footer: navy background, white text, multi-column links.
+- Calculators (`/tools/`): input panel on white with labeled fields (prefix € or suffix %),
+  results panel on the light blue tint with the main figure in dark blue Cabin, stacked
+  bar charts in dark blue `#333e8b` and rust `#b8401f` (both above 3:1 on white), and a
+  year-by-year table for every chart. Articles linked to a calculator show a "Try the
+  Calculator" box in the right rail.
 
 ## Logo
 

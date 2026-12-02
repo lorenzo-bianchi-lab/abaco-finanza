@@ -21,7 +21,8 @@ const status = (item) => {
   const f = files.find((x) => x.type === item.type && x.slug === item.slug);
   if (!f) return 'To write';
   if (f.data.draft) return 'Draft';
-  return f.data.needsFactCheck ? 'Published (pilot) · fact-check open' : 'Published (pilot)';
+  const phase = new Date(f.data.publishedAt) < new Date('2026-12-01') ? 'Phase 0 pilot' : 'Phase 1';
+  return f.data.needsFactCheck ? `Published (${phase}) · fact-check open` : `Published (${phase})`;
 };
 const urlOf = (i) => (i.type === 'term' ? `/terms/${i.slug}/` : `/${i.category}/${i.slug}/`);
 

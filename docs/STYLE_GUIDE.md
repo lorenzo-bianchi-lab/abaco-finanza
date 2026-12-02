@@ -27,6 +27,8 @@ Phase 0 are its reference implementation.
   dictionary entry (`[duration](/terms/duration/)`).
 - Link only to **published** pages (the link check fails otherwise); for planned terms
   use `relatedTerms`, which only shows published entries.
+- Where a calculator fits the topic, link it (`/tools/mortgage-calculator/`); the list
+  is in `src/data/tools.ts`.
 - Italian or EU terms (TFR, *fondi negoziali*, COVIP, IRPEF) appear in italics on
   first use when they are not proper names, followed by an English explanation.
 - Acronyms are spelled out on first use: "European Central Bank (ECB)". Plural

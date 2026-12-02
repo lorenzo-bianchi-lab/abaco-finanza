@@ -14,12 +14,14 @@ with a report in `docs/reports/FASE-N.md`.
 - 100-item editorial plan and 10 pilot articles as the style reference.
 - Quality scripts: numeric examples, structure, sources, links, contrast.
 
-## Phase 1 — Fundamentals (high priority)
+## Phase 1 — Fundamentals (high priority) · in progress (December 2026)
 
-- Close the open fact-checks on the pilot articles and complete the author's review.
-- Publish the **high-priority** items in the plan (about 40), starting with terms the
-  pilot guides already reference (stock, rate of return, interest rate, TFR, balance
-  sheet...).
+- ✅ Six in-browser financial calculators under `/tools/` (brought forward from Phase 2).
+- ✅ 36 new articles across all eight categories, mostly high-priority items (see
+  `docs/reports/FASE-1.md` for the list and the open fact-checks).
+- Close the open fact-checks on the pilot and Phase 1 articles and complete the author's
+  review.
+- Publish the remaining **high-priority** items in the plan.
 - Complete the legal pages with the owner's details and a professional review.
 - Define the contact email address and the license for texts and code.
 - Chart palette and a first accessible SVG chart component (e.g. compound interest).
@@ -27,8 +29,7 @@ with a report in `docs/reports/FASE-N.md`.
 ## Phase 2 — Expansion
 
 - **Medium-priority** items; first comparison guides ("X vs. Y").
-- Simple interactive calculators with no data collection (compound interest, mortgage
-  payment, rule of 72).
+- More calculators with no data collection (loan comparison, bond yield, retirement).
 - Topic filters on category pages.
 - Periodic update process for dated figures (quarterly review of pages with rates and
   tax figures; next ECB rate refresh after each monetary policy meeting).

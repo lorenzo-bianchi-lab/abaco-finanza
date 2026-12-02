@@ -1,0 +1,230 @@
+# Phase 1 Report — Content Expansion and Calculators
+
+**Date:** December 2, 2026 · **Version:** 0.3.0 · **Site:**
+https://lorenzo-bianchi-lab.github.io/abaco-finanza/
+
+## 1. Summary
+
+The owner asked for at least 30 new articles, chosen by the project and spread across
+topics so that the site reads as a coherent whole, plus pages with useful tools. Phase 1
+delivers:
+
+- **36 new articles** (30 dictionary terms, 6 guides; about 55,800 words), covering all
+  eight categories. The site now has **46 articles**; every category has at least four.
+- **Six in-browser calculators** under `/tools/`, each with formula, worked example and
+  assumptions, linked from the navigation and from related articles.
+- Unchanged rules: every text is original, every source is a primary institution, every
+  derived number is verified by script, time-sensitive figures are dated, and unverified
+  points are flagged with `needsFactCheck`.
+
+The owner asked for articles "copied" from the reference site. As in Phase 0, the
+**topics** follow the conventions of a finance reference (they come from our own
+editorial plan, which already covered the classic dictionary entries), but the **texts**
+were written from scratch without reading the reference's articles: copying or
+paraphrasing them would be a derivative work (see `CLAUDE.md`).
+
+## 2. What Was Done
+
+### 2.1 Articles
+
+Topics were taken from `src/data/content-plan.json`, favoring high-priority items and
+categories that were still empty (Markets, Banking, Crypto and Taxes had no articles).
+
+| Title | Type | Category | URL | Words | Sources | Fact-check |
+|---|---|---|---|---:|---:|---|
+| How to Start Investing: A Beginner's Guide | Guide | Investing | `/investing/how-to-start-investing/` | 2,236 | 5 | — |
+| Asset Allocation | Term | Investing | `/terms/asset-allocation/` | 1,418 | 5 | — |
+| Dividend | Term | Investing | `/terms/dividend/` | 1,477 | 4 | — |
+| Mutual Fund | Term | Investing | `/terms/mutual-fund/` | 1,478 | 5 | — |
+| Rate of Return | Term | Investing | `/terms/rate-of-return/` | 1,232 | 3 | — |
+| Stock | Term | Investing | `/terms/stock/` | 1,320 | 2 | — |
+| Fixed-Rate vs. Variable-Rate Mortgages | Guide | Personal Finance | `/personal-finance/fixed-vs-variable-mortgage/` | 1,821 | 5 | — |
+| How to Make a Household Budget | Guide | Personal Finance | `/personal-finance/household-budget/` | 1,950 | 3 | — |
+| Emergency Fund | Term | Personal Finance | `/terms/emergency-fund/` | 1,436 | 4 | — |
+| Mortgage | Term | Personal Finance | `/terms/mortgage/` | 1,493 | 5 | — |
+| TFR (Italian Severance Pay) | Term | Personal Finance | `/terms/tfr/` | 1,483 | 5 | Open |
+| Gross Domestic Product (GDP) | Term | Economy | `/terms/gdp/` | 1,491 | 4 | — |
+| Interest Rate | Term | Economy | `/terms/interest-rate/` | 1,489 | 4 | — |
+| Public Debt | Term | Economy | `/terms/public-debt/` | 1,483 | 4 | — |
+| Recession | Term | Economy | `/terms/recession/` | 1,459 | 5 | — |
+| How the Stock Market Works | Guide | Markets & Trading | `/markets/how-the-stock-market-works/` | 2,368 | 5 | — |
+| Bid-Ask Spread | Term | Markets & Trading | `/terms/bid-ask-spread/` | 1,376 | 4 | — |
+| Leverage | Term | Markets & Trading | `/terms/leverage/` | 1,467 | 4 | — |
+| Stock Exchange | Term | Markets & Trading | `/terms/stock-exchange/` | 1,474 | 5 | — |
+| Stock Market Index | Term | Markets & Trading | `/terms/stock-market-index/` | 1,471 | 3 | — |
+| Online Financial Scams: How to Spot Them | Guide | Banking & Payments | `/banking/online-financial-scams/` | 2,471 | 5 | — |
+| Annual Percentage Rate (APR) | Term | Banking & Payments | `/terms/apr/` | 1,484 | 5 | Open |
+| Current Account | Term | Banking & Payments | `/terms/current-account/` | 1,483 | 4 | — |
+| IBAN (International Bank Account Number) | Term | Banking & Payments | `/terms/iban/` | 1,468 | 5 | — |
+| Cryptocurrencies: What They Are and Their Risks | Guide | Crypto | `/crypto/cryptocurrency-risks/` | 2,242 | 5 | — |
+| Bitcoin | Term | Crypto | `/terms/bitcoin/` | 1,480 | 5 | — |
+| Blockchain | Term | Crypto | `/terms/blockchain/` | 1,481 | 5 | — |
+| Stablecoin | Term | Crypto | `/terms/stablecoin/` | 1,273 | 5 | — |
+| Capital Gains Tax | Term | Taxes | `/terms/capital-gains-tax/` | 1,483 | 5 | — |
+| Marginal Tax Rate | Term | Taxes | `/terms/marginal-tax-rate/` | 1,464 | 5 | — |
+| Tax Deduction | Term | Taxes | `/terms/tax-deduction/` | 1,184 | 5 | Open |
+| Withholding Tax | Term | Taxes | `/terms/withholding-tax/` | 1,488 | 5 | — |
+| Balance Sheet | Term | Corporate Finance | `/terms/balance-sheet/` | 1,486 | 5 | — |
+| EBITDA | Term | Corporate Finance | `/terms/ebitda/` | 1,266 | 5 | — |
+| Income Statement | Term | Corporate Finance | `/terms/income-statement/` | 1,308 | 5 | — |
+| Return on Equity (ROE) | Term | Corporate Finance | `/terms/return-on-equity/` | 1,322 | 3 | — |
+
+Each article follows the anatomy in `docs/STYLE_GUIDE.md` (definition, Key Takeaways,
+mechanism, formula, worked example, advantages and disadvantages, comparison table, FAQs,
+The Bottom Line, Article Sources) and links to other published articles and calculators.
+Examples use fictional companies (for example Gamma Tools Ltd., used consistently across
+the four corporate-finance terms) and state their assumptions.
+
+### 2.2 Calculators
+
+| Calculator | URL | What it computes |
+|---|---|---|
+| Compound Interest | `/tools/compound-interest-calculator/` | Future value with monthly deposits and a chosen compounding frequency; chart and yearly table |
+| Mortgage | `/tools/mortgage-calculator/` | Constant installment (French amortization), loan-to-value, total interest; yearly amortization chart and table |
+| Savings Goal | `/tools/savings-goal-calculator/` | Monthly saving needed to reach a target, given current savings and an expected return |
+| Inflation | `/tools/inflation-calculator/` | Future cost, purchasing power lost and real return at a user-chosen inflation rate |
+| Investment Return | `/tools/investment-return-calculator/` | Total return, CAGR and doubling time (rule of 72 and exact) |
+| Emergency Fund | `/tools/emergency-fund-calculator/` | Target from essential expenses, gap and time to close it |
+
+- The math is in `src/lib/calculators.ts` and is checked against values computed
+  independently with closed-form formulas (`scripts/examples/tools-calculators.mjs`,
+  40 checks). Each page renders the default example at build time, so it is readable
+  without JavaScript.
+- **Privacy:** calculations run in the browser; nothing is sent, stored or put in the URL.
+- **Accessibility:** labeled fields, errors announced with `role="alert"`, results
+  summarized to screen readers after typing pauses (not on every keystroke), charts
+  duplicated by a data table.
+- The navigation gains a "Calculators" item; the home page gains a "Financial
+  Calculators" section; articles related to a calculator show a "Try the Calculator" box
+  in the right rail.
+
+### 2.3 Tooling
+
+- `verify-examples`, `check-sources` and `content-stats` accept slugs to check a subset.
+- Allowed source domains extended with official bodies and primary documents: IRS, NBER,
+  CEPR, Euronext, ISO, SWIFT, European Payments Council, Italian Finance Department,
+  Senate and Chamber of Deputies, FSB, IOSCO, and bitcoin.org (for the 2008 white paper).
+- The editorial plan now labels published items as "Phase 0 pilot" or "Phase 1".
+
+## 3. How the Articles Were Produced
+
+The articles were drafted with AI assistance, as disclosed in the editorial guidelines,
+by seven parallel writing sessions, one per topic group, under a written brief that
+restated the project rules:
+
+- write from scratch;
+- do not open the reference site or other editorial sites;
+- verify facts only on the allowed institutional domains;
+- never cite a page that was not actually read;
+- date or flag time-sensitive data;
+- verify every derived number by script.
+
+Each batch was then checked centrally: build, links, sources, examples, structure,
+cross-article consistency (for example TFR, pension guide and tax deduction agree on the
+2026 reform), and spot readings of full articles.
+
+**Author review is still pending.** The editorial guidelines state that every article is
+reviewed by the author. That review has not yet happened for the Phase 1 articles (nor
+for the Phase 0 pilots) and should be completed before the site is presented as final.
+
+## 4. Verification
+
+| Check | Result |
+|---|---|
+| `npm run build` (Astro + Pagefind) | ✓ 101 pages, 52 pages indexed for search |
+| `astro check` (TypeScript) | ✓ 0 errors, 0 warnings |
+| Internal links and anchors (`npm run check:links`) | ✓ 16,454 links, 0 problems |
+| Numeric examples (`node scripts/verify-examples.mjs`) | ✓ 891/891 in 47 files |
+| Content structure and lengths (`content-stats --strict`) | ✓ 46/46 |
+| Sources (`npm run check:sources`) | ✓ 207 · ⚠ 5 bot-protected, read manually (2 CEPR, 1 European Parliament PDF, 2 COVIP) · ✗ 0 |
+| Responsive 375 / 768 / 1280 px | ✓ 49 pages × 3 widths (all new articles and calculators plus home, topic pages, dictionary, site map): no horizontal overflow, exactly one H1 |
+| Calculators in the browser | ✓ inputs, live results, charts, tables, reset, invalid input, edge cases (0% rate, goal already met, losses, down payment ≥ price) |
+| Chart colors (WCAG 1.4.11) | ✓ `#333e8b` 9.5:1, `#b8401f` 5.5:1 on white |
+
+**Lighthouse 13.6** (mobile profile with throttling, production build served locally):
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---:|---:|---:|---:|
+| Home | 99 | 100 | 100 | 100 |
+| Mortgage Calculator | 99 | 100 | 100 | 100 |
+| Term: Mortgage | 95 | 100 | 100 | 100 |
+| Term: Bitcoin | 100 | 100 | 100 | 100 |
+| Guide: Online Financial Scams | 100 | 100 | 100 | 100 |
+
+## 5. Content With `needsFactCheck`
+
+The three pages below show the "Fact check in progress" notice. Their notes are in the
+frontmatter (`factCheckNotes`).
+
+**TFR (Italian Severance Pay)**
+- Taxation of the payout (TUIR art. 19) may move into the new consolidated income tax
+  code (Legislative Decree 117/2026) from January 1, 2027: check that the mechanism is
+  unchanged.
+- The 1.5% floor on revaluation when prices fall and the 50-employee INPS Treasury Fund
+  threshold rest on INPS Circular 1/2018 only; the underlying statute was not read.
+
+**Annual Percentage Rate (APR)**
+- The application date of the new Consumer Credit Directive (EU) 2023/2225, as
+  transposed by Legislative Decree 212/2025, and its transitional rules were not found in
+  the text consulted; the article gives no dates.
+- The EU APRC formula was described without reading the directive's annex (EUR-Lex
+  refused automated access).
+- The U.S. APY definition is not backed by a Regulation DD source.
+
+**Tax Deduction** (same open point as the pension-funds guide)
+- Law 199/2025 raises the pension-contribution deduction cap to €5,300 "from tax year
+  2026", but another paragraph applies the change from July 1, 2026: confirm with
+  Agenzia delle Entrate or COVIP guidance.
+- Check whether Legislative Decree 117/2026 carries over deductions, the 19% credit and
+  the pension cap from 2027.
+
+## 6. Dated Figures to Refresh
+
+| Figure | Article | Next check |
+|---|---|---|
+| ECB key rates (deposit facility 2.50%, MRO 2.65%, marginal lending 2.90%) and €STR | Interest Rate (also ECB guide) | After the December 16–17, 2026 meeting |
+| IRPEF brackets 23% / 33% / 43%, 26% and 12.5% on financial income, withholding rates | Marginal Tax Rate, Capital Gains Tax, Withholding Tax, Tax Deduction | January 2027 (new consolidated income tax code) |
+| Euro-area GDP Q3 2026; Italy 2025 GDP | GDP | Next Eurostat/Istat releases |
+| Debt-to-GDP 2025 (euro area 87.7%, Italy 136.7%) | Public Debt | Eurostat April 2027 notification |
+| CEPR committee statement (September 2026) | Recession | Next committee statement |
+| Consob blocked websites (1,878 by November 5, 2026) | Online Financial Scams | Quarterly (a November 27 notice reports 1,898) |
+| EU move to T+1 settlement on October 11, 2027 | How the Stock Market Works, Dividend | Before October 2027 |
+| Euronext Milan trading hours | How the Stock Market Works | Yearly |
+| Basic payment account thresholds (ISEE €11,600; pensioners €18,000) | Current Account | Yearly |
+| Bitcoin block subsidy 3.125 BTC | Bitcoin | Next halving (block 1,050,000, about 2028) |
+
+## 7. Gaps and Limits
+
+- **EUR-Lex unreadable by automated tools** (bot challenge): EU regulations and
+  directives were verified through Commission, ESMA, ECB, European Parliament and Bank of
+  Italy pages and through Italian implementing law instead. The legal texts themselves
+  are not cited directly.
+- **Statements resting on general knowledge**, without a listed source and low risk:
+  - generic one-line descriptions of the Euro Stoxx 50, S&P 500 and MSCI World;
+  - that proof of stake uses far less energy than proof of work;
+  - that the BIC is generally not needed for SEPA transfers;
+  - the IBAN mod-97 algorithm itself (iso.org blocked automated access; the worked
+    example is verified by script);
+  - investor compensation schemes described in general terms.
+- **Sources per article:** "Stock" has only two sources (Investor.gov and Consob), both
+  primary.
+- **Photos:** the new articles use the generated illustrations. New photos need the
+  owner's approval before download (see `docs/BRAND.md`), so none were downloaded in this
+  phase.
+- **Legal pages** remain drafts marked `[TO BE COMPLETED]`.
+
+## 8. Open Questions for the Owner
+
+1. **Photos for the 36 new articles:** should we propose freely licensed photos
+   (Unsplash License) for approval, as in Phase 0?
+2. **Author review:** when can the Phase 0 and Phase 1 articles be reviewed? Until then,
+   the "reviewed by the author" statement in the editorial guidelines is not yet true for
+   them.
+3. **Next batch:** which of the 54 remaining plan items should come first? Nine
+   high-priority items are still to write: volatility, yield spread, supplementary
+   pension, risk and return, how to choose an ETF, how to choose a bank account, how
+   inflation is measured, how investments are taxed in Italy, and the 730 tax return.
+4. Still open from Phase 0:
+   - license for texts and code;
+   - contact email;
+   - completion of the legal pages.
