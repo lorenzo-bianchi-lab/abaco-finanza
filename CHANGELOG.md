@@ -16,6 +16,8 @@ All notable changes to the project. Format inspired by
 - Licenses: `LICENSE` (MIT, code) and `LICENSE-CONTENT.md` (CC BY-NC-SA 4.0, texts),
   shown in the footer, terms of use, About page and README.
 - `emmi-benchmarks.eu` (Euribor administrator) allowed as a source domain.
+- 15 lead photos for the new articles (Unsplash License), approved by the owner before
+  download; all 61 articles now have a photo.
 
 ### Changed
 - Privacy policy, terms of use, disclaimer, cookie policy, accessibility statement,

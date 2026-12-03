@@ -387,8 +387,12 @@ Lighthouse 13.6 (mobile, throttled), after the font fix:
 1. **Author review.** The editorial guidelines state that "the author reviews and
    approves every article". That review has not happened yet for any of the 61 articles;
    it is the one step that must be done before the site is presented as final.
-2. **Photos for the 15 new articles**: they use the generated illustrations until the
-   owner approves a set of freely licensed photos.
+2. ✅ **Photos for the 15 new articles**: added on December 3 after the owner approved
+   the proposed set (Unsplash License, 4.2 MB, credited in each caption and in
+   `docs/CREDITS.md`; no recognizable people). All 61 articles now have a lead photo;
+   after the photos, the responsive check (23 pages × 3 widths) and Lighthouse (Home 100,
+   Volatility, Euribor and the investment-tax guide 99; CLS 0) were re-run with no
+   problems.
 3. **Dated figures to refresh soon**: ECB rates and €STR after the December 16–17, 2026
    meeting; November inflation final data (Istat December 16, Eurostat December 17) in
    the inflation guide; the monthly Euribor average; the tax articles and the 730 guide

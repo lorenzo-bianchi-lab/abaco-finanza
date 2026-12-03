@@ -24,9 +24,9 @@ with a report in `docs/reports/FASE-N.md`.
 - ✅ Legal and standard pages completed; contact through GitHub issues; texts under
   CC BY-NC-SA 4.0 and code under MIT.
 - ✅ Accessible SVG charts with data tables (in the calculators).
+- ✅ Lead photos (freely licensed, approved by the owner) for all 61 articles.
 - Still open, carried into Phase 2: the author's review of every article, the open
-  fact-checks, photos for the last 15 articles and an optional professional review of
-  the legal pages.
+  fact-checks and an optional professional review of the legal pages.
 
 ## Phase 2 — Expansion
 
