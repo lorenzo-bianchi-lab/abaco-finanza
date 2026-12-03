@@ -80,6 +80,22 @@ export const PHOTOS = new Map<string, Photo>([
   credit('how-the-stock-market-works', 'Facade of the New York Stock Exchange with American flags', 'David Vives', 'davidvives', 'xnzSgqyP8Hs'),
   credit('online-financial-scams', 'Fishing hook hanging against a pale background', 'Kasia Derenda', 'kasiade', 'Fl3Rf_t8dMs'),
   credit('cryptocurrency-risks', 'Smartphone held in front of a screen showing a volatile price chart', 'Adam Śmigielski', 'smigielski', 'K5mPtONmpHM'),
+  // Phase 1 close (approved by the owner on December 3, 2026).
+  credit('volatility', 'Roller coaster track with loops against a blue sky', 'Somruthai Keawjan', 'deuxsong', 'IU50vDwlhEc'),
+  credit('market-capitalization', 'Office towers seen from street level against the sky', 'Nadine E', 'nadineshaabana', 'cLApANkwwO0'),
+  credit('expense-ratio', 'Glass hourglass with sand running on a gray surface', 'Alexandar Todov', 'alexandar_todov', 'AMzC2RVurO4'),
+  credit('risk-and-return', 'Person balancing on a slackline between two rock formations', 'Gintel Gee', 'gintel', 'dC6Y9rzrvFE'),
+  credit('how-to-choose-an-etf', 'Magnifying glass on a light blue background', 'Markus Winkler', 'markuswinkler', 'afW1hht0NSs'),
+  credit('mica-regulation', 'Row of European Union flags in front of a modern building in Brussels', 'Guillaume Périgois', 'guillaumeperigois', '0NRkVddA2fw'),
+  credit('euribor', 'Frankfurt skyline at dusk seen across the river', 'Raja Sen', 'rajasen', 'nN863yJtfTo'),
+  credit('yield-spread', 'Forest path splitting into two diverging trails', 'Jens Lelie', 'madebyjens', 'u0vgcIOQG08'),
+  credit('how-inflation-is-measured', 'Close-up of a printed price label showing 6,67', 'Denis Bayer', 'denisbayer', 'PAeZ-9qvoRw'),
+  credit('choose-a-bank-account', 'Open leather wallet with payment cards on a wooden table', 'Hamed Taha', 'hamedtaha', '8aWTzz0Vs0Y'),
+  credit('deposit-insurance', 'Rows of numbered metal safe deposit boxes in a bank', 'Tim Evans', 'tjevans', 'Uf-c4u1usFQ'),
+  credit('supplementary-pension', 'Two blue deck chairs on a sandy beach facing the sea', 'Aaron Burden', 'aaronburden', 'cEukkv42O40'),
+  credit('irpef', 'Italian flag hanging from a building wall in Rome', 'Jametlene Reskp', 'reskp', 'uoAs88xAnT8'),
+  credit('investment-taxation-italy', 'Milan skyline with modern towers and historic buildings', 'Rich Martello', 'rmarte', 'NyxHoiDqzd0'),
+  credit('italy-730-tax-return', 'Hand writing on a paper form with a pencil', 'Mohamed Marey', 'abushihabmarey', 'zwX_YHrJrpU'),
 ]);
 
 export const photoFor = (slug: string): Photo | undefined => PHOTOS.get(slug);

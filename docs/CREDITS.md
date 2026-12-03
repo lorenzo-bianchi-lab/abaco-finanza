@@ -15,7 +15,8 @@ must be added here **before** publication.
 ## Photographs
 
 Downloaded on December 2, 2026 from Unsplash with the owner's approval (10 photos for the
-Phase 0 pilot articles, then 36 for the Phase 1 articles), at 1,600 px width, into
+Phase 0 pilot articles, 36 for the first Phase 1 articles and 15 for the last ones, approved
+on December 3, 2026), at 1,600 px width, into
 `src/assets/photos/`. All are free to use under the
 [Unsplash License](https://unsplash.com/license) (commercial and non-commercial use,
 no permission needed; attribution not required but given). Each photo is credited in the
@@ -70,6 +71,21 @@ article caption ("Abaco / Photo: Author on Unsplash") and registered in
 | `how-the-stock-market-works.jpg` | How the Stock Market Works | David Vives | https://unsplash.com/photos/xnzSgqyP8Hs |
 | `online-financial-scams.jpg` | Online Financial Scams: How to Spot Them | Kasia Derenda | https://unsplash.com/photos/Fl3Rf_t8dMs |
 | `cryptocurrency-risks.jpg` | Cryptocurrencies: What They Are and Their Risks | Adam Śmigielski | https://unsplash.com/photos/K5mPtONmpHM |
+| `volatility.jpg` | Volatility | Somruthai Keawjan | https://unsplash.com/photos/IU50vDwlhEc |
+| `market-capitalization.jpg` | Market Capitalization | Nadine E | https://unsplash.com/photos/cLApANkwwO0 |
+| `expense-ratio.jpg` | Expense Ratio | Alexandar Todov | https://unsplash.com/photos/AMzC2RVurO4 |
+| `risk-and-return.jpg` | Risk and Return: How They Are Linked | Gintel Gee | https://unsplash.com/photos/dC6Y9rzrvFE |
+| `how-to-choose-an-etf.jpg` | How to Choose an ETF | Markus Winkler | https://unsplash.com/photos/afW1hht0NSs |
+| `mica-regulation.jpg` | MiCA Regulation | Guillaume Périgois | https://unsplash.com/photos/0NRkVddA2fw |
+| `euribor.jpg` | Euribor | Raja Sen | https://unsplash.com/photos/nN863yJtfTo |
+| `yield-spread.jpg` | Yield Spread | Jens Lelie | https://unsplash.com/photos/u0vgcIOQG08 |
+| `how-inflation-is-measured.jpg` | How Inflation Is Measured in the Euro Area and Italy | Denis Bayer | https://unsplash.com/photos/PAeZ-9qvoRw |
+| `choose-a-bank-account.jpg` | How to Choose a Bank Account | Hamed Taha (حامد طه) | https://unsplash.com/photos/8aWTzz0Vs0Y |
+| `deposit-insurance.jpg` | Deposit Insurance | Tim Evans | https://unsplash.com/photos/Uf-c4u1usFQ |
+| `supplementary-pension.jpg` | Supplementary Pension | Aaron Burden | https://unsplash.com/photos/cEukkv42O40 |
+| `irpef.jpg` | IRPEF (Italian Personal Income Tax) | Jametlene Reskp | https://unsplash.com/photos/uoAs88xAnT8 |
+| `investment-taxation-italy.jpg` | How Investments Are Taxed in Italy | Rich Martello | https://unsplash.com/photos/NyxHoiDqzd0 |
+| `italy-730-tax-return.jpg` | Filing Taxes in Italy: The 730 Return Explained | Mohamed Marey | https://unsplash.com/photos/zwX_YHrJrpU |
 
 No photographs or illustrations from the reference site (or any other editorial site)
 are used. Articles without a registered photo fall back to the generated illustration.
