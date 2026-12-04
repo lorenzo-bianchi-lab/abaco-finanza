@@ -40,12 +40,13 @@ for (const f of files) {
       status = `ERR ${e.cause?.code ?? e.name}`;
     }
     const domainOk = allowed(s.url);
-    // 401/403: many institutional sites block automated clients; verify manually.
-    const botBlocked = /^40[13]$/.test(status);
+    // 401/403: many institutional sites block automated clients; 429: temporary rate
+    // limit (e.g. after many requests to the same domain). Verify these manually.
+    const botBlocked = /^(40[13]|429)$/.test(status);
     const ok = (/^[23]/.test(status) || botBlocked) && domainOk;
     if (!ok) bad++;
     const mark = !ok ? '✗' : botBlocked ? '⚠' : '✓';
-    console.log(`${mark} [${status}]${botBlocked ? ' [bot protection: verify manually]' : ''}${domainOk ? '' : ' [DOMAIN NOT ALLOWED]'} ${f.slug} → ${s.url}`);
+    console.log(`${mark} [${status}]${botBlocked ? (status === '429' ? ' [rate limited: verify manually]' : ' [bot protection: verify manually]') : ''}${domainOk ? '' : ' [DOMAIN NOT ALLOWED]'} ${f.slug} → ${s.url}`);
   }
 }
 console.log(`\n${bad} sources to check.`);

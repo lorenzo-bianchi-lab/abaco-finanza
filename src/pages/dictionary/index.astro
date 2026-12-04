@@ -39,7 +39,7 @@ const crumbs = [
       <p class="dict-lead">
         Clear definitions, worked examples and formulas for the concepts behind investing, the economy and personal
         finance.
-        {`${publishedCount} ${publishedCount === 1 ? 'term' : 'terms'} published, ${plannedCount} coming soon.`}
+        {`${publishedCount} ${publishedCount === 1 ? 'term' : 'terms'} published${plannedCount > 0 ? `, ${plannedCount} coming soon` : ''}.`}
       </p>
       <div class="dict-filter">
         <label for="dict-q">Filter terms</label>
