@@ -2,9 +2,9 @@ import type { APIRoute } from 'astro';
 import { url } from '@/lib/url';
 
 /**
- * Note: on a GitHub Pages *project* site this file is served at /abaco-finanza/robots.txt.
- * Crawlers only read robots.txt at the domain root, so it becomes effective with a
- * dedicated domain (see docs/ROADMAP.md).
+ * Crawlers only read robots.txt at the domain root: on the GitHub Pages project site it
+ * is served under the base path and has no effect; on a custom domain (SITE_BASE=/) it
+ * becomes effective. See docs/DEPLOY.md.
  */
 export const GET: APIRoute = ({ site }) => {
   const sitemap = new URL(url('/sitemap-index.xml'), site).toString();

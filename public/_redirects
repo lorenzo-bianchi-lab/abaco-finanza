@@ -1,0 +1,4 @@
+# Redirects for Cloudflare Pages (GitHub Pages ignores this file). See docs/DEPLOY.md.
+# The newsletter page was replaced by the RSS follow page on December 4, 2026.
+/newsletter /follow/ 301
+/newsletter/ /follow/ 301

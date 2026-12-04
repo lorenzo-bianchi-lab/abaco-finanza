@@ -13,15 +13,34 @@ import { url } from '@/lib/url';
   updatedAt={new Date('2026-12-03')}
 >
   <h2>How to Reach Us</h2>
-  <p>
-    Abaco has a single contact channel: the public <a href={SITE.issuesUrl} rel="noopener">issue tracker</a> of the
-    project repository on GitHub. Opening an issue requires a free GitHub account. There is no email address and no
-    contact form, so the site itself collects no data (see our <a href={url('/privacy-policy/')}>privacy policy</a>).
-  </p>
-  <p>
-    Issues are public: please do not include personal or financial details about yourself. For privacy requests, follow
-    the steps in section 1 of the privacy policy.
-  </p>
+  {
+    SITE.contactEmail ? (
+      <>
+        <p>
+          You can write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> or open an issue on the public
+          <a href={SITE.issuesUrl} rel="noopener">issue tracker</a> of the project repository on GitHub (a free GitHub
+          account is required). There is no contact form: how emails are handled is explained in our
+          <a href={url('/privacy-policy/')}>privacy policy</a>.
+        </p>
+        <p>
+          Issues are public: please do not include personal or financial details about yourself there. Send privacy
+          requests by email.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          Abaco has a single contact channel: the public <a href={SITE.issuesUrl} rel="noopener">issue tracker</a> of the
+          project repository on GitHub. Opening an issue requires a free GitHub account. There is no email address and no
+          contact form, so the site itself collects no data (see our <a href={url('/privacy-policy/')}>privacy policy</a>).
+        </p>
+        <p>
+          Issues are public: please do not include personal or financial details about yourself. For privacy requests,
+          follow the steps in section 1 of the privacy policy.
+        </p>
+      </>
+    )
+  }
 
   <h2>Report an Error</h2>
   <p>

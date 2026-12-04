@@ -6,9 +6,9 @@ import { satteri } from '@astrojs/markdown-satteri';
 import tailwindcss from '@tailwindcss/vite';
 import { baseLinksPlugin } from './src/lib/base-links-plugin.mjs';
 
-// GitHub Pages: https://lorenzo-bianchi-lab.github.io/abaco-finanza/
-const SITE_URL = 'https://lorenzo-bianchi-lab.github.io';
-const BASE = '/abaco-finanza';
+// Site address, base path and host come from environment variables (deploy.config.mjs):
+// GitHub Pages by default, Cloudflare Pages on a custom domain (docs/DEPLOY.md).
+import { BASE, HOSTING, SITE_URL } from './deploy.config.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -34,5 +34,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // Lets the policies name the right hosting provider (src/site.config.ts).
+    define: { __ABACO_HOSTING__: JSON.stringify(HOSTING) },
   },
 });

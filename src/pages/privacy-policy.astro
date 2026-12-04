@@ -2,42 +2,93 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import { SITE } from '@/site.config';
 import { url } from '@/lib/url';
+
+const onCloudflare = SITE.hosting === 'cloudflare-pages';
+const hostName = onCloudflare ? 'Cloudflare Pages' : 'GitHub Pages';
+const email = SITE.contactEmail;
 ---
 
 <PageLayout
   title="Privacy Policy"
-  description="How Abaco handles personal data: no trackers, no cookies, no forms and no email collection. Hosting by GitHub Pages."
+  description={`How Abaco handles personal data: no trackers, no cookies, no forms and no mailing list. Hosting by ${hostName}.`}
   path="/privacy-policy/"
   eyebrow="Legal"
   lead="Abaco is designed to collect as little as possible: no trackers, no cookies, no forms and no mailing list."
   updatedAt={new Date('2026-12-04')}
 >
   <h2>1. Who Is Responsible</h2>
-  <p>
-    The data controller for Abaco is {SITE.author.name}, who runs the site as a non-commercial university project. Abaco
-    has no postal or email contact point: all requests go through the project’s public
-    <a href={SITE.issuesUrl} rel="noopener">issue tracker on GitHub</a>.
-  </p>
-  <p>
-    Issues are public. If you want to exercise a privacy right, open an issue that says so <strong>without including any
-    personal data</strong>; we will reply in the issue to agree on a private way to continue.
-  </p>
+  {
+    email ? (
+      <>
+        <p>
+          The data controller for Abaco is {SITE.author.name}, who runs the site as a non-commercial university project.
+          You can write to <a href={`mailto:${email}`}>{email}</a> or open an issue on the project’s public
+          <a href={SITE.issuesUrl} rel="noopener">issue tracker on GitHub</a>.
+        </p>
+        <p>
+          Issues are public, so please send requests to exercise a privacy right by email rather than in an issue.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          The data controller for Abaco is {SITE.author.name}, who runs the site as a non-commercial university project.
+          Abaco has no postal or email contact point: all requests go through the project’s public
+          <a href={SITE.issuesUrl} rel="noopener">issue tracker on GitHub</a>.
+        </p>
+        <p>
+          Issues are public. If you want to exercise a privacy right, open an issue that says so <strong>without including
+          any personal data</strong>; we will reply in the issue to agree on a private way to continue.
+        </p>
+      </>
+    )
+  }
 
   <h2>2. What Data Is Processed</h2>
   <h3>Browsing data</h3>
-  <p>
-    The site is hosted on GitHub Pages, a service of GitHub, Inc. As stated in the
-    <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Pages documentation</a>,
-    when a page is visited, the visitor’s IP address is logged and stored by GitHub for security purposes. Abaco’s owner
-    has no access to these logs and does not use them. GitHub processes this data under the
-    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>.
-  </p>
+  {
+    onCloudflare ? (
+      <p>
+        The site and its domain are served by Cloudflare Pages, a service of Cloudflare, Inc. To deliver the pages and
+        protect its network, Cloudflare processes technical data about each request, such as the visitor’s IP address. For
+        this data Cloudflare acts as a processor on behalf of Abaco’s owner, under its
+        <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Customer Data Processing Addendum</a>
+        (version 6.4, effective April 3, 2026); its
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Privacy Policy</a> (effective November 4, 2025)
+        describes this processing and does not state a fixed retention period for these logs. Abaco adds no analytics
+        script, and its owner does not use this data to identify visitors.
+      </p>
+    ) : (
+      <p>
+        The site is hosted on GitHub Pages, a service of GitHub, Inc. As stated in the
+        <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Pages documentation</a>,
+        when a page is visited, the visitor’s IP address is logged and stored by GitHub for security purposes. Abaco’s
+        owner has no access to these logs and does not use them. GitHub processes this data under the
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>.
+      </p>
+    )
+  }
   <h3>Data you publish on GitHub</h3>
   <p>
     If you open an issue or comment on the project repository, what you write is public and is processed by GitHub under
     its own privacy statement. Abaco’s owner reads it only to answer your request and, where needed, to correct the
     site.
   </p>
+  {
+    email && (
+      <>
+        <h3>Emails you send us</h3>
+        <p>
+          If you write to {email}, we receive your email address, your name if you include it, the content of your
+          message and the technical data that comes with any email. We use them only to reply and, where needed, to
+          correct the site. Messages are received and stored by{' '}
+          {SITE.emailProviders.map((p, i) => (
+            <>{i > 0 && (i === SITE.emailProviders.length - 1 ? ' and ' : ', ')}<a href={p.privacyUrl} rel="noopener">{p.name}</a></>
+          ))}, under their own privacy policies.
+        </p>
+      </>
+    )
+  }
   <h3>What we don’t collect</h3>
   <ul>
     <li>No analytics, no tracking pixels and no advertising.</li>
@@ -51,9 +102,17 @@ import { url } from '@/lib/url';
   <h2>3. Purposes and Legal Bases</h2>
   <ul>
     <li>
-      <strong>Answering requests and reports</strong> made through GitHub, including corrections to the content: legitimate
-      interest in keeping the site accurate and in replying to readers (Article 6(1)(f) GDPR).
+      <strong>Answering requests and reports</strong> made through GitHub{email && ' or by email'}, including corrections
+      to the content: legitimate interest in keeping the site accurate and in replying to readers (Article 6(1)(f) GDPR).
     </li>
+    {
+      onCloudflare && (
+        <li>
+          <strong>Delivering the site securely</strong> through the hosting provider: legitimate interest in keeping the
+          site available and protected (Article 6(1)(f) GDPR).
+        </li>
+      )
+    }
     <li>
       <strong>Handling requests to exercise privacy rights</strong>: compliance with a legal obligation (Article 6(1)(c)
       GDPR).
@@ -65,6 +124,7 @@ import { url } from '@/lib/url';
     Issues and comments stay public in the repository until their author deletes them or the repository is removed; on
     request, we can delete an issue opened in the project. Any personal data exchanged privately to handle a privacy
     request is kept only as long as needed for that purpose, and no longer than 12 months.
+    {email && ' Emails are deleted no later than 12 months after the conversation ends, unless they are needed longer to handle a privacy request.'}
   </p>
 
   <h2>5. Transfers Outside the European Union</h2>
@@ -73,6 +133,23 @@ import { url } from '@/lib/url';
     relies on the European Commission’s standard contractual clauses (Implementing Decision (EU) 2021/914) for transfers
     of personal data from the European Union and also complies with the EU-U.S. Data Privacy Framework.
   </p>
+  {
+    onCloudflare && (
+      <p>
+        Cloudflare, Inc. is also based in the United States. Its privacy policy and data processing addendum state that it
+        complies with the EU-U.S. Data Privacy Framework and relies on the standard contractual clauses if that
+        certification lapses and for other international transfers.
+      </p>
+    )
+  }
+  {
+    email && (
+      <p>
+        The email services named in section 2 describe in their own privacy policies where messages are stored and how
+        transfers outside the European Union are safeguarded.
+      </p>
+    )
+  }
 
   <h2>6. Your Rights</h2>
   <p>

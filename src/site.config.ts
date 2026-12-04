@@ -18,8 +18,16 @@ export const SITE = {
   byline: 'By Lorenzo Bianchi · Abaco Editorial',
   repoUrl: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza',
   issuesUrl: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza/issues',
-  /** Editorial contact email. The owner chose GitHub issues as the only contact channel (December 2026). */
+  /**
+   * Editorial contact email. The owner chose GitHub issues as the only contact channel
+   * (December 3, 2026). To publish an address, set it here together with `emailProviders`:
+   * the contact page and the privacy policy pick both up (see docs/DEPLOY.md).
+   */
   contactEmail: null as string | null,
+  /** Services that receive and store the emails, named and linked in the privacy policy (e.g. a forwarding service and a mailbox provider). */
+  emailProviders: [] as { name: string; privacyUrl: string }[],
+  /** Hosting provider, from the HOSTING build variable (deploy.config.mjs). */
+  hosting: __ABACO_HOSTING__,
   /** Licenses chosen by the owner on December 3, 2026. */
   license: {
     content: {

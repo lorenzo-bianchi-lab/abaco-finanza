@@ -1,6 +1,9 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
+import { SITE } from '@/site.config';
 import { url } from '@/lib/url';
+
+const onCloudflare = SITE.hosting === 'cloudflare-pages';
 ---
 
 <PageLayout
@@ -9,7 +12,7 @@ import { url } from '@/lib/url';
   path="/cookie-policy/"
   eyebrow="Legal"
   lead="Abaco uses no cookies and no other tracking tools. That is why you won’t see a consent banner."
-  updatedAt={new Date('2026-12-03')}
+  updatedAt={new Date(onCloudflare ? '2026-12-04' : '2026-12-03')}
 >
   <h2>What Cookies Are</h2>
   <p>
@@ -26,10 +29,29 @@ import { url } from '@/lib/url';
   </p>
 
   <h2>Hosting</h2>
-  <p>
-    The site is hosted on GitHub Pages. The processing of technical browsing data by the hosting provider is described in
-    the <a href={url('/privacy-policy/')}>privacy policy</a>.
-  </p>
+  {
+    onCloudflare ? (
+      <>
+        <p>
+          The site is served by Cloudflare Pages. Cloudflare sets cookies only when specific security or performance
+          features are switched on, such as bot protection, visitor challenges, rate limiting by visitor, load balancing,
+          Always Online or waiting rooms (see Cloudflare’s
+          <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" rel="noopener">list of its cookies</a>).
+          None of these features is enabled for Abaco. If one ever had to be, the strictly necessary cookie it sets would
+          be listed on this page.
+        </p>
+        <p>
+          The processing of technical browsing data by the hosting provider is described in the
+          <a href={url('/privacy-policy/')}>privacy policy</a>.
+        </p>
+      </>
+    ) : (
+      <p>
+        The site is hosted on GitHub Pages. The processing of technical browsing data by the hosting provider is described
+        in the <a href={url('/privacy-policy/')}>privacy policy</a>.
+      </p>
+    )
+  }
 
   <h2>Changes</h2>
   <p>

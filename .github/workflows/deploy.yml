@@ -1,4 +1,5 @@
 # Builds the Astro site + Pagefind index and publishes it to GitHub Pages.
+# Once the site has moved to a custom domain, it publishes redirects instead (see above).
 name: Deploy to GitHub Pages
 
 on:
@@ -41,6 +42,14 @@ jobs:
 
       - name: Check internal links
         run: node scripts/check-links.mjs
+
+      # After the move to a custom domain (docs/DEPLOY.md), set the repository variable
+      # NEW_SITE_URL (e.g. https://www.example.com): this address then only redirects there.
+      - name: Turn this address into redirects to the new site
+        if: ${{ vars.NEW_SITE_URL != '' }}
+        env:
+          NEW_SITE_URL: ${{ vars.NEW_SITE_URL }}
+        run: node scripts/redirect-site.mjs "$NEW_SITE_URL"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6

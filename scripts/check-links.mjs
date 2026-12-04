@@ -5,9 +5,9 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { BASE_PATH as BASE } from '../deploy.config.mjs';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
-const BASE = '/abaco-finanza';
 
 if (!existsSync(DIST)) {
   console.error('dist/ folder not found: run `npm run build` first.');
