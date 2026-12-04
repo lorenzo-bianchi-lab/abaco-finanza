@@ -1,0 +1,186 @@
+---
+title: "How Stablecoins Work"
+description: "Follow a stablecoin from minting to redemption: who can redeem, what sits in the reserve, how MiCA protects holders, and why a run can break the peg."
+type: guide
+category: crypto
+subcategory: stablecoins
+tags: [stablecoins, crypto-assets, mica, e-money-tokens, reserves]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+keyTakeaways:
+  - "A fiat-backed stablecoin is minted when money flows in and burned when it is redeemed; the reserve should grow and shrink with the tokens in circulation."
+  - "Most holders trade on secondary markets, where the price can drift from the peg; arbitrage by the issuer’s direct customers pulls it back only while redemption works."
+  - "The reserve earns interest that stays with the issuer: under MiCA, issuers and providers may not pay holders interest on regulated stablecoins."
+  - "MiCA gives every e-money token holder a claim on the issuer, with redemption at par, at any time and for free, and sets rules on how reserves are held and disclosed."
+  - "A run starts when holders doubt they will be paid in full: if the reserve falls short and early redeemers still get par, the last holders absorb the whole gap."
+bottomLine: "A stablecoin is only as stable as the promise behind it: a safe, liquid, reachable reserve and a redemption right that holders can actually use. Arbitrage usually keeps the price near the peg, but when confidence cracks, the first to leave are paid and the last bear the losses. MiCA turns much of this into law for e-money tokens and asset-referenced tokens, and ESMA expects authorized providers to stop servicing tokens that do not comply. Yet a stablecoin remains a claim on a private issuer, without deposit insurance."
+faq:
+  - question: "Can anyone redeem a stablecoin directly with the issuer?"
+    answer: "Under MiCA, every holder of an e-money token can redeem at par with the issuer, at any time and without a fee, subject to identity checks. For some large stablecoins issued outside the EU, Federal Reserve staff found that only approved direct customers, mostly businesses, could redeem; everyone else had to sell at the going market price."
+  - question: "What happens to the reserve of an asset-referenced token if the issuer goes bankrupt?"
+    answer: "Under MiCA, the reserve is legally separate from the issuer’s own assets, so the issuer’s creditors cannot claim it, and holders keep a right of redemption against it. A redemption plan must treat all holders equitably and pay them from the sale of reserve assets, although payment can take time."
+sources:
+  - title: "MiCA (Interactive Single Rulebook)"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica"
+    accessedAt: 2026-12-04
+  - title: "Stablecoins on the rise: still small in the euro area, but spillover risks loom (Financial Stability Review, November 2025)"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2025/html/ecb.fsrbox202511_05~63636227b4.en.html"
+    accessedAt: 2026-12-04
+  - title: "III. Anchoring trust in money: innovation beyond stablecoins (Annual Economic Report 2026)"
+    publisher: "Bank for International Settlements (BIS)"
+    url: "https://www.bis.org/publ/arpdf/ar2026e3.htm"
+    accessedAt: 2026-12-04
+  - title: "Primary and Secondary Markets for Stablecoins (FEDS Notes, February 23, 2024)"
+    publisher: "Board of Governors of the Federal Reserve System"
+    url: "https://www.federalreserve.gov/econres/notes/feds-notes/primary-and-secondary-markets-for-stablecoins-20240223.html"
+    accessedAt: 2026-12-04
+  - title: "Opinion on the provision of crypto asset services in relation to non-MiCA-compliant asset-referenced tokens and e-money tokens (ESMA75-113276571-1742)"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/sites/default/files/2026-10/ESMA75-113276571-1742_Opinion_on_the_provision_of_crypto_asset_services_in_relation_to_non-MiCA-compliant_asset-referenced_tokens_and_e-money_tokens.pdf"
+    accessedAt: 2026-12-04
+relatedTerms: [stablecoin, mica-regulation, blockchain, bitcoin, digital-euro, deposit-insurance, etf, interest-rate, bank-transfer]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+A stablecoin makes a simple promise: one token should always be worth one euro, one dollar, or another fixed reference. Keeping it depends on a chain of actors and assets: an issuer, a reserve, banks, trading platforms, and holders who decide each day whether they still trust the peg.
+
+The [stablecoin](/terms/stablecoin/) entry defines the main models; this guide follows the money. It explains how tokens are created and destroyed, who can redeem them, what reserves hold and how they are checked, what the EU's MiCA rules require, and why a run can break a peg within hours.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## The Life Cycle of a Stablecoin
+
+Most stablecoins in circulation are **fiat-backed**: each token is matched by money or short-term assets held by a company, the issuer. Their life has three stages:
+
+1. **Issuance, or minting.** A customer sends €1 million to the issuer's bank account. The issuer creates 1 million new tokens on a [blockchain](/terms/blockchain/) and credits them to the customer's address. The money goes into the reserve.
+2. **Circulation.** The tokens pass from address to address without the issuer taking part: they are traded on platforms, used to settle crypto trades, or parked between trades.
+3. **Redemption, or burning.** A holder returns tokens to the issuer and receives money in exchange. The issuer destroys the tokens and pays out of the reserve.
+
+In a sound design, tokens and reserve rise and fall together. For asset-referenced tokens, MiCA requires every issuance or redemption to be matched by a corresponding change in the reserve.
+
+### Primary and Secondary Markets
+
+Minting and redemption with the issuer make up the **primary market**. Trading between holders, on platforms or directly, makes up the **secondary market**, where the price can drift away from the peg.
+
+For the large dollar stablecoins, the primary market is not open to everyone. A 2024 note by Federal Reserve staff found that direct access was limited to customers who had passed the issuer's onboarding, typically businesses such as exchanges, fintech firms, and institutional traders. Retail holders went through intermediaries, so their exit price was the market price.
+
+**Arbitrage** links the two markets. Below the peg, direct customers can buy tokens cheaply and redeem them at full value; above it, they can mint and sell. Both trades pull the price back, but only while redemption works smoothly.
+
+## Three Designs, Three Kinds of Backing
+
+| Design | What backs the token | Who can create new tokens | Main weakness |
+|---|---|---|---|
+| Fiat-backed | A reserve of bank deposits and short-term securities held by the issuer | The issuer, for its direct customers | Quality and accessibility of the reserve; trust in the issuer |
+| Crypto-collateralized | Other crypto-assets locked in a smart contract, worth more than the tokens issued | Any user who locks up collateral | Sudden falls in collateral prices; software and price-feed failures |
+| Algorithmic | Rules that expand or shrink supply, often tied to a second token | The protocol itself | Nothing outside the system supports the price once confidence goes |
+
+Designs can also be chained: a coin that accepts another stablecoin as collateral inherits its risks, as the 2023 episode below shows.
+
+## What Sits in the Reserve
+
+According to a box in the European Central Bank's (ECB) Financial Stability Review of November 2025, the reserves of the two largest dollar stablecoins consisted mainly of U.S. Treasury bills, reverse repurchase agreements (very short-term loans backed by securities), money market fund shares, cash, and bank deposits. The two issuers ranked among the largest holders of Treasury bills, with reserves comparable to those of the biggest money market funds.
+
+These assets earn interest, but the holders do not. MiCA bars issuers of e-money tokens (EMTs) and asset-referenced tokens (ARTs), and crypto-asset service providers dealing in them, from granting interest; any benefit linked to how long someone holds the token counts as interest. The reserve income stays with the issuer: it is the heart of the business model.
+
+<Callout type="example" title="How a fictional issuer earns its income">
+
+Beta Money, a fictional e-money institution, has €200 million of euro e-money tokens in circulation. It keeps 30% of the funds, €60 million, in bank deposits and invests the remaining €140 million in short-term government securities.
+
+Suppose deposits earn 1.5% a year and the securities 2%, hypothetical rates held constant. The reserve then earns €900,000 on deposits plus €2.8 million on securities: €3.7 million a year, or 1.85% of the tokens in circulation. Holders receive nothing. Costs and taxes are ignored, and lower [interest rates](/terms/interest-rate/) would shrink the income.
+
+</Callout>
+
+An advertised "yield" on a MiCA stablecoin therefore does not come from the token itself. The Bank for International Settlements (BIS) points, for example, to decentralized finance lending pools, where stablecoins are lent out to borrowers, adding credit and software risk.
+
+## Attestations, Audits, and Disclosure
+
+Holders cannot inspect a reserve, so they rely on reports. An **attestation** is a narrower accountant's report, typically on whether the reserve covered the tokens outstanding on a given date; an **audit** also tests the issuer's records and controls. Neither shows what happens between reporting dates.
+
+For asset-referenced tokens, MiCA sets minimum standards. The issuer must:
+
+- publish on its website the number of tokens in circulation and the value and composition of the reserve, updated at least monthly;
+- commission an independent audit of the reserve every six months, report it to its supervisor, and publish the results;
+- value the reserve at market prices, never at amortized cost (the purchase price adjusted over time), and keep it at least equal to the holders' claims;
+- keep the reserve legally separate from its own assets, so its creditors cannot reach it, with a separate pool for each token.
+
+E-money institutions that issue EMTs classified as significant, because of their size or reach, come under the same reserve rules, including the audit every six months. Other EMT issuers follow the simpler rules shown below.
+
+## Stablecoins Under MiCA
+
+The EU's Markets in Crypto-Assets Regulation, described in the [MiCA](/terms/mica-regulation/) entry, sorts stablecoins into EMTs, which reference a single official currency, and ARTs, which reference anything else, such as a basket of currencies or commodities. For holders, the practical differences concern redemption and the reserve:
+
+| Feature | E-money token (EMT) | Asset-referenced token (ART) |
+|---|---|---|
+| Who can redeem | Every holder, through a claim on the issuer | Every holder, against the issuer and, if it cannot meet its obligations, against the reserve |
+| Redemption value | Par value, paid in money that is not e-money | Market value of the referenced assets, paid in money or by delivering those assets |
+| Timing and fee | At any time, without a fee | At any time, without a fee |
+| How funds are held | At least 30% in separate bank accounts; the rest in highly liquid, low-risk instruments in the same currency | A segregated reserve at least equal to holders' claims, valued at market prices |
+| Ongoing disclosure | Redemption conditions stated prominently in the white paper | Monthly reserve figures and an audit every six months |
+| Interest to holders | Prohibited | Prohibited |
+
+For holders of an EMT, this changes a key point: the right to redeem at par does not depend on being a large direct customer of the issuer.
+
+### Tokens That Do Not Comply
+
+Not every stablecoin traded worldwide meets these requirements. In an opinion of October 8, 2026, the European Securities and Markets Authority (ESMA) stated that authorized crypto-asset service providers should provide no service at all, from trading to custody, for EMTs or ARTs that do not comply with MiCA, because warnings cannot replace missing safeguards such as redemption rights and reserves.
+
+ESMA asked national supervisors to require remaining exposures to be cleared up within three months of the opinion's publication, with any continuing service limited to selling, converting, transferring, or withdrawing existing holdings. A token that disappears from a platform's buy list may therefore stay sellable only for a limited time. How to check a provider is covered in [MiCA: what changes for crypto users](/crypto/mica-what-changes/).
+
+### Outside the EU
+
+The BIS notes that the EU, Hong Kong, Japan, Singapore, the United Kingdom, and the United States all combine par redemption, full reserve backing, and limits on interest. Details still differ, and the ECB warns that this invites regulatory arbitrage.
+
+## De-Pegging and Runs
+
+A stablecoin's weak point is confidence. The ECB describes the core vulnerability as a loss of confidence that tokens can be redeemed at par, which can set off a run and a de-pegging at the same time. To pay redeeming holders, the issuer must sell reserve assets quickly, a **fire sale** that can depress their prices and spread stress to the markets where they trade.
+
+Runs follow a harsh logic: if the reserve falls short and holders are paid in full in order of arrival, the first to leave lose nothing and the last absorb the entire gap.
+
+<Callout type="example" title="A run on a fictional stablecoin">
+
+Kappa, a fictional euro stablecoin issued outside the EU and outside MiCA, has 100 million tokens in circulation. Its reserve holds €10 million in cash and €90 million in short-term corporate debt. A borrower's default cuts the value of that debt by 5%, to €85.5 million, so the reserve is worth €95.5 million: 95.5 cents per token, a gap of €4.5 million.
+
+Kappa keeps paying €1 per token to whoever redeems first:
+
+| Stage | Tokens left | Reserve left | Reserve per remaining token |
+|---|---|---|---|
+| Before the run | 100 million | €95.5 million | €0.955 |
+| After 40 million are redeemed at €1 | 60 million | €55.5 million | €0.925 |
+| After a further 30 million | 30 million | €25.5 million | €0.85 |
+
+The €4.5 million gap never shrinks; it falls on fewer and fewer holders, so each redemption makes waiting costlier. A fire sale below the debt's reduced value would widen the gap.
+
+</Callout>
+
+Had all holders been treated alike, each would have received 95.5 cents. MiCA tackles the problem from two sides. The reserve must be worth at least the holders' claims at market prices at all times. ART issuers must also keep a redemption plan that ensures equitable treatment of all holders and timely payment from the sale of the reserve if the issuer can no longer meet its obligations.
+
+### Two Episodes
+
+The best-known failure is that of TerraUSD, an algorithmic stablecoin that collapsed in 2022 together with LUNA, the token that served as its reserve asset; the stablecoin entry describes the mechanism.
+
+A fiat-backed coin was tested in March 2023. According to the Federal Reserve staff note, on March 10, 2023, the issuer of USDC, one of the two largest dollar stablecoins, announced that it could not wire out $3.3 billion of its roughly $40 billion in reserves, held at Silicon Valley Bank, a U.S. bank that had just failed. USDC fell below 90 cents on secondary markets and recovered over about three days; its issuance and redemption depended on the working hours of U.S. banks. DAI, a crypto-collateralized stablecoin that users could also mint by depositing USDC, fell at a similar pace.
+
+A reserve of safe assets is only as good as access to it. A holder who sold 5,000 tokens at $0.90 during the episode received $4,500, a loss of $500, or 10%; one who held on saw the price return to $1 within days, a recovery no one could count on in advance.
+
+### Size, Concentration, and the Euro
+
+The BIS put total stablecoin market capitalization at around $320 billion at the end of May 2026 and reported that 99.4% of fiat-backed stablecoins, by market value, are pegged to the U.S. dollar. In November 2025, the ECB counted two issuers accounting for around 90% of all stablecoins in circulation, while euro-denominated stablecoins totaled only around €395 million.
+
+The BIS also notes that secondary market prices deviate from par and redemption frictions are common, so current designs resemble shares in an [exchange-traded fund](/terms/etf/) more than a means of payment.
+
+## Practical Checks Before Holding a Stablecoin
+
+A few questions help tell stablecoins apart:
+
+- **Which category is it?** Check whether the token is an EMT or ART issued under MiCA; the ESMA register lists authorized issuers and white papers (see [cryptocurrency risks](/crypto/cryptocurrency-risks/)).
+- **Who can redeem, and how?** For an EMT, the white paper must state the redemption conditions prominently. Look for minimum amounts, timing, and the currency of payment.
+- **What is in the reserve?** Check how often it is reported, and whether by audit or attestation.
+- **Which blockchain?** The BIS notes that a token on one blockchain is not equivalent to one of the same name on another; bridges between chains add technical risk.
+- **Where does any yield come from?** MiCA stablecoins pay no interest, so a return comes from lending or other risky activities.
+
+Finally, a stablecoin is not a bank account: [deposit insurance](/terms/deposit-insurance/) does not apply.

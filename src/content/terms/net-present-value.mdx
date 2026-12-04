@@ -1,0 +1,150 @@
+---
+title: "Net Present Value (NPV)"
+description: "Net present value (NPV) converts a project’s future cash flows into today’s money and subtracts its cost. Learn the formula, the decision rule, and NPV vs. IRR."
+type: term
+category: corporate-finance
+subcategory: valuation
+tags: [valuation, capital-budgeting, discounting, cash-flow, investment-appraisal]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+aka: ["NPV", "net present worth"]
+keyTakeaways:
+  - "Net present value (NPV) is the sum of an investment’s expected cash flows, each discounted back to today, minus the money spent up front."
+  - "Discounting reflects the time value of money: a euro received in the future is worth less than a euro today, because today’s euro could be invested in the meantime."
+  - "The discount rate is the return investors could expect elsewhere on an investment of similar risk; for a company, it is often its weighted average cost of capital (WACC)."
+  - "A positive NPV means the project is expected to earn more than the required return and add value; a negative NPV means it is expected to fall short."
+  - "NPV is highly sensitive to the discount rate and to forecasts. Unlike the internal rate of return (IRR), it measures value in euros, which makes it more reliable for comparing projects."
+bottomLine: "Net present value answers a simple question: after accounting for the time value of money and the return available elsewhere, does an investment leave its owners better off? It forces the analyst to spell out cash flows, timing, and the required return, and its result is in euros, which makes projects comparable. Its weakness is that every input is an estimate. A single NPV should therefore always come with a sensitivity analysis showing how the answer changes with the discount rate and the main forecasts."
+faq:
+  - question: "What does a negative NPV mean?"
+    answer: "It means the investment is expected to return less than the discount rate, not necessarily that it loses money. At a 12% rate, Delta Foods’ packaging line would still bring in more cash than it costs, but its NPV of about −€13,678 shows it would earn less than investors could expect elsewhere for the same risk."
+  - question: "What is the profitability index?"
+    answer: "The profitability index divides the present value of future cash flows by the initial investment. For the packaging line at 8%, it is €537,688 ÷ €500,000, or about 1.08. A value above 1 corresponds to a positive NPV; the index helps rank projects when capital is limited."
+  - question: "Should NPV use nominal or real figures?"
+    answer: "Either, as long as cash flows and the discount rate are consistent. Cash flows that include expected inflation call for a nominal rate; cash flows in constant prices call for a real rate. Mixing the two is a common error that distorts the result."
+  - question: "Where is NPV used besides corporate investment decisions?"
+    answer: "The same discounting logic prices bonds, values whole companies through discounted cash flow models, and appraises public infrastructure. Under IFRS, the impairment standard IAS 36 measures an asset’s value in use as the present value of the cash flows it is expected to generate."
+sources:
+  - title: "Guide to Cost-Benefit Analysis of Investment Projects: Economic appraisal tool for Cohesion Policy 2014-2020"
+    publisher: "European Commission (Directorate-General for Regional and Urban Policy)"
+    url: "https://ec.europa.eu/regional_policy/sources/studies/cba_guide.pdf"
+    accessedAt: 2026-12-04
+  - title: "IAS 36 Impairment of Assets"
+    publisher: "IFRS Foundation"
+    url: "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/"
+    accessedAt: 2026-12-04
+  - title: "Measuring and interpreting the cost of equity in the euro area"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/press/economic-bulletin/articles/2018/html/ecb.ebart201804_02.en.html"
+    accessedAt: 2026-12-04
+relatedTerms: [wacc, compound-interest, rate-of-return, interest-rate, inflation, cash-flow-statement, bond, ebitda]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is Net Present Value (NPV)?
+
+Net present value (NPV) is the value today of all the cash an investment is expected to generate, minus the cash needed to start it. Each future amount is discounted at a rate that reflects the return available elsewhere for the same risk.
+
+Companies use NPV to decide whether to build a plant, launch a product, or buy equipment. Governments use it to appraise infrastructure, and analysts apply the same logic to value bonds and whole companies.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Net Present Value Works
+
+### The Time Value of Money
+
+A euro today is worth more than a euro next year, because today's euro can be invested and earn a return in the meantime. Discounting runs [compound interest](/terms/compound-interest/) in reverse. At 5% a year, €1,000 received in one year is worth €952.38 today, since €952.38 invested at 5% grows to €1,000. The same €1,000 received in three years is worth only €863.84 today.
+
+The further away a payment is, and the higher the rate, the less it is worth now. NPV applies this adjustment to every cash flow of a project and adds up the results.
+
+### Choosing the Discount Rate
+
+The discount rate is the **opportunity cost of capital**: the return investors give up by putting money into this project instead of an alternative with similar risk. A company often starts from its [weighted average cost of capital (WACC)](/terms/wacc/), the blended return required by its lenders and shareholders, and raises the rate for riskier projects. An ECB analysis of the euro area cost of equity notes that firms weigh what their capital costs against the return they expect from new investment.
+
+Public bodies set reference rates too. For EU cohesion policy projects in the 2014–2020 programming period, the European Commission's cost-benefit guide recommended a real discount rate of 4% as the benchmark for the long-term opportunity cost of capital in financial analysis, while allowing other values where justified.
+
+### Which Cash Flows to Count
+
+NPV uses **cash**, not accounting profit. Depreciation is left out, because the cash was spent when the asset was bought; what counts is the purchase itself, the cash from sales, operating costs, taxes, money tied up in inventories and receivables, and any resale value at the end. Only **incremental** flows matter: those that happen because of the project. Money already spent, such as a completed feasibility study, is a **sunk cost** and is ignored. For where these items appear in a company's accounts, see the [cash flow statement](/terms/cash-flow-statement/).
+
+## NPV Formula and Calculation
+
+<Formula tex="NPV = \sum_{t=0}^{T} \frac{CF_t}{(1+r)^t} = -I_0 + \sum_{t=1}^{T} \frac{CF_t}{(1+r)^t}" caption="Net present value" label="NPV equals the sum of each period's cash flow divided by one plus the discount rate raised to the number of periods">
+
+- **CF t**: the net cash flow in period t, positive for money coming in and negative for money going out.
+- **I 0**: the initial investment, paid today (period 0) and therefore not discounted.
+- **r**: the discount rate per period.
+- **T**: the last period of the project.
+
+</Formula>
+
+The decision rule follows directly:
+
+- **NPV above zero**: the project is expected to earn more than the required return and add value.
+- **NPV equal to zero**: it is expected to earn exactly the required return.
+- **NPV below zero**: it is expected to earn less, and the capital would be better used elsewhere.
+
+## Example of NPV
+
+<Callout type="example" title="Delta Foods Ltd., a fictional food producer">
+
+Delta Foods is considering a new packaging line that costs €500,000 today. It expects the after-tax cash flows below, received at the end of each year; the last one includes the resale value of the equipment. The discount rate is 8%.
+
+| Year | Cash flow | Discount factor at 8% | Present value |
+|---|---|---|---|
+| 0 | −€500,000 | 1.0000 | −€500,000 |
+| 1 | €120,000 | 0.9259 | €111,111 |
+| 2 | €150,000 | 0.8573 | €128,601 |
+| 3 | €160,000 | 0.7938 | €127,013 |
+| 4 | €140,000 | 0.7350 | €102,904 |
+| 5 | €100,000 | 0.6806 | €68,058 |
+| **NPV** | | | **€37,688** |
+
+Without discounting, the line returns €670,000 on €500,000, an apparent surplus of €170,000. Discounted at 8%, the inflows are worth €537,688 today, and the NPV is €37,688 (totals are rounded). The project passes the test, provided the forecasts hold.
+
+</Callout>
+
+## Sensitivity to the Discount Rate
+
+Because distant cash flows are divided by large factors, a small change in the rate can move the NPV a lot. For Delta Foods' packaging line:
+
+| Discount rate | NPV |
+|---|---|
+| 4% | €98,173 |
+| 6% | €66,665 |
+| 8% | €37,688 |
+| 10% | €10,982 |
+| 12% | −€13,678 |
+| 14% | −€36,493 |
+
+The NPV turns negative at a rate of about 10.9%. That break-even rate is the project's **internal rate of return** (IRR). Projects with long lives or with most of their cash arriving late, such as infrastructure or research, are the most sensitive. The forecasts deserve the same scrutiny: if every inflow were 10% lower, the NPV at 8% would fall to about −€16,081.
+
+## NPV vs. IRR
+
+The IRR is the discount rate that makes the NPV exactly zero:
+
+<Formula tex="0 = \sum_{t=0}^{T} \frac{CF_t}{(1+IRR)^t}" caption="Internal rate of return" label="The IRR is the rate at which the discounted cash flows sum to zero" />
+
+For a single project with an outflow followed by inflows, the two methods give the same accept-or-reject answer: Delta Foods' line has an IRR of about 10.9%, above the 8% required return, and a positive NPV. They can disagree when projects compete.
+
+Suppose a fictional company can use one site for one of two projects, with a required return of 8%. The small project costs €10,000 and returns €13,000 in a year: an IRR of 30% and an NPV of €2,037. The large project costs €100,000 and returns €120,000: an IRR of only 20%, but an NPV of €11,111. The IRR favors the small project, while the large one adds more value.
+
+| Feature | NPV | IRR |
+|---|---|---|
+| Result | An amount in euros | A percentage |
+| Requires a discount rate | Yes | Only to compare against |
+| Reflects project size | Yes | No |
+| Problems | Sensitive to the rate chosen | Can have several values, or none, when cash flows change sign more than once |
+
+The European Commission's cost-benefit guide makes a similar point: it describes the IRR as an indicator to use with caution and relies on net present values to rank alternative options.
+
+## Advantages and Disadvantages of NPV
+
+NPV is widely used for investment decisions, by companies and in public project appraisal, but it is only as good as its inputs.
+
+<ProsCons pros={['Accounts for the time value of money and for risk through the discount rate', 'Gives a result in euros that can be added up and compared across projects', 'Uses cash flows rather than accounting profit', 'Works with uneven cash flows and changing rates']} cons={['Depends on forecasts of cash flows that may prove wrong', 'Highly sensitive to the discount rate, which must itself be estimated', 'A single figure hides the range of possible outcomes', 'Ignores the value of flexibility, such as the option to expand or abandon a project later']} />
+
+Analysts therefore present NPV alongside a sensitivity analysis or scenarios. The same technique, applied to a whole business, is the basis of the discounted cash flow method explained in [how to value a company](/corporate-finance/company-valuation/).

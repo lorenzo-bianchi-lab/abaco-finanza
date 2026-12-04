@@ -1,0 +1,213 @@
+---
+title: "What Are Derivatives and Why Are They Risky?"
+description: "Learn how forwards, futures, options, swaps, and CFDs work, why they can cost retail investors more than they invest, and which EU rules apply."
+type: guide
+category: markets
+subcategory: derivatives
+tags: [derivatives, risk, leverage, cfds, regulation]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+keyTakeaways:
+  - "A derivative is a contract whose value depends on an underlying asset or event, such as a share, an index, an interest rate, a currency, a commodity, or a borrower’s default."
+  - "The main families are forwards, futures, options, swaps, and contracts for difference (CFDs); some trade on exchanges, others over the counter between two parties."
+  - "Companies and financial institutions use derivatives mostly to hedge risks they already bear; for private investors, they are usually a leveraged way to bet on prices."
+  - "The key risks for retail investors are leverage, margin calls, losses that can exceed the money invested, complex pricing, counterparty risk, and costs."
+  - "EU rules require firms to assess whether a derivative is appropriate for a client, restrict how CFDs are sold to retail clients, and, through EMIR, make the over-the-counter market more transparent and safer."
+bottomLine: "Derivatives are contracts that move risk from one party to another. For a company with a real exposure to hedge, they can reduce uncertainty; for a private investor betting on prices, they usually add leverage, complexity, and costs, and some can cost more than the money put in. EU rules require firms to check whether a product is appropriate, cap leverage and losses on CFDs sold to retail clients, and make the over-the-counter market more transparent, but none of them removes market risk. Before trading any derivative, it pays to work out the full exposure, the worst-case loss, and every cost."
+faq:
+  - question: "Are derivatives always speculative?"
+    answer: "No. Many derivatives are used to reduce risk: a company can fix the interest rate on a loan, an importer the exchange rate of a future payment, a farmer the price of a harvest. The same contract is a hedge when it offsets an existing exposure and a speculation when it creates a new one."
+  - question: "Can a retail investor lose more than the money invested?"
+    answer: "It depends on the product. A bought option can lose at most its premium. Futures, written options, and forwards can lose more than the margin deposited. For CFDs sold to retail clients in the EU, negative balance protection limits losses to the funds in the CFD account."
+sources:
+  - title: "I derivati"
+    publisher: "Consob"
+    url: "https://www.consob.it/web/investor-education/derivati"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Article 25 Assessment of suitability and appropriateness and reporting to clients"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-25-assessment-suitability-and"
+    accessedAt: 2026-12-04
+  - title: "ESMA adopts final product intervention measures on CFDs and binary options"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options"
+    accessedAt: 2026-12-04
+  - title: "Opzioni binarie e Contratti per Differenza: la Consob adotta misure di divieto e restrizione (comunicato stampa del 21 giugno 2019)"
+    publisher: "Consob"
+    url: "https://www.consob.it/web/area-pubblica/dettaglio-news/-/asset_publisher/qjVSo44Lk1fI/content/comunicato-stampa-21-6-2019/10194"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Derivatives / EMIR"
+    publisher: "European Commission"
+    url: "https://finance.ec.europa.eu/financial-markets/financial-markets-policy/post-trade-services/derivatives-emir_en"
+    accessedAt: 2026-12-04
+relatedTerms: [option, futures, leverage, volatility, short-selling, euribor, interest-rate, etf, bid-ask-spread]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+Derivatives sound abstract, yet they run through the whole financial system. A company that fixes the interest rate on its loan, an importer that locks in an exchange rate, and an investor who bets on a stock index with a small deposit are all using them. The same kind of contract that reduces risk for one user can multiply it for another.
+
+This guide explains what derivatives are, how the main types work, and what they are used for. It then shows why they are risky for private investors, with a worked example of leverage, and closes with the EU rules that apply and the questions to ask before trading.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## What a Derivative Is
+
+A derivative is a contract between two parties whose value depends on, or derives from, something else: the **underlying**. The underlying can be a share, a stock index, a bond, an interest rate, a currency, a commodity, or an observable event such as a borrower's default.
+
+Three features set derivatives apart from shares or bonds:
+
+- **The exposure is larger than the payment.** A derivative refers to a **notional** amount, the value of the underlying it covers, which is usually much larger than the money paid or deposited to enter it.
+- **The payoff follows a formula.** Gains and losses depend on how the underlying moves relative to a price fixed in the contract, and for some derivatives the relationship is not proportional.
+- **One side's gain is the other side's loss.** Before costs, what one party makes, the other loses. A derivative creates no wealth of its own: it transfers risk from one party to another.
+
+## The Main Types of Derivatives
+
+### Forwards
+
+A forward is an agreement to buy or sell a set quantity of an asset at a set price on a future date, negotiated directly between two parties. Its terms can be tailored, for example to the amount and date of a payment in a foreign currency. Forwards are traded over the counter (OTC), away from exchanges, so each party depends on the other to honor the deal.
+
+### Futures
+
+A [futures contract](/terms/futures/) is a forward in standardized form, traded on an exchange. A clearing house stands between buyer and seller, and gains and losses are settled every day through margin payments. Both sides remain bound until they close the position.
+
+### Options
+
+An [option](/terms/option/) gives its buyer the right, but not the obligation, to buy (a call) or sell (a put) an asset at a set price by a set date, in exchange for a premium. The buyer can lose at most the premium; the seller, or writer, can lose much more. Options trade both on exchanges and OTC.
+
+### Swaps
+
+A swap is an agreement to exchange two streams of payments over a period. In the simplest form of **interest rate swap**, one party pays a fixed rate and the other a floating rate, such as [Euribor](/terms/euribor/), both calculated on the same notional amount; only the difference changes hands. Other swaps exchange currencies or provide protection against a borrower's default (credit default swaps). Swaps are OTC contracts, used mainly by banks, companies, and institutional investors.
+
+<Callout type="example" title="An interest rate swap">
+
+A fictional company, Beta Srl, has a €1 million loan at Euribor plus a margin. To protect itself against rising rates, it agrees a swap with a bank: it pays a fixed 2.5% a year on €1 million and receives Euribor. If Euribor is 2% at a reset date, the company pays the bank the 0.5-point difference, €5,000 for the year. If Euribor rises to 3.5%, the company receives €10,000, which offsets the higher interest on its loan. Either way, its borrowing cost is fixed at 2.5% plus the loan margin. The rates are hypothetical, with annual payments assumed.
+
+</Callout>
+
+### Contracts for Difference (CFDs)
+
+A CFD is a contract between a client and a provider that pays the difference between an asset's price when a position is opened and when it is closed. The client never owns the asset. CFDs on shares, indexes, currencies, commodities, and crypto-assets are sold online to private investors, usually with high leverage. They are OTC products: the provider sets the prices and is typically the client's counterparty, and keeping a position open overnight usually incurs a financing charge.
+
+### A Comparison
+
+| Type | Where traded | Standardized | What the buyer pays up front | Can losses exceed the amount paid? |
+|---|---|---|---|---|
+| Forward | OTC | No | Usually nothing; collateral may be required | Yes |
+| Futures | Exchange | Yes | Margin | Yes |
+| Option, bought | Exchange or OTC | On exchanges | Premium | No |
+| Option, written | Exchange or OTC | On exchanges | Nothing; the writer receives the premium and posts margin | Yes |
+| Swap | OTC | Partly | Usually nothing; collateral may be required | Yes |
+| CFD | OTC, with a provider | Set by the provider | Margin | For EU retail clients, no more than the funds in the CFD account |
+
+Derivatives also sit inside products sold as ordinary securities. Leveraged and inverse ETFs use them to multiply or reverse an index's daily return; certificates, covered warrants, and structured bonds embed them. They bring the same mechanics into a familiar wrapper.
+
+## What Derivatives Are Used For
+
+Consob's investor education material distinguishes three purposes:
+
+- **Hedging**: reducing a risk one already bears. An exporter can sell foreign currency forward to fix the value of a future payment, an airline can lock in fuel costs, and an investor can buy puts to limit losses on a portfolio.
+- **Speculation**: deliberately taking on risk to profit from an expected price move, usually with leverage.
+- **Arbitrage**: exploiting price gaps between a derivative and its underlying through combined trades. Such gaps are small and short-lived, and the activity is largely the domain of professional traders.
+
+The same contract can serve any of these purposes. What matters is whether it offsets an existing exposure or creates a new one. A private investor trading index futures or CFDs online usually has nothing to hedge: the contract adds risk.
+
+## Why Derivatives Are Risky for Retail Investors
+
+### Leverage
+
+With derivatives, a small deposit controls a large notional exposure. At 10:1, a 1% move in the underlying becomes a 10% gain or loss on the investor's money. [Leverage](/terms/leverage/) magnifies losses exactly as much as gains.
+
+### Margin Calls and Forced Closures
+
+Leveraged positions are revalued daily or even continuously. When losses eat into the margin, the investor must add money at short notice, or the broker closes the position. A temporary dip can thus become a permanent loss, even if prices recover the next day.
+
+### Losses Beyond the Amount Invested
+
+With futures, written options, and forwards, nothing caps the loss at the deposit. A sudden move, an overnight price gap, or a trading halt can push losses past the margin before the position can be closed, and the investor then owes the difference.
+
+### Complexity
+
+The value of a derivative moves with its underlying according to a formula that differs from product to product, and Consob describes estimating that value as complex. Options are a clear case: their prices also depend on time, [volatility](/terms/volatility/), and interest rates, so a bought option can lose value even when the underlying moves the right way, if it moves too slowly or volatility falls. For OTC products, the client often has no independent price to check the provider's quotes against.
+
+### Counterparty and Liquidity Risk
+
+Exchange-traded derivatives are guaranteed by a clearing house. OTC contracts, including CFDs, depend on the counterparty's ability to pay, and a position can usually be closed only with the same provider, at its prices. In stressed markets, quotes widen and liquidity dries up just when investors most want to exit.
+
+### Costs
+
+Commissions, the [bid-ask spread](/terms/bid-ask-spread/), overnight financing on CFDs, and the cost of rolling futures are charged on the full notional amount, not on the margin. A cost of 0.1% on a €20,000 position is €20 per trade, or 1% of a €2,000 margin; twenty trades a month would consume €400, 20% of the margin, before any market move.
+
+### Sales Pressure and Scams
+
+Leveraged products are often promoted aggressively online, and fake trading platforms imitate them. Before opening an account, check that the firm is authorized on the registers of Consob, the Bank of Italy, or ESMA; the guide [online financial scams](/banking/online-financial-scams/) explains how.
+
+## A Numerical Example: Same Market, Different Exposure
+
+<Callout type="example" title="€2,000 invested directly or used as margin">
+
+An investor has €2,000 and expects a fictional stock index to rise. There are two ways to act on that view:
+
+- **A**: invest the €2,000 in a fund that tracks the index.
+- **B**: use the €2,000 as margin on a futures contract with a notional value of €20,000, a leverage of 10:1.
+
+Results at the end of the period, ignoring costs and assuming no margin calls along the way:
+
+| Index move | A: €2,000 invested | B: €2,000 margin on €20,000 |
+|---|---|---|
+| +5% | +€100 (+5%) | +€1,000 (+50%) |
+| −5% | −€100 (−5%) | −€1,000 (−50%) |
+| −10% | −€200 (−10%) | −€2,000 (−100%) |
+| −12% | −€240 (−12%) | −€2,400 (−120%): €400 owed beyond the margin |
+
+A 10% fall costs investor A a tenth of the money and investor B all of it. In practice, investor B would face margin calls well before that point and would have to add money or be closed out. With a CFD sold to a retail client in the EU, the position would be closed once the account's funds fell to half the required margin, and the loss could not exceed the funds in the account.
+
+The figures are hypothetical and say nothing about future returns.
+
+</Callout>
+
+## How EU Rules Protect Retail Investors
+
+### The Appropriateness Test
+
+Under the Markets in Financial Instruments Directive (MiFID II), a firm that gives advice or manages a portfolio must assess suitability. A firm that only executes or receives a client's orders must assess **appropriateness** under Article 25(3): it must ask about the client's knowledge and experience with the product or service and warn the client if it judges the product inappropriate, or if the information provided is not enough to judge. A warning does not by itself stop the client from going ahead.
+
+Article 25(4) lets firms skip the test for execution-only services, at the client's initiative, on a list of instruments such as shares and bonds admitted to trading, money market instruments, and UCITS funds, excluding those that embed a derivative. Derivatives themselves are not on that list.
+
+### Restrictions on CFDs and Binary Options
+
+In 2018 the European Securities and Markets Authority (ESMA) adopted temporary product intervention measures for retail clients: a ban on **binary options**, contracts paying a fixed amount or nothing depending on whether a condition is met, from July 2, 2018, and restrictions on CFDs from August 1, 2018. In Italy, Consob replaced them with permanent national measures adopted on June 20, 2019: the ban has applied since July 2, 2019, the CFD restrictions since August 1, 2019, and both stay in force until revoked. For CFDs, they include:
+
+- leverage caps on opening a position, from 30:1 for major currency pairs down to 2:1 for cryptocurrencies;
+- a margin close-out rule: positions must be closed when the account's funds fall to 50% of the minimum required margin;
+- negative balance protection, so losses cannot exceed the funds in the CFD account;
+- a ban on incentives to trade, such as bonuses;
+- a standardized risk warning.
+
+The full list of caps, with a worked example, is in the [leverage](/terms/leverage/) entry. These rules limit leverage and losses; they do not make CFDs low-risk.
+
+### EMIR and the Over-the-Counter Market
+
+The European Market Infrastructure Regulation (EMIR, Regulation (EU) No 648/2012) was adopted in 2012, after the 2008 financial crisis exposed weaknesses in OTC derivatives markets. It requires:
+
+- standardized OTC derivatives to be cleared through central counterparties;
+- risk-mitigation techniques for contracts that are not centrally cleared;
+- the details of each derivative contract to be reported to trade repositories, which ESMA supervises.
+
+EMIR has since been amended, notably by EMIR Refit (Regulation (EU) 2019/834) and EMIR 3 (Regulation (EU) 2024/2987). Its obligations fall mainly on financial firms and companies. It makes the system more transparent and resilient, but it does not limit what an individual investor can lose.
+
+## Questions to Ask Before Trading a Derivative
+
+- What is the notional exposure, and how does it compare with the money at risk?
+- How large a price move against the position would wipe out the deposit?
+- Can losses exceed the amount invested, and what happens if the price gaps overnight?
+- Who is the counterparty, and is the firm authorized to serve clients in your country?
+- What are all the costs: commissions, spreads, financing, and rolling?
+- Besides the underlying's price, what moves the value: time, volatility, interest rates?
+- Is there a real exposure to hedge, or would the contract simply add risk?
+
+An investor who cannot answer these questions does not yet know what risk the contract carries, whatever the firm's assessment concludes.

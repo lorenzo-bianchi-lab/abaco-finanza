@@ -1,0 +1,141 @@
+---
+title: "Weighted Average Cost of Capital (WACC)"
+description: "WACC is the average return a company must pay its lenders and shareholders, weighted by their share of its funding. Learn the formula, CAPM, and its limits."
+type: term
+category: corporate-finance
+subcategory: capital-structure
+tags: [capital-structure, valuation, cost-of-capital, discounting, debt, equity]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+aka: ["WACC", "cost of capital"]
+keyTakeaways:
+  - "The weighted average cost of capital (WACC) blends the return required by a company’s shareholders and the after-tax cost of its debt, weighted by how much of each the company uses."
+  - "Interest is usually tax-deductible, so the cost of debt enters the formula after tax; this tax shield makes debt cheaper than its stated rate."
+  - "The cost of equity cannot be observed. It is often estimated with the capital asset pricing model (CAPM): a risk-free rate plus beta times the equity risk premium."
+  - "Weights should reflect market values, or a target capital structure, rather than book values, which can understate the weight of equity."
+  - "WACC is the standard discount rate for valuing a business and for appraising projects of average risk, but small changes in its inputs move it, and any valuation built on it, considerably."
+bottomLine: "WACC condenses into a single percentage what a company’s investors expect in return for funding it: lenders through interest, shareholders through dividends and capital gains. It is the benchmark that a business’s returns must beat to create value and a common rate for discounting its cash flows. Every input, from beta to the equity risk premium, is an estimate, so a WACC is best read as a range, applied only to projects as risky as the company itself."
+faq:
+  - question: "Why is debt usually cheaper than equity?"
+    answer: "Lenders are paid before shareholders and receive a contractual rate, so they bear less risk and accept a lower return. Shareholders are paid only from what is left and can lose everything, so they require more. Where interest is tax-deductible, the tax shield lowers the cost of debt further."
+  - question: "Does borrowing more always lower WACC?"
+    answer: "No. Replacing equity with cheaper debt lowers WACC at first, but each extra euro of debt makes the company riskier. Lenders then charge higher rates, shareholders demand a higher return because profits become more volatile, and the risk of financial distress rises. Beyond some point, the cost of the extra risk outweighs the benefit."
+  - question: "Should a company use its WACC for every project?"
+    answer: "Only for projects with risk similar to its existing business. A utility entering a speculative venture, or a technology company buying government bonds, should use a rate that reflects the new activity’s own risk, often taken from listed companies specialized in that activity."
+  - question: "Is the WACC the same as the interest rate a company pays?"
+    answer: "No. The interest rate covers only debt, and the rate on existing loans may be years old. WACC also includes the return shareholders require, which is usually the larger and more expensive part of a company’s funding, and it uses current, forward-looking costs."
+sources:
+  - title: "Educational material on fair value measurement: Measuring the fair value of unquoted equity instruments within the scope of IFRS 9 Financial Instruments"
+    publisher: "IFRS Foundation"
+    url: "https://www.ifrs.org/content/dam/ifrs/supporting-implementation/ifrs-13/education-ifrs-13-eng.pdf"
+    accessedAt: 2026-12-04
+  - title: "Measuring and interpreting the cost of equity in the euro area"
+    publisher: "European Central Bank"
+    url: "https://www.ecb.europa.eu/press/economic-bulletin/articles/2018/html/ecb.ebart201804_02.en.html"
+    accessedAt: 2026-12-04
+  - title: "Costo Medio Ponderato del Capitale - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/costo-medio-ponderato-del-capitale.html"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Anti-Tax Avoidance Directive"
+    publisher: "European Commission (Taxation and Customs Union)"
+    url: "https://taxation-customs.ec.europa.eu/taxation/business-taxation/anti-tax-avoidance-directive_en"
+    accessedAt: 2026-12-04
+relatedTerms: [net-present-value, leverage, return-on-equity, ebitda, balance-sheet, interest-rate, volatility, bond, stock, market-capitalization]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is the Weighted Average Cost of Capital (WACC)?
+
+The weighted average cost of capital (WACC) is the average rate of return a company must offer the investors who fund it, lenders and shareholders, with each source weighted by its share of total funding. It is the minimum return the business as a whole needs to earn to satisfy all of them.
+
+Because it represents what capital costs, WACC is commonly used to discount a company's future cash flows and to judge whether its investments create value.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How WACC Works
+
+A company finances its assets with **debt**, such as bank loans and [bonds](/terms/bond/), and with **equity**, the shareholders' capital. Each source has its own cost, and WACC averages them.
+
+### Cost of Debt and the Tax Shield
+
+The cost of debt is the rate the company would pay to borrow today, not the rate on loans signed years ago. Because interest is usually deductible from taxable income, each euro of interest also reduces the tax bill. At a 25% tax rate, €100 of interest saves €25 of tax, so debt that costs 5% before tax costs 3.75% after tax. This saving is called the **tax shield**.
+
+The shield exists only if the company has taxable profit and the interest is deductible. Tax rules can restrict deductions: the EU's Anti-Tax Avoidance Directive, for example, includes an interest limitation rule designed to discourage debt arrangements aimed at minimizing tax.
+
+### Cost of Equity and the CAPM
+
+Shareholders have no contractual rate, so their required return, the **cost of equity**, cannot be observed and must be estimated. An ECB study of the euro area describes it as the return investors require for bearing equity risk, made up of a risk-free rate and an equity risk premium. A widely used estimation tool is the **capital asset pricing model** (CAPM), which has three inputs:
+
+- **Risk-free rate**: usually the yield on government bonds in the same currency and with a maturity similar to the cash flows being valued. In the euro area, yields differ from country to country, as the [BTP-Bund spread](/economy/btp-bund-spread/) shows, so the choice of benchmark is itself a judgment.
+- **Beta**: a measure of how strongly a share tends to move with the market as a whole. A beta of 1 means it has moved in line with the market on average; a beta of 1.2, about 20% more in either direction. Unlike total [volatility](/terms/volatility/), beta captures only the risk that diversification cannot remove. It is estimated from past returns, so it is imprecise, and for unlisted companies analysts borrow the betas of comparable listed firms, adjusted for differences in debt.
+- **Equity risk premium**: the extra return investors expect from a broad portfolio of shares over the risk-free rate. It cannot be observed either. Analysts estimate it from historical returns or from current prices and expected dividends, and the results vary with the method and the period. The ECB study stresses that such estimates are highly uncertain.
+
+### Market Weights vs. Book Weights
+
+The weights should reflect what investors' claims are worth today, so analysts use the **market value** of equity, the share price times the number of shares, rather than the book value on the [balance sheet](/terms/balance-sheet/). For debt, book value is often a reasonable proxy when rates have not moved much since it was issued. When the equity value is precisely what a valuation is trying to find, analysts often use a **target capital structure** instead.
+
+## WACC Formula and Calculation
+
+<Formula tex="WACC = \frac{E}{D+E} \times k_e + \frac{D}{D+E} \times k_d \times (1 - t)" caption="Weighted average cost of capital" label="WACC equals the equity weight times the cost of equity plus the debt weight times the cost of debt times one minus the tax rate">
+
+- **E**: market value of equity.
+- **D**: market value of debt.
+- **k e**: cost of equity.
+- **k d**: pre-tax cost of debt.
+- **t**: the tax rate at which interest is deductible.
+
+</Formula>
+
+<Formula tex="k_e = r_f + \beta \times ERP" caption="Cost of equity with the CAPM" label="The cost of equity equals the risk-free rate plus beta times the equity risk premium">
+
+- **r f**: risk-free rate.
+- **β (beta)**: the share's sensitivity to market movements.
+- **ERP**: equity risk premium.
+
+</Formula>
+
+## Example of WACC
+
+<Callout type="example" title="Gamma Tools Ltd., the fictional toolmaker from the EBITDA and ROE entries (€ thousands)">
+
+Gamma has 1 million shares trading at €18, so its equity is worth 18,000 on the market, and bank loans of 4,000, assumed to be worth their book value. Its interest last year, 250 on 4,000, implies 6.25%, but assume it could borrow today at 5%. The tax rate is 25%. For the CAPM, assume a risk-free rate of 3%, a beta of 1.2, and an equity risk premium of 5%: illustrative figures, not market estimates.
+
+- **Cost of equity**: 3% + 1.2 × 5% = **9%**.
+- **After-tax cost of debt**: 5% × (1 − 25%) = **3.75%**.
+- **Weights**: equity 18,000 ÷ 22,000 = 81.8%; debt 4,000 ÷ 22,000 = 18.2%.
+- **WACC**: 81.8% × 9% + 18.2% × 3.75% = 7.36 + 0.68, or about **8.0%**.
+
+With book weights, using Gamma's equity of 10,000, equity would count for only 71.4% and WACC would drop to 7.5%. Without the tax shield, WACC would be about 8.3%.
+
+</Callout>
+
+## What WACC Is Used For
+
+- **Valuing a business.** Discounting the cash a company generates for all its investors at WACC gives its enterprise value, the core of the discounted cash flow method described in [how to value a company](/corporate-finance/company-valuation/).
+- **Appraising projects.** WACC is the usual discount rate, or hurdle rate, in the [net present value](/terms/net-present-value/) of a project with risk similar to the existing business.
+- **Measuring value creation.** A business creates value when its return on invested capital (ROIC) exceeds its WACC. Gamma's ROIC of 13.2%, calculated in the [return on equity](/terms/return-on-equity/) entry, beats its WACC by 5.2 percentage points. On invested capital of 12,500, the capital charge at 8.0% is 1,000, leaving an **economic profit** of 650.
+
+## Limitations of WACC
+
+WACC rests on estimates, and modest changes in them move the result. Changing one input at a time for Gamma:
+
+| Scenario | Cost of equity | WACC |
+|---|---|---|
+| Base case: beta 1.2, premium 5% | 9.0% | 8.0% |
+| Beta 1.0 | 8.0% | 7.2% |
+| Beta 1.4 | 10.0% | 8.9% |
+| Equity risk premium 4% | 7.8% | 7.1% |
+| Equity risk premium 6% | 10.2% | 9.0% |
+
+Other limits matter as well:
+
+- **One rate for all projects.** Applying a single company-wide WACC favors risky projects, whose true cost of capital is higher, and penalizes safe ones.
+- **A changing mix.** The formula assumes a stable capital structure; [leverage](/terms/leverage/) that shifts over time changes the weights and the costs.
+- **Debt is not free.** More borrowing raises the cost of both debt and equity, so the cheaper after-tax cost of debt does not make ever more debt attractive.
+
+<ProsCons pros={['Combines the costs of all funding sources into one rate', 'Gives a clear benchmark that returns must beat to create value', 'Consistent with cash flows available to all investors', 'Built from observable inputs where possible, such as bond yields and market values']} cons={['The cost of equity and its inputs must be estimated and are uncertain', 'Small input changes move valuations considerably', 'Ill-suited to projects riskier or safer than the company as a whole', 'Assumes a stable capital structure and a usable tax shield']} />

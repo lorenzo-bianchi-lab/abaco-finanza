@@ -1,0 +1,151 @@
+---
+title: "Option"
+description: "An option gives the right, but not the obligation, to buy or sell an asset at a set price by a set date. Learn calls, puts, premiums, and payoffs."
+type: term
+category: markets
+subcategory: derivatives
+tags: [options, derivatives, calls, puts, risk]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+aka: ["options contract", "call option", "put option"]
+keyTakeaways:
+  - "An option gives its buyer the right, but not the obligation, to buy (call) or sell (put) an underlying asset at a fixed strike price on or before an expiry date."
+  - "The buyer, or holder, pays a premium up front; the seller, or writer, collects it and must deliver or buy the asset if the holder exercises."
+  - "A holder can lose at most the premium; a writer’s gain is capped at the premium, while losses can be large and, on an uncovered call, have no theoretical limit."
+  - "The premium splits into intrinsic value, what immediate exercise would be worth, and time value, which shrinks as expiry approaches."
+  - "The premium depends mainly on the underlying’s price relative to the strike, the time to expiry, and expected volatility."
+bottomLine: "An option turns a view about a future price into a right that can be bought and sold. The buyer knows the cost and the maximum loss in advance, but can lose the whole premium if the expected move is too small or too late. The writer earns the premium in exchange for an obligation that can produce large losses. Because the premium also depends on time and expected volatility, options are harder to value than the assets they refer to: working out the result at expiry for each side is the first step before trading them."
+faq:
+  - question: "What happens to an option on its expiry date?"
+    answer: "An option that is out of the money expires worthless, and the writer keeps the premium. One that is in the money is exercised, leading either to delivery of the underlying or to a cash payment; depending on the exchange’s and the broker’s rules, this may happen automatically."
+  - question: "Can you lose more than you invest with options?"
+    answer: "A buyer cannot: the worst case is losing the entire premium. A writer can, because the obligation stands whatever happens to the price of the underlying. Writers must therefore post margin, and their broker can close their positions if losses grow."
+  - question: "Are covered warrants the same as options?"
+    answer: "They work in a similar way, giving the right to buy or sell an underlying at a set price, but they are securities issued by banks or investment firms rather than contracts between two investors. Their holders therefore also depend on the issuer’s ability to pay."
+sources:
+  - title: "An Introduction to Options – Investor Bulletin"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63"
+    accessedAt: 2026-12-04
+  - title: "Le opzioni: definizione e funzionamento"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/notizie/sotto-la-lente/opzioni.htm"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "FTSE MIB index options (MIBO)"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/derivati/specifichecontrattuali/mibo.en.htm"
+    accessedAt: 2026-12-04
+  - title: "I derivati"
+    publisher: "Consob"
+    url: "https://www.consob.it/web/investor-education/derivati"
+    accessedAt: 2026-12-04
+    language: it
+relatedTerms: [futures, leverage, volatility, stock, stock-market-index, short-selling, bid-ask-spread, stock-exchange]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is an Option?
+
+An option is a contract that gives its buyer the right, but not the obligation, to buy or sell an asset at a price fixed today, on or before a set date. The right to buy is a **call**; the right to sell is a **put**. The buyer pays for that right up front with a sum called the **premium**.
+
+Options are derivatives: their value derives from another asset, the **underlying**, such as a [stock](/terms/stock/), a [stock market index](/terms/stock-market-index/), a currency, or a commodity. Many options are standardized and traded on exchanges; others are negotiated privately, over the counter (OTC).
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Options Work
+
+### The Terms of the Contract
+
+Every option is defined by a few terms:
+
+- **Strike price** (or exercise price): the price at which the holder can buy the underlying with a call, or sell it with a put.
+- **Expiry date**: the last day on which the option can be used.
+- **Premium**: the price of the option, usually quoted per unit of the underlying and not refundable.
+- **Contract size**: the quantity of the underlying covered by one contract. In the United States, a listed stock option generally covers 100 shares; on index options, a **multiplier** converts index points into money.
+
+An **American-style** option can be exercised at any time up to expiry, a **European-style** option only at expiry. On Borsa Italiana, for example, options on the FTSE MIB index are European-style and settled in cash, with each index point worth €2.50 (as of December 2026).
+
+### Holders and Writers
+
+The buyer, or **holder**, pays the premium and acquires a right. The seller, or **writer**, collects the premium and takes on an obligation: to sell the underlying at the strike price if a call holder exercises, or to buy it if a put holder does.
+
+The holder decides, and the writer must accept the decision. A holder can therefore lose at most the premium, while a writer's gain is capped at the premium and losses can be large. A writer of a call who does not own the underlying, an uncovered or "naked" call, faces losses with no theoretical limit, because the underlying's price has no ceiling.
+
+An exchange-traded option does not have to be held until expiry: a holder can sell it at any time, and a writer can buy it back to cancel the obligation. If an option is exercised, physical settlement means delivery of the underlying, while cash settlement, common on indexes, pays the difference between the underlying's price and the strike.
+
+## Option Value Formula and Calculation
+
+An option's premium has two parts. **Intrinsic value** is what the option would be worth if exercised right now. It is never negative, because nobody exercises an option at a loss.
+
+<Formula tex="\text{Call: } \max(S - K,\ 0) \qquad \text{Put: } \max(K - S,\ 0)" caption="Intrinsic value of a call and a put" label="The intrinsic value of a call is the larger of S minus K and zero; the intrinsic value of a put is the larger of K minus S and zero">
+
+- **S**: the current price of the underlying.
+- **K**: the strike price.
+
+</Formula>
+
+**Time value** is the rest of the premium: the premium minus the intrinsic value. It reflects the chance that the option gains value before expiry, and it shrinks to zero by the last day, a process called **time decay**.
+
+| | Call | Put |
+|---|---|---|
+| In the money | Underlying above the strike | Underlying below the strike |
+| At the money | Underlying equal to the strike | Underlying equal to the strike |
+| Out of the money | Underlying below the strike | Underlying above the strike |
+
+At expiry, only intrinsic value is left. A call buyer breaks even when the underlying ends at the strike plus the premium, a put buyer when it ends at the strike minus the premium.
+
+## What Drives an Option's Premium
+
+Pricing models such as Black-Scholes combine a few inputs:
+
+- **Underlying price relative to the strike**: a rising underlying makes calls more valuable and puts less valuable.
+- **Time to expiry**: more time usually means a higher premium.
+- **Volatility**: the more the underlying is expected to swing, the more both calls and puts are worth. The level implied by today's option prices is called implied [volatility](/terms/volatility/).
+- **Interest rates and dividends**: higher rates tend to raise calls and lower puts; expected dividends do the opposite.
+
+Volatility often weighs most. Under the Black-Scholes model, a three-month call with a €50 strike on a share trading at €50, with a 2% interest rate and no dividends, is worth about €2.12 at 20% expected volatility and about €4.10 at 40%.
+
+## Example of an Option
+
+<Callout type="example" title="A call and a put on Alpha Corp.">
+
+Shares of a fictional company, Alpha Corp., trade at €50. One investor buys a three-month call with a €50 strike for a premium of €3 per share, on a contract covering 100 shares: €300 in total. Another buys a three-month put with the same strike for €2 per share, or €200. Commissions and taxes are ignored.
+
+Results at expiry for each buyer, per contract; each writer's result is the exact opposite:
+
+| Alpha's price at expiry | Call buyer (premium €300) | Put buyer (premium €200) |
+|---|---|---|
+| €35 | −€300 | +€1,300 |
+| €48 | −€300 | €0 (break-even) |
+| €50 | −€300 | −€200 |
+| €53 | €0 (break-even) | −€200 |
+| €65 | +€1,200 | −€200 |
+
+The call buyer can lose at most €300 but gains €100 for every euro Alpha ends above €53. The call writer keeps €300 if Alpha ends at or below €50 but loses €1,200 at €65, with no ceiling beyond that. The put writer's worst case is Alpha's shares becoming worthless: a loss of €4,800, the €5,000 paid for 100 shares minus the €200 premium.
+
+Before expiry, the premium also contains time value. Suppose that a month later Alpha trades at €54 and the call is quoted at €5.20: €4 of intrinsic value (€54 − €50) and €1.20 of time value. Selling the contract for €520 would yield a gain of €220, about 73% of the premium, on a share price rise of 8%. Had Alpha stayed at €50 until expiry, the whole €300 would have been lost although the share price never fell.
+
+The figures are hypothetical and say nothing about future prices.
+
+</Callout>
+
+## Advantages and Disadvantages of Options
+
+The features that make options flexible also make them easy to misjudge.
+
+<ProsCons pros={['A buyer’s maximum loss is known in advance: the premium paid', 'Puts can protect a portfolio against falls, much like insurance', 'A small outlay gives exposure to large price moves', 'Strategies can be built for rising, falling, or stable markets']} cons={['A bought option can expire worthless if the move is too small or too late', 'Time decay erodes the premium day by day', 'Writers face large losses, unlimited on uncovered calls, and margin calls', 'Prices depend on volatility and other inputs that are hard for non-specialists to assess']} />
+
+## Options vs. Futures
+
+| Feature | Option | [Futures contract](/terms/futures/) |
+|---|---|---|
+| What the buyer gets | A right, not an obligation | An obligation to buy at the agreed price |
+| Upfront payment | Premium paid to the writer | No premium; both sides post margin |
+| Buyer's maximum loss | The premium | Can exceed the margin deposited |
+| Payoff | Asymmetric | Symmetric: gains and losses track the price |
+
+Both give [leverage](/terms/leverage/): a small sum controls a large exposure. How that can work against private investors is explained in [What Are Derivatives and Why Are They Risky?](/markets/derivatives-risks/).

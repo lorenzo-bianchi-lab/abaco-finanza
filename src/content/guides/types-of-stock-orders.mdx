@@ -1,0 +1,182 @@
+---
+title: "Types of Stock Orders"
+description: "Learn how market, limit, stop, and stop-limit orders work, how long orders last, how auctions set prices, and why partial fills and slippage happen."
+type: guide
+category: markets
+subcategory: orders
+tags: [orders, trading, order-book, auctions, execution]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+keyTakeaways:
+  - "A market order trades at once at the best prices available, guaranteeing execution but not the price; a limit order sets the worst acceptable price but may not be filled."
+  - "Stop orders wait until a trigger price is reached and then become market orders (stop) or limit orders (stop-limit); the stop price is a trigger, not a guaranteed price."
+  - "Orders are usually valid for the day unless the investor chooses otherwise; good-till-cancelled and good-till-date orders stay longer, within limits set by the broker and the venue."
+  - "Orders entered before the open or near the close may trade in an auction at a single price; on Euronext Milan, as of December 2026, auctions run from 7:30 to 9:00 a.m. and from 5:30 to 5:35 p.m. CET."
+  - "Slippage, the gap between the expected and the actual price, is largest for market and stop orders in thinly traded or fast-moving markets."
+bottomLine: "Choosing an order type is choosing which risk to accept. Market and stop orders favor getting the trade done and accept an uncertain price; limit and stop-limit orders protect the price and accept that the trade may not happen. Validity instructions decide how long that choice stays in force, and auctions, partial fills, and slippage shape the final result. Knowing how each order behaves, and how a specific broker and venue apply it, lets investors match the order to the situation instead of discovering the difference after the trade."
+faq:
+  - question: "Does a stop-loss order guarantee that my loss will be limited?"
+    answer: "No. A stop order becomes a market order once its trigger price is reached, and it is then executed at the best price available. If the price jumps past the stop, for example overnight after bad news, the sale can happen well below the stop price."
+  - question: "Why was my order executed in several pieces?"
+    answer: "Because the quantity available at the best price was smaller than the order. The order then traded against several resting orders, possibly at different prices, or, if it was a limit order, partly traded and partly stayed in the book waiting for new counterparties."
+  - question: "Can I change or cancel an order after sending it?"
+    answer: "Yes, as long as it has not been executed. Cancelling a partly filled order stops only the unfilled part. Changing the price of a resting order generally sends it to the back of the queue at its new price."
+  - question: "Do different order types cost different commissions?"
+    answer: "That depends on the broker’s price list. Some charge per order, others per execution, so an order filled in pieces over several days may cost more than one filled at once. Checking the price list before choosing long validities or conditional orders avoids surprises."
+sources:
+  - title: "Understanding Order Types – Investor Bulletin"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14"
+    accessedAt: 2026-12-04
+  - title: "Stop, Stop-Limit, and Trailing Stop Orders – Investor Bulletin"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15"
+    accessedAt: 2026-12-04
+  - title: "Trading on Euronext Milan and Euronext Growth Milan"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/azioni/mercati/negoziazioni/negoziazioni/negoziazioni.en.htm"
+    accessedAt: 2026-12-04
+  - title: "Article 27 Obligation to execute orders on terms most favourable to the client"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-27-obligation-execute-orders"
+    accessedAt: 2026-12-04
+  - title: "Il libro ordini (book): come funziona per i titoli di Piazza Affari"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/notizie/sotto-la-lente/il-book.htm"
+    accessedAt: 2026-12-04
+    language: it
+relatedTerms: [limit-order, bid-ask-spread, stock-exchange, short-selling, stock, etf, volatility, leverage]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+Every trade starts with an instruction to a broker: what to buy or sell, how much, and on what terms. The terms matter more than many investors realize. The same decision to sell 400 shares can end at very different prices depending on whether it is sent as a market order, a limit order, or a stop order, and on how long the order is allowed to stay in the market.
+
+This guide explains the main order types offered by brokers in Europe and the United States, how each behaves in the order book and in the opening and closing auctions, and what can go wrong, from partial fills to slippage. A worked example then compares three ways of protecting the same position on a day of bad news.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## Price or Certainty: The Basic Trade-Off
+
+On an electronic [stock exchange](/terms/stock-exchange/), orders that are not executed immediately wait in the order book: buy orders ranked from the highest price down, sell orders from the lowest price up. The best buy price is the bid, the best sell price the ask, and the gap between them is the [bid-ask spread](/terms/bid-ask-spread/).
+
+Every order type is a different answer to one question: what matters more, getting the trade done or getting a particular price? No order can guarantee both. An order that must trade now accepts whatever prices the book offers; an order that insists on a price accepts that it may never trade.
+
+## Market Orders
+
+A **market order** asks to buy or sell immediately at the best price available. A buy order trades at the ask, a sell order at the bid. In a liquid market, execution is almost certain, but the price is not known in advance.
+
+Two points are easy to overlook:
+
+- **The last price is not the execution price.** The price shown on screen is the last trade. A market order trades against the orders in the book when it arrives, and if other orders get there first, the price may already have moved.
+- **Large orders walk the book.** If the order is larger than the quantity offered at the best price, it continues at the next price levels, so different parts are filled at different, progressively worse, prices.
+
+Venues and brokers also differ in how they treat the part of a market order that cannot be filled at the best price: it may keep trading at worse prices or stay in the book as a limit order. The broker's order documentation explains which rule applies.
+
+Market orders are most predictable for heavily traded [shares](/terms/stock/) and ETFs with narrow spreads. They are riskiest in thinly traded securities, at the open, and around major news, when the book is thin and prices move fast.
+
+## Limit Orders
+
+A [limit order](/terms/limit-order/) sets the worst price the investor will accept: a maximum for a purchase, a minimum for a sale. It trades only at that price or better. Whatever cannot trade at once waits in the book, queued behind earlier orders at the same price, until a counterparty arrives or the order expires.
+
+A limit order can also be used as a protected market order. A buy limit set at or slightly above the current ask normally executes immediately, like a market order, but cannot be filled above the limit if the book turns out to be thinner than it looked.
+
+## Stop Orders
+
+A **stop order**, often called a stop-loss order, stays inactive until the price reaches a level chosen by the investor, the **stop price**. It then becomes a market order.
+
+- A **sell stop** is placed below the current price. Investors use it to limit a loss, or protect a gain, on shares they own.
+- A **buy stop** is placed above the current price. It is typically used to limit the loss on a [short position](/terms/short-selling/), which loses money as the price rises.
+
+The stop price is a trigger, not a guaranteed price. Once triggered, the order executes at the best price available, which can be far from the stop in a fast market or after a price gap. A brief swing during the day can also trigger the order, selling shares that end the day well above the stop. Brokers and venues use different triggers, the last trade price or the quoted prices, so investors need to check which one applies.
+
+A **trailing stop** is a stop whose trigger follows the market at a set distance, in euros or as a percentage. For a sell trailing stop, the trigger moves up as the price rises but stays put when it falls, locking in part of a gain.
+
+## Stop-Limit Orders
+
+A **stop-limit order** has two prices: a stop price that activates it and a limit price that sets the worst acceptable execution. Once the stop is reached, it becomes a limit order. A sell stop-limit with a stop at €36 and a limit at €35.50, for example, becomes active when the price reaches €36 but can sell only at €35.50 or higher.
+
+The benefit is control over price. The cost is that, if the price drops straight through the limit, nothing is sold, and the investor stays exposed to further declines.
+
+## How Long an Order Lasts
+
+Every order carries a time instruction, and some carry conditions on quantity. The most common are:
+
+| Instruction | What it means |
+|---|---|
+| Day | Valid until the end of the trading day; the usual default |
+| Good-till-cancelled (GTC) | Stays active until filled or canceled, within a maximum duration set by the broker or venue |
+| Good-till-date (GTD) | Stays active until a date chosen by the investor |
+| Immediate-or-cancel (IOC) | Executes at once whatever it can; the rest is canceled |
+| Fill-or-kill (FOK) | Executes in full at once or is canceled entirely |
+| All-or-none (AON) | Executes only in full, but may wait until it can |
+| At the open or at the close | Executes only in the opening or closing auction; any unfilled part is canceled |
+
+Not every broker or venue offers every instruction. Long validities need attention: a GTC order entered weeks earlier can be filled after news has changed the outlook for the company.
+
+## Orders in Opening and Closing Auctions
+
+Most European exchanges do not trade continuously all day. They begin and end with **auctions**, in which orders are collected for a period without trading and then executed together at a single price. As of December 2026, Borsa Italiana's timetable for Euronext Milan runs the opening auction from 7:30 to 9:00 a.m., continuous trading from 9:00 a.m. to 5:30 p.m., and the closing auction from 5:30 to 5:35 p.m. CET. The guide [how the stock market works](/markets/how-the-stock-market-works/) describes the full trading day.
+
+The auction price is generally the one at which the largest number of shares can change hands, with tie-breaking rules when several prices qualify. Orders sent outside trading hours usually wait for the opening auction.
+
+<Callout type="example" title="How an auction price is set">
+
+During the opening auction for a fictional company, Lambda Corp., these limit orders are collected:
+
+- **Buy**: 300 shares at €10.10, 400 at €10.05, 500 at €10.00.
+- **Sell**: 200 shares at €9.95, 300 at €10.00, 400 at €10.05, 300 at €10.10.
+
+At each possible price, the shares that can trade are the smaller of total demand (buy orders at that price or higher) and total supply (sell orders at that price or lower):
+
+| Price | Demand | Supply | Shares that can trade |
+|---|---|---|---|
+| €9.95 | 1,200 | 200 | 200 |
+| €10.00 | 1,200 | 500 | 500 |
+| €10.05 | 700 | 900 | 700 |
+| €10.10 | 300 | 1,200 | 300 |
+
+The auction price is €10.05, and 700 shares trade. All buyers willing to pay €10.05 or more are filled. Sellers at €9.95 and €10.00 sell everything, at €10.05. Of the 400 shares offered at €10.05, only 200 trade, following time priority; the rest stay in the book for continuous trading.
+
+</Callout>
+
+## Partial Fills and Slippage
+
+**Slippage** is the difference between the price an investor expected and the price actually obtained. It comes from the size of the order relative to the quantity in the book, from prices moving while the order travels to the market, and from gaps.
+
+<Callout type="example" title="A market order and a limit order for 3,000 shares">
+
+The sell side of the book for a fictional company, Sigma Corp., shows 1,000 shares at €8.00, 1,500 at €8.02, and 2,000 at €8.05. Commissions are ignored.
+
+- **Market order for 3,000 shares**: it buys 1,000 at €8.00, 1,500 at €8.02, and 500 at €8.05, for €24,055, an average of about €8.02. At the €8.00 quoted on screen, the investor expected to pay €24,000: slippage is €55, about 0.23%.
+- **Buy limit at €8.02**: it buys 2,500 shares for €20,030, an average of €8.012, and the other 500 wait in the book as a bid at €8.02. There is no slippage beyond the limit, but the order is only partly filled.
+
+</Callout>
+
+In the EU, MiFID II requires investment firms to take all sufficient steps to obtain the best possible result when executing client orders, weighing price, costs, speed, likelihood of execution and settlement, size, and other relevant factors. For retail clients, the result is judged on total consideration, the price plus all execution costs. Best execution does not remove slippage, and when a client gives a specific instruction, the firm follows it.
+
+## Worked Example: Three Ways to Protect a Position
+
+<Callout type="example" title="A price gap after bad news">
+
+An investor owns 400 shares of a fictional company, Omega Corp., bought at €50 (€20,000). The shares close at €48. Overnight, the company cuts its profit forecast, and the next morning the first trade takes place at €41. Commissions and taxes are ignored.
+
+| Order in place before the news | What happens | Result |
+|---|---|---|
+| Sell stop at €45 | The first trade at €41 triggers the stop; the market order sells at €41, the assumed best bid | €16,400 received, €1,600 less than at the €45 stop price |
+| Sell stop-limit, stop €45, limit €44 | Triggered, but no buyer will pay €44 or more: nothing is sold | Still 400 shares, worth €16,400 at €41 |
+| No order | Nothing happens automatically | Still 400 shares, worth €16,400 at €41 |
+
+</Callout>
+
+The stop order sold at €4 per share, or about 8.9%, below its stop price, for a loss of €3,600 (18%) on the purchase price. It did not avoid the gap, but it did take the investor out of the position. The stop-limit order protected the price and sold nothing. If the shares keep falling to €38, the position is worth €15,200; if they recover to €47, €18,800. Neither outcome can be known in advance.
+
+## Choosing an Order Type: A Practical Checklist
+
+- **Look at the book first.** Check the spread and the quantity at the best prices before trading; wide spreads and thin books favor limit orders.
+- **Be careful at the open and around news.** [Volatility](/terms/volatility/) is often highest then, and market and stop orders are most exposed to slippage.
+- **Choose validity deliberately.** Day orders expire on their own; long-lived orders need to be reviewed when circumstances change.
+- **Know the broker's rules.** Which order types and instructions it supports, how it triggers stops, and how it charges for partial fills.
+- **Remember the trade-off.** Protection against a bad price always comes with the risk of not trading at all.

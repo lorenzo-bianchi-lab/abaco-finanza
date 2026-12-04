@@ -1,0 +1,144 @@
+---
+title: "Rule of 72"
+description: "The rule of 72 estimates how many years it takes money to double: divide 72 by the annual rate. Learn why it works, how accurate it is, and its limits."
+type: term
+category: personal-finance
+subcategory: saving
+tags: [saving, compound-interest, interest-rates, inflation, mental-math]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+aka: ["rule of seventy-two", "rule of 70", "rule of 69"]
+keyTakeaways:
+  - "The rule of 72 estimates how long a sum takes to double under compound growth: divide 72 by the annual rate in percent. At 6%, that is about 12 years."
+  - "It works in reverse too: dividing 72 by a number of years gives the annual rate needed to double in that time."
+  - "The exact doubling time is ln 2 divided by ln(1 + r); the rule is close to it for rates between about 4% and 12%, and less accurate at very low or very high rates."
+  - "Variants use 70 or 69.3 instead of 72: they fit low rates and continuous compounding better, while 72 fits typical returns and is easy to divide."
+  - "The rule applies to anything that compounds, including debt, inflation, and costs, but it assumes a constant rate that real investments rarely deliver."
+bottomLine: "The rule of 72 turns an exponential calculation into mental arithmetic: 72 divided by the rate gives the years needed to double. It comes from the natural logarithm of 2 and is accurate enough for everyday rates, with 70 or 69.3 working better at low rates or with continuous compounding. Its real value is intuition: it shows how quickly debts, prices, and costs compound, as well as savings. Because it assumes a steady rate, it is a quick estimate, not a forecast."
+faq:
+  - question: "Why 72 and not 70?"
+    answer: "The constant that makes the estimate exact depends on the rate: it is about 70 at 2%, 72 at 8%, and 76 at 20%. 72 suits the range of typical investment returns and divides evenly by 2, 3, 4, 6, 8, 9, and 12, which makes mental arithmetic easy. At low rates, such as inflation or slow economic growth, 70 is more accurate."
+  - question: "Does the rule of 72 work for simple interest?"
+    answer: "No. Under simple interest, interest is never earned on past interest, so doubling takes 100 divided by the rate: 25 years at 4%, against about 18 with compounding. The rule of 72 describes compound growth only."
+  - question: "Is there a similar rule for quadrupling?"
+    answer: "Yes. Quadrupling means doubling twice, so the time is roughly 144 divided by the rate. At 6%, that gives 24 years, against an exact 23.79."
+  - question: "Can I use the rule of 72 with a fund’s past returns?"
+    answer: "Only as a rough illustration. Fund returns vary from year to year and can be negative, and past performance does not predict future results. Applying the rule to an average past return gives a hypothetical doubling time, not an expected one."
+sources:
+  - title: "What is compound interest?"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest"
+    accessedAt: 2026-12-04
+  - title: "Financial Education for Kids: Creating a Path to Financial Fluency"
+    publisher: "Financial Industry Regulatory Authority (FINRA)"
+    url: "https://www.finra.org/investors/insights/financial-education-kids"
+    accessedAt: 2026-12-04
+  - title: "Tasso di interesse composto"
+    publisher: "Consob"
+    url: "https://www.consob.it/web/investor-education/tasso-di-interesse-composto"
+    accessedAt: 2026-12-04
+    language: it
+relatedTerms: [compound-interest, inflation, rate-of-return, interest-rate, apr, expense-ratio, dollar-cost-averaging]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is the Rule of 72?
+
+The rule of 72 is a shortcut for estimating how long it takes a sum of money to double when it grows at a constant compound rate: divide 72 by the annual rate expressed in percent. At 6% a year, money doubles in about 72 ÷ 6 = 12 years.
+
+The rule applies to anything that grows by a percentage each year: savings and investments, but also debts, prices, and costs. Its appeal is that it replaces a logarithm with a division that can be done in your head.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How the Rule of 72 Works
+
+The rule rests on [compound interest](/terms/compound-interest/): each year's growth is added to the balance and grows in turn. Under that assumption, the time needed to double depends only on the rate, not on the starting amount. €100 and €100,000 double in the same number of years at the same rate.
+
+It can be used in two directions:
+
+- **Years to double** = 72 ÷ annual rate. At 4%, about 18 years.
+- **Rate needed to double** = 72 ÷ number of years. To double in 10 years, a rate of about 7.2% is needed.
+
+The rule assumes a constant rate, annual compounding, and reinvestment of all growth. It does not apply to simple interest, where interest is always calculated on the original amount.
+
+## Rule of 72 Formula and Calculation
+
+<Formula tex="T \approx \frac{72}{R}" caption="Rule of 72" label="Doubling time T is approximately 72 divided by R">
+
+- **T**: years needed to double.
+- **R**: annual rate of growth in percent (6 for 6%, not 0.06).
+
+</Formula>
+
+The exact doubling time solves (1 + r) to the power T = 2:
+
+<Formula tex="T = \frac{\ln 2}{\ln(1 + r)}" caption="Exact doubling time with annual compounding" label="T equals the natural logarithm of 2 divided by the natural logarithm of one plus r">
+
+- **ln**: the natural logarithm.
+- **r**: annual rate as a decimal (0.06 for 6%).
+
+</Formula>
+
+### Why It Works
+
+The natural logarithm of 2 is about 0.693. For small rates, ln(1 + r) is very close to r itself, so the exact formula becomes approximately T ≈ 0.693 ÷ r, or 69.3 divided by the rate in percent. That version matches growth compounded continuously.
+
+With annual compounding, ln(1 + r) is slightly smaller than r, so the constant that gives the right answer is a little above 69.3 and rises with the rate: about 70 at 2%, 72 at 8%, and 76 at 20%. The rule of 72 is exact at a rate of about 7.85%. The number 72 is also convenient because it divides evenly by 2, 3, 4, 6, 8, 9, and 12.
+
+### Rule of 72 vs. Exact Doubling Time
+
+| Annual rate | Rule of 72 (years) | Rule of 70 (years) | Exact (years) | Error of the rule of 72 |
+|---|---|---|---|---|
+| 1% | 72.00 | 70.00 | 69.66 | +3.4% |
+| 2% | 36.00 | 35.00 | 35.00 | +2.8% |
+| 4% | 18.00 | 17.50 | 17.67 | +1.9% |
+| 6% | 12.00 | 11.67 | 11.90 | +0.9% |
+| 8% | 9.00 | 8.75 | 9.01 | −0.1% |
+| 10% | 7.20 | 7.00 | 7.27 | −1.0% |
+| 12% | 6.00 | 5.83 | 6.12 | −1.9% |
+| 20% | 3.60 | 3.50 | 3.80 | −5.3% |
+
+Exact times assume annual compounding. Between 4% and 12%, the rule of 72 stays within 2% of the exact answer. At lower rates it overstates the doubling time by more than that, and at higher rates it understates it.
+
+### The Rules of 70 and 69.3
+
+Two variants trade convenience for accuracy in specific cases:
+
+- **Rule of 70.** More accurate at low rates, which is why it is often used for [inflation](/terms/inflation/), population, or economic growth rates of a few percent. At 2%, it gives 35 years, matching the exact answer.
+- **Rule of 69.3 (or 69).** Matches continuous compounding, where interest is added at every instant, because 69.3 is 100 × ln 2, rounded. At 6% compounded continuously, money doubles in 69.3 ÷ 6 = 11.55 years.
+
+## Example of the Rule of 72
+
+<Callout type="example" title="Doubling €10,000">
+
+A saver places €10,000 in a hypothetical investment that grows at a constant 6% a year, with no taxes or costs.
+
+- **Rule of 72**: 72 ÷ 6 = **12 years** to reach about €20,000.
+- **Exact answer**: ln 2 ÷ ln 1.06 = **11.90 years**.
+- **Check**: after 12 years, €10,000 × 1.06 to the power 12 = **€20,121.96**, slightly more than double.
+- **Working backward**: to double in 10 years, the rule asks for 72 ÷ 10 = **7.2%** a year; the exact rate is **7.18%**.
+
+Constant returns are an assumption: real investments rise and fall from year to year.
+
+</Callout>
+
+The [compound interest calculator](/tools/compound-interest-calculator/) shows the full growth path for other amounts, rates, and horizons.
+
+## Other Uses: Inflation, Costs, and Debt
+
+The rule is just as useful for things that grow against you:
+
+- **Inflation.** At an average inflation rate of 3%, prices double in about 24 years (exactly 23.45), so money loses about half its purchasing power: after 24 years, €100 buys what €49.19 buys today.
+- **Costs.** Fees subtract from growth before compounding. A portfolio earning 6% before costs doubles in about 12 years; with costs of 2 percentage points a year, the net 4% stretches that to about 18 years. This is why the [expense ratio](/terms/expense-ratio/) of a fund matters over long horizons.
+- **Debt.** An unpaid balance growing at 18% a year doubles in about 72 ÷ 18 = 4 years. When the 18% is a nominal annual rate charged monthly, it doubles in 3.88 years. The [annual percentage rate (APR)](/terms/apr/) shows the true yearly cost of such debt.
+
+## Advantages and Disadvantages of the Rule of 72
+
+The rule is a tool for intuition, not for planning to the euro.
+
+<ProsCons pros={['Gives a quick answer without a calculator', 'Accurate within about 2% for rates between 4% and 12%', 'Works in both directions: years from a rate, or a rate from years', 'Makes the effect of inflation, costs, and debt easy to grasp']} cons={['Assumes a constant rate, which only fixed-rate products provide', 'Less accurate at very low and very high rates', 'Ignores taxes and costs unless the rate is adjusted for them', 'Does not apply to simple interest or to returns that vary from year to year']} />
+
+Volatility deserves a word of caution. An investment whose yearly returns average 6% but swing widely grows more slowly than one earning a steady 6%, because a loss takes a larger percentage gain to recover. The rule is best applied to a realistic net rate, after costs, taxes, and, for purchasing power, inflation.

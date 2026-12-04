@@ -1,0 +1,244 @@
+---
+title: "How to Value a Company: Multiples and Cash Flows"
+description: "How analysts estimate what a company is worth with multiples such as P/E and EV/EBITDA and with discounted cash flows, using one fictional company throughout."
+type: guide
+category: corporate-finance
+subcategory: valuation
+tags: [valuation, multiples, discounted-cash-flow, enterprise-value, wacc, financial-statements]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+keyTakeaways:
+  - "Relative valuation prices a company by comparing it with similar businesses through multiples such as P/E, EV/EBITDA, and EV/Sales; intrinsic valuation discounts the cash the company is expected to generate."
+  - "Enterprise value is the value of the whole business for all investors; subtracting net debt and other claims gives equity value, the part that belongs to shareholders."
+  - "Multiples must match their numerator and denominator: enterprise value goes with measures before interest, such as EBITDA, while equity value goes with net income."
+  - "A discounted cash flow (DCF) model forecasts free cash flow, adds a terminal value, often with the Gordon growth formula, and discounts everything at the weighted average cost of capital (WACC)."
+  - "Every valuation is an estimate built on assumptions. The terminal value often dominates the result, and small changes in the discount rate or growth rate produce a wide range of values."
+bottomLine: "Valuing a company means translating its business into a number, and there are two main routes. Multiples ask what investors pay for similar companies; a discounted cash flow model asks what the company’s own future cash is worth today. Both need care: comparable peers and consistent multiples on one side, realistic forecasts, a sound discount rate, and a modest terminal growth rate on the other. Because the inputs are uncertain, the honest output of any valuation is a range, tested with a sensitivity table, not a single precise figure."
+faq:
+  - question: "Which method is better, multiples or DCF?"
+    answer: "Neither is better in every case. Multiples are quick and reflect current market conditions but inherit any mispricing of the peers. A DCF focuses on the company’s own economics but depends on long-range forecasts. Analysts usually use both and investigate when the results diverge."
+  - question: "Why do analysts reach different values for the same company?"
+    answer: "They make different assumptions: which peers are comparable, how fast revenue will grow, what margins are sustainable, which discount rate and terminal growth rate to use. As the sensitivity table for Altair shows, reasonable choices can produce values far apart."
+  - question: "How are young or loss-making companies valued?"
+    answer: "With difficulty. Earnings-based multiples are not meaningful when profits are negative, so analysts fall back on revenue multiples or on DCF models with explicit scenarios for how the business might develop. The uncertainty around such values is much larger than for a mature, profitable company."
+  - question: "Is the share price the same as the value of a company?"
+    answer: "No. The price is what buyers and sellers agree on at a given moment; a valuation is an estimate of what the business is worth based on stated assumptions. The two can differ, sometimes for long periods, and an estimate that differs from the price is not proof that the market is wrong."
+sources:
+  - title: "IFRS 13 Fair Value Measurement"
+    publisher: "IFRS Foundation"
+    url: "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/"
+    accessedAt: 2026-12-04
+  - title: "Educational material on fair value measurement: Measuring the fair value of unquoted equity instruments within the scope of IFRS 9 Financial Instruments"
+    publisher: "IFRS Foundation"
+    url: "https://www.ifrs.org/content/dam/ifrs/supporting-implementation/ifrs-13/education-ifrs-13-eng.pdf"
+    accessedAt: 2026-12-04
+  - title: "Valore dell’Impresa - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/valore-dell-impresa.html"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Attualizzazione dei Flussi di Cassa - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/attualizzazione-dei-flussi-di-cassa.html"
+    accessedAt: 2026-12-04
+    language: it
+relatedTerms: [net-present-value, wacc, price-to-earnings-ratio, ebitda, market-capitalization, cash-flow-statement, balance-sheet, income-statement, return-on-equity]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+What is a company worth? Buyers in a takeover, lenders, accountants testing assets for impairment, and investors reading an analyst report all need an answer. There is no single correct figure, but there are well-established methods for reaching a reasoned estimate.
+
+This guide explains two widely used families of methods. **Relative valuation** compares a company with similar businesses through valuation multiples. **Intrinsic valuation** estimates the present value of the cash the company is expected to generate. A single fictional company, Altair Instruments Ltd., runs through every step, and the last sections show how sensitive the results are to the assumptions. The figures are illustrative and say nothing about any real company.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## Price, Value, and the Main Approaches
+
+A **price** is what someone pays; a **value** is an estimate of what something is worth. Accounting standards offer a useful reference point. IFRS 13 treats fair value as an exit price: what a seller would receive in an orderly sale to market participants on a given date, judged with the assumptions those participants would make rather than the current owner's plans.
+
+Valuation methods fall into three broad families, all illustrated in educational material on fair value published by the IFRS Foundation:
+
+- **Market approach**: what investors pay for similar companies or for recent transactions in similar shares.
+- **Income approach**: the present value of expected future cash flows.
+- **Asset-based approach**: the value of the company's assets minus its liabilities, used mainly when value comes from assets held rather than from running a business, as in a property-holding company.
+
+This guide focuses on the first two, which suit businesses valued for what they earn.
+
+## Meet Altair Instruments
+
+Altair is a fictional maker of measuring instruments with 10 million shares. Its latest annual figures, in € millions, come from its [financial statements](/corporate-finance/how-to-read-financial-statements/):
+
+| Item | € millions |
+|---|---|
+| Revenue | 200 |
+| EBITDA (20% margin) | 40 |
+| Depreciation and amortization | −10 |
+| Operating profit (EBIT) | 30 |
+| Net interest | −6 |
+| Income tax at 25% | −6 |
+| Net income | 18 |
+| Financial debt | 80 |
+| Cash | 20 |
+| **Net debt** | **60** |
+
+## Enterprise Value vs. Equity Value
+
+Two measures of value appear throughout:
+
+- **Enterprise value (EV)** is the value of the operating business as a whole, the claim of all investors, lenders and shareholders together. For a listed company, it is roughly [market capitalization](/terms/market-capitalization/) plus net debt.
+- **Equity value** is the part that belongs to shareholders: enterprise value minus net debt and any other claims that rank ahead of them.
+
+<Formula tex="\text{Equity value} = \text{Enterprise value} - \text{Net debt} - \text{Other claims}" caption="From enterprise value to equity value" label="Equity value equals enterprise value minus net debt minus other claims">
+
+- **Net debt**: financial debt minus cash and equivalents.
+- **Other claims**: items that work like debt or belong to other investors, such as pension deficits and the share of subsidiaries owned by minority shareholders (non-controlling interests).
+
+</Formula>
+
+The distinction drives a basic rule of consistency. Revenue, EBITDA, and EBIT are earned for all investors before interest is paid, so they pair with enterprise value. Net income is what remains for shareholders after interest, so it pairs with equity value. The definition of net debt must also match the profit measure: under IFRS 16, lease costs sit below EBITDA, so a multiple based on post-IFRS 16 [EBITDA](/terms/ebitda/) should count lease liabilities as debt.
+
+## Relative Valuation: Multiples
+
+### Choosing Comparable Companies
+
+A multiple borrows the market's judgment about similar businesses, so everything depends on the peers. Good comparables share as many of these features as possible:
+
+- The same industry and similar products or customers.
+- Similar expected growth and profitability.
+- Similar risk: size, exposure to the business cycle, geographic markets, and debt.
+- Comparable accounting, including the treatment of leases and one-off items.
+
+Perfect peers rarely exist, so analysts take a group of them and often use the **median** multiple, which an outlier affects less than the average.
+
+### The Most Common Multiples
+
+| Multiple | Numerator | Best suited to | Main pitfalls |
+|---|---|---|---|
+| P/E | Equity value (or share price) | Profitable, stable companies | Distorted by debt, one-off items, and tax differences |
+| EV/EBITDA | Enterprise value | Comparing companies with different debt and depreciation | Ignores capital spending; EBITDA definitions vary |
+| EV/Sales | Enterprise value | Young or loss-making companies | Ignores margins entirely |
+
+The [price-to-earnings (P/E) ratio](/terms/price-to-earnings-ratio/) is the best known, but EV/EBITDA is often preferred when peers differ in how much they borrow.
+
+### Applying Multiples to Altair
+
+Four fictional listed peers trade at these multiples:
+
+| Peer | EV/EBITDA | P/E | EV/Sales |
+|---|---|---|---|
+| Peer A | 7.0 | 12 | 1.2 |
+| Peer B | 7.5 | 13 | 1.4 |
+| Peer C | 8.5 | 15 | 1.6 |
+| Peer D | 9.5 | 16 | 2.0 |
+| **Median** | **8.0** | **14** | **1.5** |
+
+Applying each median to Altair's own figures:
+
+| Method | Calculation | Enterprise value | Equity value | Per share |
+|---|---|---|---|---|
+| EV/EBITDA | 8.0 × 40 | 320 | 320 − 60 = 260 | €26.00 |
+| P/E | 14 × 18 | 312 | 252 | €25.20 |
+| EV/Sales | 1.5 × 200 | 300 | 300 − 60 = 240 | €24.00 |
+
+For P/E, the multiple gives equity value directly; adding net debt gives the implied enterprise value. The three methods point to a range of about €24 to €26 per share. Had the average been used instead of the median, EV/EBITDA would be about 8.1, a small difference here but a large one when a single peer is an outlier.
+
+## Intrinsic Valuation: Discounted Cash Flow
+
+A discounted cash flow (DCF) model applies [net present value](/terms/net-present-value/) to a whole company. It estimates the cash the business will generate for all its investors and discounts it to today.
+
+### Step 1: Forecast Free Cash Flow
+
+**Free cash flow to the firm** (FCFF) is the cash left after taxes on operating profit and after the investment needed to run and grow the business, before any payment to lenders or shareholders:
+
+<Formula tex="FCFF = EBIT \times (1 - t) + D\&A - \text{Capex} - \Delta NWC" caption="Free cash flow to the firm" label="Free cash flow to the firm equals operating profit after tax, plus depreciation and amortization, minus capital expenditure, minus the increase in net working capital">
+
+- **EBIT × (1 − t)**: operating profit after tax, calculated as if the company had no debt.
+- **D&A**: depreciation and amortization, added back because they are not cash payments.
+- **Capex**: capital expenditure on equipment, buildings, and software.
+- **ΔNWC**: the increase in net working capital, mainly inventories and receivables minus payables.
+
+</Formula>
+
+The inputs come from the income statement and the [cash flow statement](/terms/cash-flow-statement/). For Altair, assume revenue grows by €10 million a year, the EBITDA margin stays at 20%, D&A is 10 a year, capital spending is 14 a year, and working capital absorbs 10% of each year's revenue increase:
+
+| € millions | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
+|---|---|---|---|---|---|
+| Revenue | 210 | 220 | 230 | 240 | 250 |
+| EBITDA | 42 | 44 | 46 | 48 | 50 |
+| EBIT (after D&A of 10) | 32 | 34 | 36 | 38 | 40 |
+| Taxes on EBIT at 25% | −8.0 | −8.5 | −9.0 | −9.5 | −10.0 |
+| Add back D&A | 10 | 10 | 10 | 10 | 10 |
+| Capital expenditure | −14 | −14 | −14 | −14 | −14 |
+| Increase in working capital | −1 | −1 | −1 | −1 | −1 |
+| **FCFF** | **19.0** | **20.5** | **22.0** | **23.5** | **25.0** |
+
+### Step 2: Choose the Discount Rate
+
+Because FCFF belongs to all investors, it is discounted at the [weighted average cost of capital (WACC)](/terms/wacc/), which blends the return shareholders require with the after-tax cost of debt. For Altair, assume a cost of equity of 10.5% (a 3% risk-free rate plus a beta of 1.5 times a 5% equity risk premium) and a pre-tax cost of debt of 4%, or 3% after tax. With a target mix of 80% equity and 20% debt, WACC is 80% × 10.5% + 20% × 3% = **9.0%**. These inputs are illustrative, not market estimates.
+
+### Step 3: Estimate the Terminal Value
+
+A company does not stop after five years. The **terminal value** captures all cash flows beyond the forecast period. A common method, the **Gordon growth formula**, assumes free cash flow grows at a constant rate forever:
+
+<Formula tex="TV_T = \frac{FCFF_{T+1}}{WACC - g}" caption="Terminal value with the Gordon growth formula" label="Terminal value at year T equals the free cash flow of the following year divided by WACC minus the long-term growth rate">
+
+- **TV T**: the value, at the end of the last forecast year T, of all later cash flows.
+- **FCFF T+1**: free cash flow in the first year after the forecast period.
+- **g**: the long-term growth rate, which must be lower than WACC.
+
+</Formula>
+
+The growth rate should be modest: no business can grow faster than the economy forever. With g at 2%, Altair's year 6 cash flow is 25 × 1.02 = 25.5, and the terminal value is 25.5 ÷ (9% − 2%) = **364.29**. As a cross-check, that is about 7.3 times year 5 EBITDA, close to the peers' median of 8.0. The alternative **exit multiple** method sets the terminal value directly as a multiple of final-year EBITDA, but it reintroduces market pricing into an intrinsic valuation.
+
+### Step 4: Discount and Bridge to Equity
+
+| € millions | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
+|---|---|---|---|---|---|
+| FCFF | 19.0 | 20.5 | 22.0 | 23.5 | 25.0 |
+| Discount factor at 9% | 0.917 | 0.842 | 0.772 | 0.708 | 0.650 |
+| Present value | 17.43 | 17.25 | 16.99 | 16.65 | 16.25 |
+
+- **Present value of FCFF, years 1–5**: 84.57.
+- **Present value of the terminal value**: 364.29 ÷ 1.09⁵ = 236.76.
+- **Enterprise value**: 84.57 + 236.76 = **321.33**.
+- **Equity value**: 321.33 − 60 of net debt = **261.33**, or **€26.13 per share**.
+
+The terminal value accounts for about 74% of enterprise value: most of the estimate rests on what happens after year 5. Net debt is about 19% of this enterprise value, close to the 20% debt weight assumed in the WACC.
+
+## Comparing the Results
+
+| Method | Value per share |
+|---|---|
+| EV/Sales | €24.00 |
+| P/E | €25.20 |
+| EV/EBITDA | €26.00 |
+| DCF | €26.13 |
+
+Here the methods broadly agree: the DCF value implies about 8.0 times Altair's current EBITDA, in line with its peers. Agreement is reassuring but proves little. If the peers are priced too high or too low, the multiples import that error, and the DCF rests on forecasts that may not come true. When the results diverge, the gap is a prompt to find out which assumptions differ.
+
+## Garbage In, Garbage Out: The Limits of Valuation
+
+A model is only as reliable as its inputs. A **sensitivity table** shows how Altair's value per share changes with the two most influential assumptions:
+
+| WACC ↓ / growth rate → | 1.5% | 2.0% | 2.5% |
+|---|---|---|---|
+| 8% | €29.26 | €31.62 | €34.40 |
+| 9% | €24.45 | €26.13 | €28.08 |
+| 10% | €20.77 | €22.02 | €23.45 |
+
+Moving WACC by one percentage point and growth by half a point in either direction, all defensible choices, spreads the estimate from €20.77 to €34.40: the highest value is about 1.7 times the lowest. Operating assumptions matter as much. With an EBITDA margin of 18% instead of 20% in every forecast year, the DCF value falls to €21.25 per share; with 22%, it rises to €31.02.
+
+Other common weaknesses:
+
+- **Optimistic forecasts**: steady growth and stable margins are easy to type into a spreadsheet and hard to achieve.
+- **Inconsistent inputs**: a high growth rate without the capital spending needed to support it, or nominal cash flows discounted at a real rate.
+- **Weak comparables**: peers that differ in growth, risk, or accounting.
+- **Cyclical earnings**: multiples applied to peak profits overstate value, and those applied to trough profits understate it.
+- **False precision**: a value quoted to the cent suggests a certainty that does not exist.
+
+<ProsCons pros={['Multiples are quick and reflect current market conditions', 'A DCF forces explicit assumptions about growth, margins, and investment', 'Using both methods provides a cross-check', 'Sensitivity tables make the uncertainty visible']} cons={['Multiples inherit any mispricing of the peer group', 'The terminal value often dominates a DCF', 'Small changes in the discount or growth rate move the result considerably', 'Forecasts for young or cyclical businesses are highly uncertain']} />
+
+The figures above are a teaching example. A valuation is an estimate, not a recommendation, and the ratios behind it are covered in [key financial ratios](/corporate-finance/key-financial-ratios/).

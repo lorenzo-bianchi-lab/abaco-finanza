@@ -1,0 +1,133 @@
+---
+title: "Bank Transfer"
+description: "A bank transfer moves money between accounts on the payer’s order. Learn how SEPA transfers work: timing, cut-off times, fees, irrevocability, and recalls."
+type: term
+category: banking
+subcategory: payments
+tags: [payments, sepa, bank-transfers, credit-transfer, payment-errors]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+aka: ["credit transfer", "wire transfer", "SEPA credit transfer", "SCT", "bonifico"]
+keyTakeaways:
+  - "A bank transfer, or credit transfer, is a payment the payer starts: the payer’s bank moves money to the account identified by the payee’s IBAN."
+  - "In the euro area, most transfers follow the SEPA credit transfer scheme: the money must reach the payee’s bank by the end of the next business day, or within seconds for an instant transfer."
+  - "An order received after the bank’s cut-off time, or on a non-business day, counts as received on the next business day, which can push the payment back by several days."
+  - "Once the bank has received the order, the payer can no longer revoke it alone; a future-dated order can be revoked until the end of the business day before."
+  - "If money goes to a wrong IBAN, the bank is not liable but must make reasonable efforts to recover it; a recall works best when requested quickly."
+bottomLine: "A bank transfer is the payer’s own instruction to move money from one account to another, and in the euro area it usually travels on SEPA rules: the next business day for a standard transfer, a few seconds for an instant one. The order becomes binding once the bank receives it, so the moment to check the IBAN, the amount, and the name-check result is before confirming. After that, recovering a mistaken or fraudulent payment depends on recall procedures and, often, on the payee’s cooperation."
+faq:
+  - question: "Is a bank transfer the same as a wire transfer?"
+    answer: "Broadly, yes: both describe a payment pushed by the payer from one bank account to another. In American English, “wire transfer” is common and often refers to a fast, single-payment service between banks. In Europe, the usual terms are “credit transfer” or “bank transfer,” and most euro payments follow the SEPA credit transfer rules."
+  - question: "What happens if I send money to the wrong IBAN?"
+    answer: "The bank executes the payment to the account the IBAN identifies and is not liable for the mistake. It must, however, make reasonable efforts to recover the money, and the payee’s bank must cooperate. Contact your bank at once: within SEPA, it can send a request for recall, but the payee must agree to return funds already credited."
+  - question: "Is a transfer receipt proof that the money has arrived?"
+    answer: "No. According to the Bank of Italy, a receipt or a reference number, such as the Italian CRO, does not prove that the money has been credited. Anyone receiving a payment should check their own account rather than rely on a screenshot or a photo of a receipt."
+sources:
+  - title: "Credit transfer"
+    publisher: "Bank of Italy (L’economia per tutti)"
+    url: "https://economiapertutti.bancaditalia.it/aree-tematiche/pagamenti/bonifico/index.html?com.dotmarketing.htmlpage.language=3"
+    accessedAt: 2026-12-04
+  - title: "SEPA Credit Transfer Scheme Rulebook (EPC125-05, 2025 Version 1.2)"
+    publisher: "European Payments Council (EPC)"
+    url: "https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2026-09/EPC125-05%202025%20SCT%20Rulebook%20version%201.2.pdf"
+    accessedAt: 2026-12-04
+  - title: "Decreto legislativo 27 gennaio 2010, n. 11, art. 15 – Ricezione degli ordini di pagamento"
+    publisher: "Normattiva (Istituto Poligrafico e Zecca dello Stato)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;11~art15"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Decreto legislativo 27 gennaio 2010, n. 11, art. 17 – Irrevocabilità di un ordine di pagamento"
+    publisher: "Normattiva (Istituto Poligrafico e Zecca dello Stato)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;11~art17"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Decreto legislativo 27 gennaio 2010, n. 11, art. 24 – Identificativi unici inesatti"
+    publisher: "Normattiva (Istituto Poligrafico e Zecca dello Stato)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;11~art24"
+    accessedAt: 2026-12-04
+    language: it
+relatedTerms: [iban, current-account, digital-euro, deposit-insurance, stablecoin]
+needsFactCheck: false
+factCheckNotes:
+  - "Rules as of December 4, 2026. Execution by the end of the next business day, one extra day for paper orders (D.Lgs. 11/2010 art. 20, checked on Normattiva, in force since January 13, 2018; also EPC SCT Rulebook section 4.2.3 and the Bank of Italy page, which speaks of transfers ‘at the counter’). Art. 20 is not listed because of the five-source limit."
+  - "Cut-off and receipt rules from D.Lgs. 11/2010 art. 15; irrevocability and future-dated orders from art. 17; wrong IBAN, reasonable efforts, payee bank cooperation, and information for legal action from art. 24 (all in force since January 13, 2018). The Bank of Italy page says a transfer ‘can be revoked’ after it is ordered without detail; the article follows art. 17."
+  - "Recall rules from the EPC SCT Rulebook 2025 v1.2 (issued and effective September 30, 2026), read from the PDF: recall by the payer’s bank for duplicates or technical problems within 10 banking business days, for fraud within 13 months; request for recall by the originator for other reasons (wrong IBAN, wrong amount) within 13 months, depending on the payee’s consent; payee’s bank must answer within 15 banking business days. EPC HTML pages return 403 to automated clients; the PDF downloads normally."
+  - "The statement that SEPA transfers cost no more than domestic ones is attributed to the Bank of Italy page. The ten-second instant transfer is also from that page. The worked example uses a fictional bank and fictional fees and assumes no public holidays."
+draft: false
+featured: false
+---
+
+## What Is a Bank Transfer?
+
+A bank transfer, also called a credit transfer, is a payment in which the payer instructs their bank to move a sum from their account to another account. The payer starts the payment, which is why it is described as a "push" payment: money is sent, not collected.
+
+In the euro area, the receiving account is identified by its [IBAN](/terms/iban/), and most transfers follow the **SEPA credit transfer** scheme, a common rulebook that banks across the Single Euro Payments Area apply in the same way. In Italy, a transfer is called a *bonifico*; in American English, people often speak of a "wire transfer."
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How a Bank Transfer Works
+
+### The Parties and the Information Needed
+
+Four parties are involved: the **payer** (the originator), the payer's bank, the payee's bank, and the **payee** (the beneficiary). Between the two banks, a clearing and settlement system exchanges the payment messages and the money.
+
+To order a transfer from a [current account](/terms/current-account/), the payer provides the payee's name, the IBAN, the amount, and a short description. In the euro area, the bank then compares the payee's name with the IBAN, a check called verification of payee, before the order is confirmed.
+
+### Execution Times and Cut-Off Times
+
+The clock starts when the payer's bank **receives** the order. Under Italian law, which implements the EU Payment Services Directive, a bank may set a **cut-off time** near the end of the business day: an order received after it, or on a day when the bank is closed, counts as received on the next business day.
+
+From that moment, the payer's bank must ensure that the money reaches the payee's bank by the **end of the next business day**. For orders placed on paper, such as at a branch counter, one extra business day may apply. The payee's bank then credits the payee's account. Weekends and holidays therefore matter: a standard transfer ordered on a Friday evening may arrive only on Tuesday.
+
+An **instant transfer** works on a different timetable. According to the Bank of Italy, the money reaches the payee in less than ten seconds, at any hour and on any day. Its rules and the EU deadlines for offering it are covered in our guide to [SEPA and instant transfers](/banking/sepa-instant-transfers/).
+
+### Fees
+
+Each bank sets its own fees, which can depend on the amount, the currency, the destination, and the channel, online or at a branch. According to the Bank of Italy, a transfer to another SEPA country cannot cost more than an equivalent domestic transfer in Italy. Transfers outside SEPA or in other currencies follow different rules and may involve currency conversion costs.
+
+### When a Transfer Becomes Irrevocable
+
+Under Italian law, the payer **cannot revoke** an order once the bank has received it. The main exception is a future-dated order, for example a transfer scheduled for the 25th of the month, which can be revoked until the end of the business day before the agreed date. After those deadlines, a revocation is possible only if the payer and the banks involved agree, and the bank may charge a fee if the contract allows it.
+
+### Mistakes and Recall Requests
+
+A transfer is executed on the basis of the IBAN, not the name. If the payer enters a wrong but valid IBAN, the bank is not liable for the payment going to someone else. It must still make **reasonable efforts to recover the money**, and the payee's bank must cooperate. If recovery fails, the payer can ask in writing for the information needed to pursue the matter in court.
+
+Within the SEPA scheme, the payer's bank can send two kinds of message to the payee's bank:
+
+- A **recall**, for a duplicate payment or a technical error, within 10 banking business days of execution, or for a fraudulent payment order, within 13 months.
+- A **request for recall by the originator**, for other reasons, such as a wrong IBAN or a wrong amount, within 13 months.
+
+The payee's bank must answer within 15 banking business days. Neither message guarantees a refund: once the money is credited, the payee's bank may need the payee's authorization to return it, and a request for recall by the originator depends entirely on the payee's consent. Speed matters, because funds already withdrawn cannot be returned. Our guide to [online financial scams](/banking/online-financial-scams/) explains what to do when a transfer was obtained by fraud.
+
+## Example of a Bank Transfer's Timing and Cost
+
+<Callout type="example" title="Rent paid after the cut-off">
+
+Laura pays €1,200 of rent through a fictional bank, Alpha Bank, whose cut-off time for online transfers is 4:00 p.m. Alpha Bank charges €0.50 for an online transfer and €4 for one ordered at a branch. The example assumes no public holidays.
+
+- **Online at 3:00 p.m. on Thursday, January 14, 2027**: the order is received that day, so the money must reach the landlord's bank by the end of Friday, January 15.
+- **Online at 6:30 p.m. the same Thursday**: the order is past the cut-off, so it counts as received on Friday, and the deadline moves to the end of Monday, January 18, three calendar days later.
+- **On paper at the branch on Friday**: with the extra day allowed for paper orders, the deadline becomes the end of Tuesday, January 19.
+
+Over a year of 12 rent payments, paying online costs 12 × €0.50 = €6, while paying at the branch costs 12 × €4 = €48, a difference of €42.
+
+</Callout>
+
+An instant transfer would have reached the landlord within seconds on Thursday evening, at a fee no higher than that of the standard online transfer.
+
+## Advantages and Disadvantages of Bank Transfers
+
+Transfers are cheap and widely accepted, but their finality cuts both ways.
+
+<ProsCons pros={['Accepted for almost any payment, from salaries and rent to invoices and taxes', 'Low cost, with SEPA transfers priced like domestic ones', 'Predictable timing: the next business day for standard transfers, seconds for instant ones', 'A name check in the euro area helps catch a wrong or swapped IBAN']} cons={['Irrevocable once received by the bank, so mistakes are hard to undo', 'Recovery of a misdirected payment depends on recall procedures and the payee’s cooperation', 'Standard transfers stop over weekends and holidays', 'A favorite tool of fraudsters, who persuade victims to authorize payments themselves']} />
+
+## Bank Transfer vs. Direct Debit vs. Card Payment
+
+| Feature | Bank transfer | Direct debit | Card payment |
+|---|---|---|---|
+| Who starts it | The payer | The payee, under a mandate signed by the payer | The payer, at the merchant's terminal or website |
+| How the payee is identified | IBAN | The payer's IBAN, held by the payee | Card number |
+| Typical use | One-off payments, salaries, invoices | Recurring bills and installments | Shopping, in store and online |
+| Timing | Next business day, or seconds if instant | On the agreed due date | Authorized at once, settled later |
+| Undoing a payment | Hard: needs a recall or the payee's consent | Refund rights for the payer under EU rules | Disputes handled through the card issuer |

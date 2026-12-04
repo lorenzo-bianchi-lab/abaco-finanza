@@ -1,0 +1,155 @@
+---
+title: "Duration"
+description: "Duration measures how sensitive a bond’s price is to interest rates. Learn Macaulay and modified duration, a worked example, and what convexity adds."
+type: term
+category: investing
+subcategory: bonds
+tags: [bonds, interest-rates, fixed-income, risk]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+aka: ["Macaulay duration", "modified duration", "bond duration", "durata media finanziaria"]
+keyTakeaways:
+  - "Duration measures how sensitive a bond’s price is to changes in interest rates; the higher the duration, the larger the price swing for a given change in yields."
+  - "Macaulay duration is the average time, in years, at which a bond’s payments arrive, with each payment weighted by its present value."
+  - "Modified duration turns that average into a sensitivity: the price changes by roughly minus modified duration times the change in yield, so a duration of 7 implies a fall of about 7% if yields rise by 1 percentage point."
+  - "Duration rises with maturity and falls with higher coupons and higher yields; a zero-coupon bond’s Macaulay duration equals its maturity."
+  - "Duration is a straight-line approximation: convexity corrects it for larger moves, and neither measures credit, inflation, or liquidity risk."
+bottomLine: "Duration condenses a bond’s exposure to interest rates into one number. Macaulay duration is the present-value-weighted average time to the bond’s payments; modified duration translates it into an approximate percentage price change for each percentage point move in yields. It is the most widely used gauge of interest rate risk for bonds and bond funds, but it is an approximation that works best for small moves, assumes all yields shift together, and says nothing about the issuer’s ability to pay."
+faq:
+  - question: "Is a high duration bad?"
+    answer: "Not in itself. A high duration means larger price swings when rates move: losses when yields rise, but also bigger gains when they fall. Whether that suits an investor depends on the time horizon and on how much interim volatility they can accept."
+  - question: "Why does a zero-coupon bond’s duration equal its maturity?"
+    answer: "A zero-coupon bond makes a single payment, at maturity. With only one cash flow, its weight is 100%, so the weighted average time to payment is simply the maturity. Coupon bonds pay something earlier, which pulls their duration below their maturity."
+  - question: "What does the duration of a bond fund tell me?"
+    answer: "It is roughly the value-weighted average duration of the bonds the fund holds, and it gives the approximate percentage change in the fund’s value for a 1 percentage point move in yields. Unlike a single bond, most funds have no maturity date, so their duration stays roughly stable as the manager replaces maturing bonds."
+  - question: "Does duration matter if I hold a bond to maturity?"
+    answer: "Less. If the issuer pays in full, the final result of a bond held to maturity does not depend on price swings along the way. Duration still matters for the value of the holding before then, for instance if the money is needed early or if the bond has to be sold."
+sources:
+  - title: "Brush Up on Bonds: Interest Rate Changes and Duration"
+    publisher: "Financial Industry Regulatory Authority (FINRA)"
+    url: "https://www.finra.org/investors/insights/bonds-interest-rate-changes-duration"
+    accessedAt: 2026-12-04
+  - title: "Durata Media Finanziaria - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/durata-media-finanziaria.html"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Convessità - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/convessita-.html"
+    accessedAt: 2026-12-04
+    language: it
+relatedTerms: [bond, interest-rate, btp, yield-spread, volatility, inflation, credit-rating, rate-of-return]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is Duration?
+
+Duration is a measure of how sensitive a [bond's](/terms/bond/) price is to changes in [interest rates](/terms/interest-rate/). It is expressed in years, and the higher it is, the more the price moves when market yields rise or fall.
+
+The number has two readings. It is the average time an investor waits to receive the bond's payments, weighted by how much each payment is worth today. It is also, after a small adjustment, an estimate of the percentage price change for each percentage point move in yields. The first reading is called **Macaulay duration**, the second **modified duration**.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Duration Works
+
+### Duration as an Average Time
+
+A bond pays coupons along the way and its face value at the end. Each payment is discounted to its value today, its **present value**, and that value is divided by the bond's price to obtain a weight. Macaulay duration is the average of the payment dates, using those weights.
+
+For a **zero-coupon bond**, which pays only at maturity, duration equals maturity. For a coupon bond it is always shorter, because part of the money comes back earlier.
+
+### Duration as Price Sensitivity
+
+Dividing Macaulay duration by one plus the yield per period gives modified duration. It works as a rule of thumb: if yields rise by 1 percentage point, the price falls by roughly modified duration percent. A bond with a modified duration of 7 would lose about 7%; if yields fell by 1 point, it would gain about 7%. Duration is not the same as maturity, which is simply the date the principal is repaid.
+
+### What Makes Duration Longer or Shorter
+
+Three features drive duration:
+
+- **Maturity**: the further away the final payment, the higher the duration.
+- **Coupon**: for the same maturity, a lower coupon means a higher duration, because more of the value sits in the final repayment.
+- **Yield**: higher yields shrink the present value of distant payments, so duration tends to fall as yields rise.
+
+Floating-rate bonds, whose coupons reset with a benchmark such as Euribor, have low duration. Bonds the issuer can repay early are harder to measure, because the payment dates themselves may change.
+
+### Duration of a Portfolio
+
+The duration of a portfolio is approximately the value-weighted average of the durations of its bonds. €6,000 in bonds with a duration of 2 and €4,000 in bonds with a duration of 9 give a portfolio duration of 4.8. Bond funds and [ETFs](/terms/etf/) usually report this figure in their fact sheets.
+
+## Duration Formula and Calculation
+
+<Formula tex="D_{Mac} = \frac{1}{P} \sum_{t=1}^{T} \frac{t \cdot CF_t}{(1+y)^t}" caption="Macaulay duration (annual payments)" label="Macaulay duration equals the sum of each payment time multiplied by the present value of that payment, divided by the price">
+
+- **P**: the bond's price, equal to the sum of all discounted payments.
+- **CF t**: the payment received at time t, coupon plus any face value.
+- **y**: the yield to maturity per year.
+- **T**: the number of years to maturity.
+
+</Formula>
+
+<Formula tex="D_{Mod} = \frac{D_{Mac}}{1 + y/k} \qquad \frac{\Delta P}{P} \approx -D_{Mod} \times \Delta y" caption="Modified duration and the price-change estimate" label="Modified duration equals Macaulay duration divided by one plus the yield per period; the percentage price change is approximately minus modified duration times the change in yield">
+
+- **k**: the number of payments per year (1 for annual coupons, 2 for semiannual).
+- **Δy**: the change in yield, in decimal form (1 percentage point = 0.01).
+
+</Formula>
+
+## Example of Duration
+
+<Callout type="example" title="A five-year bond from Alpha Corp.">
+
+A fictional company, Alpha Corp., has a bond with a face value of €1,000, a 4% annual coupon, and five years to maturity. The market yield is 4%, so the price is €1,000. Payments are annual, and yields are assumed to move by the same amount at every maturity.
+
+| Year | Payment | Present value | Weight | Year × weight |
+|---|---|---|---|---|
+| 1 | €40 | €38.46 | 3.85% | 0.04 |
+| 2 | €40 | €36.98 | 3.70% | 0.07 |
+| 3 | €40 | €35.56 | 3.56% | 0.11 |
+| 4 | €40 | €34.19 | 3.42% | 0.14 |
+| 5 | €1,040 | €854.80 | 85.48% | 4.27 |
+| **Total** | | **€1,000.00** | **100%** | **4.63** |
+
+- **Macaulay duration**: 4.63 years, less than the five-year maturity.
+- **Modified duration**: 4.63 ÷ 1.04 = 4.45.
+- **If yields rise to 5%**: duration predicts a fall of 4.45%, to about €955.48. The actual price is €956.71.
+- **If yields fall to 3%**: duration predicts a gain of 4.45%, to about €1,044.52. The actual price is €1,045.80.
+
+For comparison, a five-year zero-coupon bond has a Macaulay duration of exactly 5 years (modified duration 4.81 at a 4% yield). An otherwise identical 10-year Alpha bond has a Macaulay duration of 8.44 years and a modified duration of 8.11, so it reacts almost twice as strongly. Weights do not add to exactly 100% because of rounding.
+
+</Callout>
+
+## Duration and Convexity
+
+The example shows a pattern. The actual price fell less than duration predicted when yields rose and gained more when they fell. The reason is that the relationship between price and yield is a curve, while duration treats it as a straight line. **Convexity** measures that curvature and adds a correction:
+
+<Formula tex="\frac{\Delta P}{P} \approx -D_{Mod} \times \Delta y + \tfrac{1}{2} \times C \times (\Delta y)^2" caption="Price change with the convexity adjustment" label="The percentage price change is approximately minus modified duration times the change in yield, plus one half of convexity times the change in yield squared">
+
+- **C**: convexity, a measure of how curved the bond's price-yield relationship is.
+
+</Formula>
+
+Alpha's five-year bond has a convexity of about 25.0. With the correction, the estimates become about €956.73 for a 1-point rise and €1,045.77 for a 1-point fall, almost exactly the actual prices. The correction matters more for larger moves: after a 3-point rise, duration alone predicts about €866.45, the corrected estimate is about €877.70, and the actual price is €876.99. With equal duration and yield, a bond with more convexity gains more when yields fall and loses less when they rise.
+
+## Advantages and Disadvantages of Duration
+
+Duration is the standard yardstick for interest rate risk, with known limits.
+
+<ProsCons pros={['One number compares bonds with different maturities and coupons', 'Gives a quick estimate of the price change for a given move in yields', 'Works for portfolios and funds as a weighted average', 'Widely published in bond fund fact sheets']} cons={['A straight-line approximation that loses accuracy for large rate moves', 'Assumes yields change by the same amount at every maturity', 'Changes over time as the bond ages and yields move', 'Less reliable for bonds that can be repaid early', 'Says nothing about credit, inflation, or liquidity risk']} />
+
+A low duration does not mean a low-risk bond. A short bond from a fragile issuer can lose far more than its duration suggests if the market starts to doubt repayment: see [credit rating](/terms/credit-rating/).
+
+## Duration vs. Maturity
+
+| Feature | Duration | Maturity |
+|---|---|---|
+| What it measures | Average time to the payments, and price sensitivity | When the face value is repaid |
+| Unit | Years | A date, or years remaining |
+| Depends on coupon and yield | Yes | No |
+| Zero-coupon bond | Equals maturity (Macaulay) | The only payment date |
+| Coupon bond | Shorter than maturity | The last payment date |
+
+The gap grows with maturity. A hypothetical 30-year Italian Treasury bond ([BTP](/terms/btp/)) with a 3% semiannual coupon, priced at par, has a modified duration of about 19.7, against about 1.9 for a two-year one; see [how Italian government bonds work](/investing/italian-government-bonds/).

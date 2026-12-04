@@ -1,0 +1,140 @@
+---
+title: "Limit Order"
+description: "A limit order buys or sells a security only at a set price or better. Learn how it works in the order book, why it may not be filled, and when it helps."
+type: term
+category: markets
+subcategory: orders
+tags: [orders, trading, order-book, execution]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+aka: ["limit price order", "priced order"]
+keyTakeaways:
+  - "A limit order is an instruction to buy a security at no more than a set price, or to sell it at no less than a set price."
+  - "If the order can trade at once at the limit or better, it does; any remaining quantity waits in the order book until a counterparty arrives or the order expires."
+  - "A limit order protects the price but not execution: it may be filled only in part, or not at all, if the market moves away."
+  - "Orders are usually ranked by price and then by time of entry, so a trade at your limit price does not guarantee that your own order was filled."
+  - "In the EU, MiFID II requires investment firms, unless the client instructs otherwise, to make public client limit orders on shares that cannot be executed immediately."
+bottomLine: "A limit order puts the investor in charge of price: it never trades at a worse level than the one chosen, and while it waits in the book it adds liquidity to the market. The trade-off is uncertainty about execution, since the order may be filled partly, late, or not at all. Setting a realistic limit, choosing the validity with care, and remembering that orders queue by price and time are the keys to using this basic tool well."
+faq:
+  - question: "Can a limit order be filled at a better price than the limit?"
+    answer: "Yes. The limit is only the worst acceptable price. If a buy limit order meets sell orders already in the book at lower prices, it is filled at those lower prices; a sell limit order likewise trades at the limit or higher."
+  - question: "Why was my limit order not filled even though the price touched my limit?"
+    answer: "Orders at the same price are generally filled in the sequence in which they arrived. If the trades at your price used up only the orders placed before yours, your order is still waiting in the queue."
+  - question: "How long does a limit order stay in the market?"
+    answer: "It depends on the validity chosen when the order is placed. A day order is canceled at the end of the session if it is not filled, while good-till-cancelled and good-till-date orders can stay in the book longer, within maximum durations set by each broker and trading venue."
+sources:
+  - title: "Understanding Order Types – Investor Bulletin"
+    publisher: "U.S. Securities and Exchange Commission (Investor.gov)"
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14"
+    accessedAt: 2026-12-04
+  - title: "Article 28 Client order handling rules"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-28-client-order-handling-rules"
+    accessedAt: 2026-12-04
+  - title: "Proposta con Limite di Prezzo - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/proposta-con-limite-di-prezzo.html"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Il libro ordini (book): come funziona per i titoli di Piazza Affari"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/notizie/sotto-la-lente/il-book.htm"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Trading on Euronext Milan and Euronext Growth Milan"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/azioni/mercati/negoziazioni/negoziazioni/negoziazioni.en.htm"
+    accessedAt: 2026-12-04
+relatedTerms: [bid-ask-spread, stock-exchange, short-selling, stock, etf, volatility, option, market-capitalization]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is a Limit Order?
+
+A limit order is an instruction to buy or sell a security at a specified price or better. For a purchase, the limit is the highest price the investor is willing to pay; for a sale, it is the lowest price the investor is willing to accept. If nobody on the other side of the market will trade at that price or better, the order does not execute: it waits.
+
+Limit orders are one of the two basic ways to trade on a [stock exchange](/terms/stock-exchange/), alongside market orders, which trade immediately at whatever price is available. They are used for [shares](/terms/stock/), [ETFs](/terms/etf/), bonds, and listed derivatives.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How a Limit Order Works
+
+When a limit order reaches a trading venue, the matching system compares its price with the best price on the opposite side of the order book. There are two possible outcomes:
+
+- **The order is marketable.** A buy limit at or above the best ask, or a sell limit at or below the best bid, trades at once against the orders already waiting in the book, at their prices. It keeps trading until it is complete or until the next available price is beyond the limit.
+- **The order rests.** If no opposite order is good enough, or once the tradable part has been used up, the rest of the order is placed in the book at its limit price. It becomes part of the visible bid or ask that other investors see.
+
+Resting limit orders are what create the best bid and best ask, so the [bid-ask spread](/terms/bid-ask-spread/) is formed largely by them and by market makers' quotes. This is why limit orders are said to provide liquidity, while market orders take it.
+
+### Price-Time Priority
+
+Most order books rank orders first by price and then by time of entry. A buy order at a higher price comes before one at a lower price, and among orders at the same price, the earliest is filled first. Modifying an order's price generally sends it to the back of the queue at its new level.
+
+### Validity
+
+A limit order stays active only for the period the investor chooses. By default, it is usually a day order, canceled at the close if not filled; good-till-cancelled or good-till-date orders last longer, within limits set by the broker and the venue. An order left open for days carries a hidden risk: news can change a company's value while the order waits, and it may then be filled at a price that no longer looks attractive.
+
+### Limit Orders in Auctions
+
+Many European exchanges open and close the day with an auction, in which orders are collected and then executed together at a single price. A limit order takes part only if the auction price is at its limit or better. As of December 2026, Borsa Italiana's timetable for Euronext Milan runs the opening auction from 7:30 to 9:00 a.m. and the closing auction from 5:30 to 5:35 p.m. CET. The guide [how the stock market works](/markets/how-the-stock-market-works/) describes each phase of the trading day.
+
+### The EU Rule on Unexecuted Client Limit Orders
+
+Under Article 28 of MiFID II (Directive 2014/65/EU), when a client's limit order on shares traded on a trading venue cannot be executed immediately, the investment firm must make it public at once so that other participants can trade against it, unless the client expressly instructs otherwise. Firms can be allowed to meet this duty by sending the order to a trading venue, and supervisors can waive it for orders that are very large compared with normal market size.
+
+## Average Execution Price Formula
+
+A marketable limit order may be filled in several pieces at different prices. The price actually paid is the weighted average of the fills:
+
+<Formula tex="\bar{P} = \frac{\sum_i P_i \times Q_i}{\sum_i Q_i}" caption="Average execution price" label="The average execution price equals the sum of each fill price times its quantity, divided by the total quantity filled">
+
+- **P i**: the price of each partial execution, or fill.
+- **Q i**: the number of shares filled at that price.
+
+</Formula>
+
+For a buy limit order, the average can never exceed the limit; for a sell limit order, it can never fall below it.
+
+## Example of a Limit Order in the Order Book
+
+<Callout type="example" title="Buying 1,000 shares of a fictional company">
+
+The order book for a fictional company, Gamma Corp., looks like this (commissions are ignored):
+
+| Side | Price | Shares |
+|---|---|---|
+| Sell | €15.30 | 600 |
+| Sell | €15.25 | 400 |
+| Sell | €15.20 | 300 |
+| Buy | €15.15 | 500 |
+| Buy | €15.10 | 800 |
+| Buy | €15.05 | 1,000 |
+
+The best bid is €15.15 and the best ask €15.20, a spread of €0.05. An investor wants 1,000 shares.
+
+- **Buy limit at €15.25 (marketable)**: the order buys the 300 shares offered at €15.20 (€4,560) and the 400 offered at €15.25 (€6,100), then stops, because the next offer of €15.30 is above the limit. The investor gets 700 shares for €10,660, an average of about €15.23. The first 300 shares cost less than the limit. The other 300 shares rest in the book as the new best bid at €15.25, against a new best ask of €15.30.
+- **Market order instead**: a market order would also take 300 shares at €15.30, for a total of €15,250 and an average of €15.25. All 1,000 shares are bought, but the last 300 cost €0.10 more than the best ask at the moment the order was sent.
+- **Buy limit at €15.10 (resting)**: the order joins the queue behind the 800 shares already bid at €15.10, and sellers must first absorb the 500 shares bid at €15.15. If a seller then sends a market order for 2,000 shares, the investor's order is filled for 700 shares (2,000 − 500 − 800), and the other 300 keep waiting.
+
+</Callout>
+
+## Advantages and Disadvantages of Limit Orders
+
+Limit orders trade certainty of execution for certainty of price.
+
+<ProsCons pros={['Sets the worst price in advance: the investor never pays more, or receives less, than the limit', 'Protects against sudden price moves and thin order books', 'Can save part of the bid-ask spread when the order rests at a better price than the opposite side', 'Can be used in both auctions and continuous trading']} cons={['No guarantee of execution: the market may move away and never come back', 'Partial fills can leave a position smaller than planned', 'Orders left open for days can be filled after news has changed the outlook', 'Requires choosing a price and monitoring the order, which takes more attention than a market order']} />
+
+## Limit Order vs. Market Order vs. Stop-Limit Order
+
+| Feature | Limit order | Market order | Stop-limit order |
+|---|---|---|---|
+| Instruction | Buy at or below, or sell at or above, a set price | Buy or sell now at the best prices available | Becomes a limit order once a trigger price is reached |
+| Price | Capped by the limit | Not known in advance | Capped by the limit once triggered |
+| Execution | Not guaranteed | Almost certain in a liquid market | Not guaranteed |
+| Effect on the order book | Adds liquidity if it rests | Takes liquidity | Inactive until triggered |
+| Typical use | Controlling the price, thin markets | Speed in heavily traded securities | Limiting losses without accepting any price |
+
+The guide [types of stock orders](/markets/types-of-stock-orders/) compares these and other order types, including stop orders and validity instructions, in more detail.

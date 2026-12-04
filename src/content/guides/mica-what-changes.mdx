@@ -1,0 +1,181 @@
+---
+title: "MiCA: What Changes for Crypto Users in the EU"
+description: "What MiCA means in practice: the end of transitional regimes, what authorized providers owe clients, withdrawal rights, the travel rule, and DAC8."
+type: guide
+category: crypto
+subcategory: regulation
+tags: [mica, crypto-assets, regulation, consumer-protection, travel-rule, dac8]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+keyTakeaways:
+  - "Since July 1, 2026, only crypto-asset service providers (CASPs) authorized under MiCA may serve clients in the EU; in Italy, the national transitional regime ended on June 30, 2026 at the latest."
+  - "Authorized providers must act in their clients’ best interests, publish their fees, disclose conflicts of interest, keep client money and crypto-assets separate, and handle complaints free of charge."
+  - "Marketing must be recognizable as such, match the white paper, and state that no authority has approved it; retail buyers in a direct offer can withdraw within 14 days, but not from tokens already trading."
+  - "Under the travel rule, applied since December 30, 2024, every crypto transfer handled by a provider carries details on sender and recipient, whatever the amount; transfers above €1,000 involving a self-hosted wallet trigger an ownership check."
+  - "Under DAC8, providers have been collecting tax data on users’ crypto transactions since January 1, 2026; the first exchanges between EU tax authorities are due by September 30, 2027."
+bottomLine: "MiCA has changed who may sell crypto services in the EU and how they must treat clients. Since July 1, 2026, providers need an authorization, must publish their fees and conflicts of interest, keep client assets apart, and handle complaints for free. The travel rule attaches identity details to every crypto transfer handled by a provider, and DAC8 sends transaction data to tax authorities. None of this protects against price falls or applies to unauthorized firms. Checking the ESMA register, reading fee policies and white papers, and keeping tax records are the habits the new rules reward."
+faq:
+  - question: "My crypto platform is not in the ESMA register. What should I do?"
+    answer: "ESMA urges clients of unauthorized providers to act promptly, for example by moving their crypto-assets to an authorized provider or to a self-hosted wallet, and to contact the provider first if they run into difficulties. Such providers must tell clients the deadline after which remaining positions will be closed automatically."
+  - question: "Can a provider based outside the EU still serve me?"
+    answer: "Not under MiCA. ESMA has reminded providers established outside the EU that they cannot serve or solicit EU clients, except under a narrow exception for services provided strictly at the client’s own initiative. Clients of unauthorized providers do not benefit from MiCA safeguards."
+  - question: "Why does my exchange ask about the wallet I am sending crypto to?"
+    answer: "Because of the travel rule. For transfers to or from a self-hosted wallet, the provider collects details on the other party from its customer; above €1,000, it must also check that the wallet belongs to the customer, for example through a signed message or a small test transfer."
+  - question: "Does DAC8 introduce a new tax on crypto-assets?"
+    answer: "No. DAC8 is about information, not tax rates: providers report users’ transactions so that tax authorities can exchange the data and check returns. How gains are taxed still depends on national law."
+sources:
+  - title: "MiCA (Interactive Single Rulebook)"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica"
+    accessedAt: 2026-12-04
+  - title: "Public Statement: ESMA calls on unauthorised crypto-asset service providers to wind down orderly, while also safeguarding clients’ interests, as MiCA transitional period ends (ESMA75-113276571-1710)"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf"
+    accessedAt: 2026-12-04
+  - title: "FAQs - Crypto-asset service providers (CASPs)"
+    publisher: "Bank of Italy"
+    url: "https://www.bancaditalia.it/compiti/vigilanza/accesso-mercato/soggetti-mercato-cripto-attivita/casp/faq-casp/index.html?com.dotmarketing.htmlpage.language=1"
+    accessedAt: 2026-12-04
+  - title: "Guidelines on information requirements in relation to transfers of funds and certain crypto-assets transfers under Regulation (EU) 2023/1113 (‘Travel Rule Guidelines’), EBA/GL/2024/11"
+    publisher: "European Banking Authority (EBA)"
+    url: "https://www.eba.europa.eu/sites/default/files/2024-07/6de6e9b9-0ed9-49cd-985d-c0834b5b4356/Travel%20Rule%20Guidelines.pdf"
+    accessedAt: 2026-12-04
+  - title: "DAC8"
+    publisher: "European Commission (Taxation and Customs Union)"
+    url: "https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en"
+    accessedAt: 2026-12-04
+relatedTerms: [mica-regulation, stablecoin, bitcoin, blockchain, capital-gains-tax, bid-ask-spread, deposit-insurance, bank-transfer]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+For years, buying crypto-assets in Europe meant dealing with firms that answered to a patchwork of national rules, or to none at all. The Markets in Crypto-Assets Regulation (MiCA) replaced it with a single EU rulebook, whose definitions and token categories are explained in the [MiCA regulation](/terms/mica-regulation/) entry. This guide looks at what has changed in practice for people who buy, hold, and send crypto-assets.
+
+It covers the end of the transitional period, what authorized providers owe their clients, marketing and withdrawal rules, and two companion laws: the travel rule on transfers and DAC8 on tax reporting.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## A Timeline of the Changes
+
+MiCA and its companion rules arrived in stages:
+
+| Date | What changed for users |
+|---|---|
+| December 30, 2024 | MiCA applies in full; the travel rule extends to transfers of crypto-assets |
+| December 30, 2025 | In Italy, registered operators that had not applied for MiCA authorization lose the right to keep operating under national rules |
+| January 1, 2026 | DAC8 applies: providers start collecting tax data on their users' transactions |
+| June 30, 2026 | In Italy, the outer limit for operators still awaiting a decision on their application |
+| July 1, 2026 | The EU-wide transitional period ends: only authorized providers may serve EU clients |
+| September 30, 2027 | Deadline for the first DAC8 exchanges between tax authorities, covering 2026 |
+
+## The End of the Transitional Period
+
+Under Article 143 of MiCA, providers that offered crypto-asset services under national law before December 30, 2024 could continue until July 1, 2026, or until their application was granted or refused, whichever came first. Member states whose previous rules were less strict could shorten that window or skip it.
+
+Italy extended its own regime in two steps. Under Legislative Decree 129/2024, as amended by Decree-Law 95/2025, operators listed in the register of virtual currency operators kept by the OAM (Organismo Agenti e Mediatori) could continue under the old national rules until December 30, 2025. Those that applied for MiCA authorization by that date, in Italy or another member state, directly or through a group company, could carry on until a decision was made, but no later than June 30, 2026.
+
+### What Unauthorized Providers Must Do Now
+
+In a public statement of June 23, 2026, the European Securities and Markets Authority (ESMA) said that providers that missed the deadline must:
+
+- stop onboarding new EU clients and cease all marketing and solicitation;
+- limit their services to helping clients sell or transfer their crypto-assets or close positions, keeping custody only as long as strictly necessary;
+- tell clients clearly and repeatedly how their assets are protected, including the deadline after which remaining positions will be closed automatically.
+
+ESMA also reminded firms outside the EU that they cannot serve or solicit EU clients, except where a client approaches them strictly on their own initiative. Clients of unauthorized providers, in the EU or outside it, do not benefit from MiCA safeguards, including the protection of client assets.
+
+The practical step is to look up the provider in the ESMA register and check that the service used is covered; [cryptocurrency risks](/crypto/cryptocurrency-risks/) explains how.
+
+## What an Authorized Provider Owes Its Clients
+
+Authorization comes with conduct duties that apply every day. The main ones are:
+
+| Duty | What it means for clients | Where it comes from |
+|---|---|---|
+| Best interests | Act honestly, fairly, and professionally in clients' best interests | MiCA, Article 66 |
+| Clear information | Fair, clear, and not misleading information; marketing labeled as such; risk warnings | MiCA, Article 66 |
+| Fees | Pricing, cost, and fee policies published prominently on the website | MiCA, Article 66 |
+| Environmental impact | The climate and environmental impact of each crypto-asset's consensus mechanism shown on the website | MiCA, Article 66 |
+| Conflicts of interest | Their nature, sources, and mitigation disclosed prominently on the website; policy reviewed at least yearly | MiCA, Article 72 |
+| Client money | Funds, other than e-money tokens, placed with a bank or central bank by the end of the next working day, in separate accounts | MiCA, Article 70; Bank of Italy |
+| Client crypto-assets | Kept apart from the provider's own, on the ledger and in law, with statements at least quarterly | MiCA, Article 75 |
+| Complaints | Published, free procedures with a template; timely, fair investigation and an answer within a reasonable period | MiCA, Article 71 |
+
+Other requirements work in the background. The Bank of Italy notes that management must be located in the EU, with at least one director resident there, and that providers must hold own funds, or insurance, of at least a fixed minimum or one quarter of the previous year's fixed overheads, whichever is higher.
+
+Published fee policies make providers easier to compare, though the comparison is not always obvious.
+
+<Callout type="example" title="Comparing two fictional platforms">
+
+A saver wants to buy €1,000 of a crypto-asset. Platform Alpha, a fictional provider, charges a 1% commission, €10, and executes the remaining €990 at a price 0.5% above the reference market price. Platform Beta, also fictional, advertises "zero commission" but buys at a price 1.8% above the reference price.
+
+- **Alpha:** €990 / 1.005 = €985.07 of crypto at the reference price, a total cost of €14.93.
+- **Beta:** €1,000 / 1.018 = €982.32 of crypto at the reference price, a total cost of €17.68.
+
+The "free" platform costs €2.75 more (€17.68 − €14.93), because its markup works like a wide [bid-ask spread](/terms/bid-ask-spread/). Selling adds a second round of costs. Figures are hypothetical; taxes are ignored.
+
+</Callout>
+
+## Marketing, White Papers, and the Right to Withdraw
+
+### Marketing Communications
+
+For crypto-assets other than e-money tokens and asset-referenced tokens, MiCA's Article 7 requires marketing to be clearly identifiable, fair, clear, not misleading, and consistent with the white paper, the disclosure document on the token and its risks. It must say that a white paper has been published, give the offeror's website, phone number, and email, and state prominently that no EU authority has reviewed or approved it and that the offeror alone is responsible. Where a white paper is required, no marketing may come before it.
+
+This gives readers a quick test: an advertisement that lacks these elements, or promises returns the white paper does not mention, is a warning sign; see [online financial scams](/banking/online-financial-scams/).
+
+### The 14-Day Right of Withdrawal
+
+Article 13 gives retail buyers a cooling-off period when they buy crypto-assets other than e-money tokens and asset-referenced tokens directly from the offeror, or from a provider placing them on the offeror's behalf. Within 14 calendar days of agreeing to buy, they can withdraw without giving a reason or paying any fee. All payments, including charges, must be refunded within 14 days, normally by the same means of payment.
+
+The right does not apply to tokens already admitted to trading before the purchase, which covers most purchases on an exchange, and it ends with the subscription period when an offer has a time limit.
+
+<Callout type="example" title="Withdrawing from a fictional token offer">
+
+A retail buyer subscribes to Sigma, a fictional token sold by its issuer before any listing: 2,000 tokens at €0.50 each, €1,000, plus a €10 fee, €1,010 in total. On day 10, she withdraws. The offeror must refund the full €1,010 within 14 days of being told, at no cost to her. Had she bought Sigma on an exchange after its admission to trading, she would have no right of withdrawal.
+
+</Callout>
+
+## The Travel Rule: Details That Travel With Your Transfers
+
+Banks have long attached payer and payee details to wire transfers. Regulation (EU) 2023/1113, the Transfer of Funds Regulation, extended this "travel rule" to crypto-asset service providers, in line with international anti-money-laundering standards, from December 30, 2024.
+
+### What It Means for Transfers
+
+- **Every transfer, any amount.** A provider sending crypto-assets for a client must attach information on the sender (originator) and recipient (beneficiary), including their names. According to the European Banking Authority (EBA), the same requirements apply regardless of amount and of whether transfers are domestic or cross-border.
+- **Missing details can stop a transfer.** A receiving provider that finds information missing decides, based on risk, whether to execute, reject, return, or suspend it.
+- **Self-hosted wallets.** For a wallet the user controls with their own keys, the provider collects the information on the other party from its own customer.
+- **The €1,000 check.** For transfers to or from a self-hosted wallet above €1,000, valued at the time of the transfer, the provider must assess whether the wallet is owned or controlled by its customer, for example through a small test transfer or a message signed with the wallet's key. A verified address need not be rechecked each time.
+
+<Callout type="example" title="Moving a fictional crypto-asset to a personal wallet">
+
+Omega, a fictional crypto-asset, trades at €2,400. A client moves 0.5 units, worth €1,200, from an exchange to her own hardware wallet: above €1,000, so the exchange must check that the wallet is hers. A transfer of 0.4 units, worth €960, needs no ownership check, but the transfer details are still recorded.
+
+</Callout>
+
+Industry respondents to the EBA's consultation objected on privacy grounds; the EBA replied that self-hosted wallets carry higher inherent risk because their holders face no identity checks.
+
+## DAC8: Crypto Transactions and the Tax Authorities
+
+DAC8, formally Council Directive (EU) 2023/2226, adopted on October 17, 2023, extends the EU's rules on cooperation between tax authorities to crypto-assets. It builds on the Crypto-Asset Reporting Framework published by the Organisation for Economic Co-operation and Development (OECD) in July 2023, had to be transposed by December 31, 2025, and has applied since January 1, 2026.
+
+According to the European Commission, it works as follows:
+
+- **Who reports.** Reporting crypto-asset service providers: MiCA-authorized firms and also operators that are not authorized under MiCA, which must register in a single member state if they operate in the EU.
+- **What is reported.** Information identifying the provider and each user and, for each crypto-asset, figures such as total amounts paid or received in purchases and sales against official currencies and the market value of transfers.
+- **Which assets.** Crypto-assets as defined by MiCA, including stablecoins and e-money tokens, and certain non-fungible tokens.
+- **Where the data goes.** Each tax authority passes the information to the member state where the user is resident. The first exchanges, covering 2026, are due by September 30, 2027.
+
+DAC8 creates no new tax and changes no rate: it gives tax authorities data to compare with what taxpayers declare. Crypto gains are taxed under national rules, typically those on [capital gains tax](/terms/capital-gains-tax/); for Italy, see [how investments are taxed in Italy](/taxes/investment-taxation-italy/). Records of every purchase, sale, and transfer matter more than ever.
+
+## What MiCA Still Does Not Do
+
+MiCA makes crypto businesses more accountable, but gaps remain:
+
+- **No protection against price falls**, and no deposit guarantee or investor compensation scheme, even with an authorized provider.
+- **Gaps in scope.** Unique NFTs, fully decentralized services, and tokens that are financial instruments fall outside MiCA.
+- **Self-custody risk.** In a self-hosted wallet, no provider can recover lost keys or reverse a mistaken transfer.
+
+For stablecoins that do not meet MiCA's requirements, see [how stablecoins work](/crypto/how-stablecoins-work/).

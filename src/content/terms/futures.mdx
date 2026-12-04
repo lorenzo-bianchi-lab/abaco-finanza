@@ -1,0 +1,150 @@
+---
+title: "Futures Contract"
+description: "A futures contract is a standardized, exchange-traded agreement to buy or sell an asset at a set price on a future date, with gains and losses settled daily."
+type: term
+category: markets
+subcategory: derivatives
+tags: [futures, derivatives, margin, hedging, clearing]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+aka: ["futures", "future", "index futures", "commodity futures"]
+keyTakeaways:
+  - "A futures contract is a standardized agreement, traded on an exchange, to buy or sell a set quantity of an asset at a price fixed today for settlement on a future date."
+  - "Both sides are bound: the buyer (long) gains if the price rises and the seller (short) gains if it falls, and no premium changes hands."
+  - "A clearing house stands between the two sides, collecting initial margin when a position opens and settling gains and losses every day through variation margin."
+  - "Because the margin is a small fraction of the contract’s value, futures are leveraged: losses can exceed the money deposited, and unmet margin calls lead to positions being closed."
+  - "Futures are used to hedge existing risks and to speculate; at expiry they are settled by physical delivery or in cash."
+bottomLine: "A futures contract fixes today the price of a future trade, in a standardized form traded on an exchange. Daily settlement through a clearing house protects the market from defaults, but a losing position demands cash every day. With only a margin deposited against the full value of the contract, futures are an efficient tool for hedging and a highly leveraged one for speculation, where losses can exceed the money put in."
+faq:
+  - question: "Will I have to take delivery of oil or wheat if I buy a futures contract?"
+    answer: "Only if a physically settled contract is held to expiry. Many traders close or roll their positions before then, and brokers may require private clients to do so. Index futures are settled in cash."
+  - question: "Can I lose more than my margin?"
+    answer: "Yes. Margin is a deposit against losses, not a cap on them. If prices move sharply against a position, for example overnight, losses can exceed the margin, and the investor owes the difference."
+  - question: "Who sets the margin on a futures contract?"
+    answer: "The clearing house sets the minimum margin for each contract and can raise it when markets become more volatile, also during the trading day. Brokers pass these requirements on to their clients and often ask for more."
+  - question: "Why does the futures price differ from the current price of the asset?"
+    answer: "Holding the asset until expiry has costs and benefits, such as interest on the money tied up, storage, and dividends or coupons. The futures price reflects them, and it converges with the spot price as expiry approaches."
+sources:
+  - title: "Futures on FTSE MIB index (FIB)"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/derivati/specifichecontrattuali/fib.en.htm"
+    accessedAt: 2026-12-04
+  - title: "Margine iniziale per i future"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/notizie/sotto-la-lente/margineinizialeperifuture201.htm"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Future su Indici Azionari - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/future-su-indici-azionari.html"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "Future su Materie Prime - Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/future-su-materie-prime.html"
+    accessedAt: 2026-12-04
+    language: it
+  - title: "I derivati"
+    publisher: "Consob"
+    url: "https://www.consob.it/web/investor-education/derivati"
+    accessedAt: 2026-12-04
+    language: it
+relatedTerms: [option, leverage, stock-market-index, volatility, short-selling, interest-rate, bond, stock-exchange]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+## What Is a Futures Contract?
+
+A futures contract is a standardized agreement to buy or sell a set quantity of an asset at a price agreed today, for delivery or settlement on a specified future date. Futures trade on regulated exchanges, and both parties are bound: the buyer, who is **long**, must buy, and the seller, who is **short**, must sell on the contract's terms.
+
+Futures exist on commodities such as wheat, oil, and electricity, and on financial assets such as [stock market indexes](/terms/stock-market-index/), government [bonds](/terms/bond/), [interest rates](/terms/interest-rate/), and currencies. They are derivatives: their value follows that of the underlying asset.
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## How Futures Work
+
+### Standardized Contracts
+
+The exchange fixes every term except the price: the underlying, the contract size, the expiry dates, the minimum price change, and the settlement method. Because contracts with the same expiry are identical, a position can be closed at any time by taking the opposite one.
+
+On Borsa Italiana, for example, the standard futures contract on the FTSE MIB index is worth €5 per index point, expires on the third Friday of March, June, September, and December, and is settled in cash (as of December 2026). At a hypothetical index level of 40,000 points, one contract would carry €200,000 of exposure.
+
+### The Clearing House
+
+Once a trade is executed, a **central counterparty** (CCP), or clearing house, steps in between the two sides, becoming the buyer to every seller and the seller to every buyer. In Italy, this role belongs to Euronext Clearing, which collects margin every day and can call more during the session when prices swing sharply. Private investors trade through a broker, which passes the margin requirements on to them, often at higher levels.
+
+### Initial and Variation Margin
+
+Entering a futures position costs no premium. Instead, both sides deposit **initial margin**, a performance bond meant to cover the losses a position could suffer in a short time. The clearing house sets the minimum for each contract and can raise it when markets become more volatile.
+
+Gains and losses are then settled every day through **variation margin**. At the end of each session, open positions are valued at the day's settlement price, a process called **marking to market**: the losing side's account is debited, and the winning side's credited, by the change since the previous day. If losses push an account below the level the broker requires, the investor receives a **margin call** and must add money quickly, or the broker can close the position.
+
+Daily settlement stops losses from piling up unpaid, but it means a losing position demands cash at once, even if prices later recover.
+
+## Futures Formula and Calculation
+
+<Formula tex="VM_t = (F_t - F_{t-1}) \times M \times N" caption="Daily variation margin on a long futures position" label="Variation margin on day t equals today's settlement price minus the previous settlement price, times the multiplier, times the number of contracts">
+
+- **Ft**: the day's settlement price; **Ft−1**: the previous day's settlement price, or the trade price on the first day.
+- **M**: the multiplier, the value of one point in euros.
+- **N**: the number of contracts. For a short position, the sign is reversed.
+
+</Formula>
+
+The **notional value** of a position is the futures price times the multiplier times the number of contracts. Dividing it by the margin gives the position's [leverage](/terms/leverage/).
+
+## Example of Daily Mark-to-Market
+
+<Callout type="example" title="One futures contract over four days">
+
+An investor buys one futures contract on a fictional stock index, the Alpha 100, at 2,000 points. Each point is worth €10, so the notional value is €20,000. The broker requires an initial margin of €2,000 and a maintenance level of €1,500: if the account falls below €1,500, it must be topped up to €2,000. These are assumptions; costs and interest are ignored.
+
+| Day | Settlement price | Change (points) | Variation margin | Account balance |
+|---|---|---|---|---|
+| 0 | 2,000 (purchase) | | | €2,000 deposited |
+| 1 | 2,040 | +40 | +€400 | €2,400 |
+| 2 | 1,980 | −60 | −€600 | €1,800 |
+| 3 | 1,920 | −60 | −€600 | €1,200: margin call of €800 |
+| 4 | 1,950 | +30 | +€300 | €2,300 after the €800 deposit |
+
+The investor closes the position on day 4. The index is down 2.5% from the purchase price, and the investor has lost €500: €2,800 deposited, €2,300 returned. That is 25% of the initial margin, ten times the index's percentage move. A 10% fall, to 1,800 points, would have wiped out the whole €2,000; a 15% fall, to 1,700, would have cost €3,000, more than the money first deposited.
+
+</Callout>
+
+## Hedging vs. Speculation
+
+**Hedging** means using futures to offset a risk one already bears. A grain producer can sell futures months before harvest to lock in a selling price, and a mill can buy them to fix the cost of its wheat. An investor can sell index futures to reduce exposure to a fall without selling shares. Suppose a fictional fund holds €100,000 of shares that move exactly with the Alpha 100 and sells five contracts at 2,000 points, €100,000 of notional value. If the index falls 10%, the shares lose €10,000 and the futures gain €10,000; if it rises 10%, the gain on the shares is canceled by the loss on the futures. A hedge removes risk and opportunity alike; in practice, imperfect matches, dividends, and costs leave gaps.
+
+**Speculation** means taking a position to profit from an expected price move, with no exposure to protect. Speculators add liquidity but bear the full, leveraged risk of being wrong. A short futures position profits from falling prices, much like [short selling](/terms/short-selling/).
+
+## Physical vs. Cash Settlement
+
+A contract that reaches expiry is settled in one of two ways:
+
+- **Physical delivery**: the seller delivers the underlying and the buyer pays for it. It is used mainly for commodities, especially where there is no transparent spot market or trusted price benchmark to settle against.
+- **Cash settlement**: no asset changes hands; the final difference in value is paid in cash. It is the norm for index futures, since an index cannot be delivered.
+
+Many positions never reach expiry: traders close them earlier or **roll** them, closing the expiring contract and opening one with a later date, which adds trading costs.
+
+## Advantages and Disadvantages of Futures
+
+The features that make futures efficient also make them risky.
+
+<ProsCons pros={['Standardized and exchange-traded, with transparent prices and deep liquidity on major contracts', 'The clearing house removes the risk that the other side fails to pay', 'Only margin is deposited, not the full value of the contract', 'An efficient way to hedge price risk or adjust a portfolio’s exposure quickly']} cons={['High leverage: small price moves cause large gains or losses relative to the margin', 'Losses can exceed the money deposited', 'Daily margin calls can force a sale at the worst moment', 'Contract sizes may be too large for small portfolios, and rolling positions adds costs']} />
+
+## Futures vs. Forwards
+
+A **forward** makes the same promise as a futures contract but is negotiated directly between two parties.
+
+| Feature | Futures | Forward |
+|---|---|---|
+| Where traded | On a regulated exchange | Over the counter |
+| Terms | Standardized | Tailored to the parties |
+| Counterparty risk | Borne by the clearing house | Borne by each party, unless collateral is exchanged |
+| Gains and losses | Settled daily | Usually settled at maturity |
+| Exiting early | Take the opposite position | Requires the counterparty's agreement |
+
+For how futures compare with [options](/terms/option/), swaps, and CFDs, and why leverage makes them risky for private investors, see [What Are Derivatives and Why Are They Risky?](/markets/derivatives-risks/).

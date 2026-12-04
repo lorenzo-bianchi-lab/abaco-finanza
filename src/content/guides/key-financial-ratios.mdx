@@ -1,0 +1,212 @@
+---
+title: "Key Financial Ratios Explained"
+description: "Liquidity, leverage, profitability, efficiency, and market ratios explained with one fictional company, a summary table, and the limits of each measure."
+type: guide
+category: corporate-finance
+subcategory: ratios
+tags: [ratios, financial-statements, liquidity, leverage, profitability, valuation]
+author: Lorenzo Bianchi
+publishedAt: 2026-12-04
+keyTakeaways:
+  - "Financial ratios turn the figures in a company’s financial statements into comparable measures of liquidity, solvency, profitability, efficiency, and market value."
+  - "The current and quick ratios test short-term obligations; debt-to-equity, net debt to EBITDA, and interest coverage test the burden of debt."
+  - "Margins, ROE, ROA, and ROIC measure profitability, while asset turnover and days sales outstanding show how efficiently a company uses its assets and collects its sales."
+  - "Market ratios such as the P/E ratio, dividend yield, and EV/EBITDA relate the share price or enterprise value to the company’s results."
+  - "No ratio is good or bad in isolation: normal levels differ by sector, definitions vary, and accounting choices can move the numbers without changing the business."
+bottomLine: "A handful of ratios can summarize a company’s financial health in minutes: whether it can pay its bills, how heavily it relies on debt, how much it earns on its capital, how quickly it collects its sales, and what the market pays for its results. Their value lies in comparison with the company’s own past, with similar businesses, and with related ratios. Before drawing conclusions, check how each ratio is defined, whether one-off items or accounting choices distort it, and what the cash flow statement says."
+faq:
+  - question: "Which financial ratio is the most important?"
+    answer: "None on its own. Lenders tend to look first at liquidity, leverage, and interest coverage, while shareholders focus on returns and market multiples. A sound reading combines at least one ratio from each family and checks them against the cash flow statement."
+  - question: "Should I use year-end or average balance sheet figures?"
+    answer: "Ratios that combine a figure earned over a year, such as net income, with a balance measured on one day, such as equity, are more accurate with the average of the opening and closing balances. Gamma’s ROE is 15.0% on year-end equity and 15.8% on average equity. Either works if applied consistently."
+  - question: "Why do published ratios differ from my own calculations?"
+    answer: "Because definitions differ. Some sources use the last 12 months rather than the last financial year, average balances, adjusted earnings, or include lease liabilities in debt. Ratios that companies publish themselves are often alternative performance measures, so check the definition and the reconciliation to the financial statements."
+sources:
+  - title: "Beginners’ Guide to Financial Statements"
+    publisher: "U.S. Securities and Exchange Commission"
+    url: "https://www.sec.gov/files/investor/pubs/begfinstmtguide.htm"
+    accessedAt: 2026-12-04
+  - title: "ESMA Guidelines on Alternative Performance Measures (ESMA/2015/1415)"
+    publisher: "European Securities and Markets Authority (ESMA)"
+    url: "https://www.esma.europa.eu/sites/default/files/library/2015/10/2015-esma-1415en.pdf"
+    accessedAt: 2026-12-04
+  - title: "IFRS 16 Leases"
+    publisher: "IFRS Foundation"
+    url: "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/"
+    accessedAt: 2026-12-04
+  - title: "IFRS 18 Presentation and Disclosure in Financial Statements"
+    publisher: "IFRS Foundation"
+    url: "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/"
+    accessedAt: 2026-12-04
+  - title: "Dividend Yield – Glossario Finanziario"
+    publisher: "Borsa Italiana"
+    url: "https://www.borsaitaliana.it/borsa/glossario/dividend-yield.html"
+    accessedAt: 2026-12-04
+    language: it
+relatedTerms: [balance-sheet, income-statement, cash-flow-statement, ebitda, return-on-equity, price-to-earnings-ratio, leverage, dividend, market-capitalization, wacc]
+needsFactCheck: false
+factCheckNotes: []
+draft: false
+featured: false
+---
+
+A company's financial statements contain hundreds of figures, but a few ratios capture most of what an investor, lender, or supplier needs to know. Dividing one figure by another removes the effect of size, so a family business can be compared with a large listed group, and this year with last year.
+
+This guide covers five families of ratios: liquidity, solvency and leverage, profitability, efficiency, and market ratios. Every ratio is calculated for the same fictional company, so you can see how they fit together. A summary table and a section on the limits of ratios close the guide. If the statements themselves are new to you, start with [how to read financial statements](/corporate-finance/how-to-read-financial-statements/).
+
+<KeyTakeaways items={frontmatter.keyTakeaways} />
+
+## The Example Company: Gamma Tools at a Glance
+
+Gamma Tools Ltd. is a fictional toolmaker with 1 million shares, assumed to trade at €18 each. These are its main figures for the year, in € thousands:
+
+| Figure | Amount | Statement |
+|---|---|---|
+| Revenue | 20,000 | Income statement |
+| Cost of sales | 13,000 | Income statement |
+| EBITDA (operating profit before depreciation and amortization) | 3,200 | Income statement |
+| Operating profit (EBIT) | 2,200 | Income statement |
+| Interest expense | 250 | Income statement |
+| Net income (€1.50 per share) | 1,500 | Income statement |
+| Inventories | 2,500 | Balance sheet |
+| Trade receivables (2,700 a year earlier) | 3,000 | Balance sheet |
+| Cash | 1,500 | Balance sheet |
+| Current assets | 7,000 | Balance sheet |
+| Total assets | 17,000 | Balance sheet |
+| Current liabilities | 3,000 | Balance sheet |
+| Bank loans | 4,000 | Balance sheet |
+| Total liabilities | 7,000 | Balance sheet |
+| Equity (9,000 a year earlier) | 10,000 | Balance sheet |
+| Operating cash flow | 2,100 | Cash flow statement |
+| Capital expenditure | 1,200 | Cash flow statement |
+| Dividends paid (€0.50 per share) | 500 | Cash flow statement |
+
+[EBITDA](/terms/ebitda/) stands for earnings before interest, taxes, depreciation, and amortization; EBIT is earnings before interest and taxes. The last three rows come from Gamma's [cash flow statement](/terms/cash-flow-statement/).
+
+## Liquidity Ratios
+
+Liquidity ratios ask whether a company can meet obligations due within about a year from resources that will turn into cash over the same period.
+
+<Formula tex="\text{Current ratio} = \frac{\text{Current assets}}{\text{Current liabilities}}" caption="Current ratio" label="Current ratio equals current assets divided by current liabilities" />
+
+<Formula tex="\text{Quick ratio} = \frac{\text{Current assets} - \text{Inventories}}{\text{Current liabilities}}" caption="Quick ratio" label="Quick ratio equals current assets minus inventories, divided by current liabilities" />
+
+Gamma's current ratio is 7,000 ÷ 3,000 = 2.33, and its quick ratio, also called the acid-test ratio, is 4,500 ÷ 3,000 = 1.50. The quick ratio leaves out inventories because they must be sold before they become cash, and a forced sale may fetch less than their book value. The stricter cash ratio keeps only cash: 1,500 ÷ 3,000 = 0.50.
+
+A ratio below 1 is not automatically alarming. A supermarket chain that collects cash at the till and pays its suppliers weeks later can operate safely with more current liabilities than current assets. A very high ratio, in turn, can point to idle cash or slow-moving stock.
+
+## Solvency and Leverage Ratios
+
+Solvency ratios measure how much a company relies on borrowed money and how comfortably it carries that debt. Borrowing creates financial [leverage](/terms/leverage/): it magnifies returns for shareholders in good years and losses in bad ones.
+
+<Formula tex="\text{Debt-to-equity} = \frac{\text{Debt}}{\text{Equity}}" caption="Debt-to-equity ratio" label="Debt-to-equity equals debt divided by equity">
+
+- **Debt**: either total liabilities or only interest-bearing debt, such as bank loans and bonds. Always state which version you use.
+
+</Formula>
+
+<Formula tex="\text{Net debt to EBITDA} = \frac{\text{Financial debt} - \text{Cash}}{\text{EBITDA}}" caption="Net debt to EBITDA" label="Net debt to EBITDA equals financial debt minus cash, divided by EBITDA" />
+
+<Formula tex="\text{Interest coverage} = \frac{\text{EBIT}}{\text{Interest expense}}" caption="Interest coverage ratio" label="Interest coverage equals EBIT divided by interest expense" />
+
+For Gamma:
+
+- **Debt-to-equity** is 7,000 ÷ 10,000 = 0.70 on total liabilities, or 4,000 ÷ 10,000 = 0.40 on bank loans alone.
+- **Net debt** is 4,000 − 1,500 = 2,500, so **net debt to EBITDA** is 2,500 ÷ 3,200, about 0.8. In rough terms, less than one year of EBITDA would repay net debt, ignoring taxes, interest, and investment.
+- **Interest coverage** is 2,200 ÷ 250 = 8.8 times: operating profit could fall a long way before interest became hard to pay.
+
+Loan agreements often set limits on ratios like these, called **covenants**, so a company close to its limits has less room to absorb a bad year.
+
+## Profitability Ratios
+
+### Margins
+
+Margins express each layer of profit as a share of revenue:
+
+| Margin | Calculation | Gamma |
+|---|---|---|
+| Gross margin | Gross profit ÷ revenue | 7,000 ÷ 20,000 = 35.0% |
+| EBITDA margin | EBITDA ÷ revenue | 3,200 ÷ 20,000 = 16.0% |
+| Operating margin | Operating profit ÷ revenue | 2,200 ÷ 20,000 = 11.0% |
+| Net margin | Net income ÷ revenue | 1,500 ÷ 20,000 = 7.5% |
+
+Out of each euro of sales, Gamma keeps 35 cents after the direct cost of its products and 7.5 cents after all costs, interest, and taxes. A margin that shrinks while sales grow means costs are rising faster than revenue.
+
+### Returns on Capital
+
+Returns relate profit to the capital needed to earn it:
+
+- **Return on equity (ROE)**: net income ÷ equity = 1,500 ÷ 10,000 = 15.0%, or 15.8% on average equity of 9,500. The entry on [return on equity](/terms/return-on-equity/) breaks it down into net margin, asset turnover, and an equity multiplier: 7.5% × 1.18 × 1.7.
+- **Return on assets (ROA)**: net income ÷ total assets = 1,500 ÷ 17,000 = 8.8%. Some analysts use operating profit instead, 12.9% for Gamma, to remove the effect of financing.
+- **Return on invested capital (ROIC)**: operating profit after tax ÷ (equity + net debt). With a 25% tax rate, Gamma's is 1,650 ÷ 12,500 = 13.2%.
+
+ROIC is the most telling of the three about the business itself. It can be compared with the cost of the capital invested, the weighted average cost of capital ([WACC](/terms/wacc/)): a company that earns less than its WACC over time is not covering the return its investors require, even if it reports a profit.
+
+## Efficiency Ratios
+
+Efficiency ratios show how hard a company's assets work and how quickly sales turn into cash.
+
+<Formula tex="\text{Days sales outstanding} = \frac{\text{Trade receivables}}{\text{Revenue}} \times 365" caption="Days sales outstanding (DSO)" label="Days sales outstanding equals trade receivables divided by revenue, times 365" />
+
+- **Asset turnover**: revenue ÷ total assets = 20,000 ÷ 17,000 = 1.18. Each euro of assets generates €1.18 of sales a year.
+- **Days sales outstanding (DSO)**: 3,000 ÷ 20,000 × 365, about 55 days, or about 52 days on average receivables of 2,850. Compared with the payment terms a company offers, DSO shows whether customers pay on time. A DSO that rises year after year with unchanged terms can signal collection problems.
+- **Days inventory outstanding**: inventories ÷ cost of sales × 365 = 2,500 ÷ 13,000 × 365, about 70 days, a little over two months of stock.
+
+In countries with value-added tax (VAT), trade receivables usually include the VAT billed to customers while revenue excludes it, so a DSO calculated from published accounts overstates the real collection period. Compare companies on the same basis.
+
+## Market Ratios
+
+Market ratios use the share price, so they apply to listed companies and change every trading day. At €18 a share, Gamma's market capitalization is €18 million.
+
+- **Price-to-earnings (P/E) ratio**: price ÷ earnings per share = €18 ÷ €1.50 = 12. Investors pay €12 for each euro of annual profit; the inverse, the earnings yield, is 8.3%. The [P/E ratio](/terms/price-to-earnings-ratio/) entry covers its pitfalls.
+- **Dividend yield**: dividend per share ÷ price = €0.50 ÷ €18 = 2.8%. Paying €0.50 a share out of earnings of €1.50 means a **payout ratio** of 33%. A high yield can simply reflect a falling share price, and dividends can be cut.
+- **EV/EBITDA**: enterprise value (EV) is market capitalization plus net debt, 18,000 + 2,500 = 20,500, so EV/EBITDA is about 6.4. Because EV includes debt, the multiple compares companies with different financing more fairly than the P/E ratio does.
+- **Price-to-book (P/B) ratio**: 18,000 ÷ 10,000 = 1.8, the market value of equity relative to its book value.
+- **Free cash flow yield**: free cash flow (operating cash flow minus capital expenditure) ÷ market capitalization = 900 ÷ 18,000 = 5.0%.
+
+How multiples feed into a valuation is covered in [how to value a company](/corporate-finance/company-valuation/).
+
+## Summary Table
+
+| Family | Ratio | Formula | Gamma |
+|---|---|---|---|
+| Liquidity | Current ratio | Current assets ÷ current liabilities | 2.33 |
+| Liquidity | Quick ratio | (Current assets − inventories) ÷ current liabilities | 1.50 |
+| Leverage | Debt-to-equity | Total liabilities ÷ equity | 0.70 |
+| Leverage | Net debt to EBITDA | (Financial debt − cash) ÷ EBITDA | 0.8 |
+| Leverage | Interest coverage | EBIT ÷ interest expense | 8.8× |
+| Profitability | Operating margin | EBIT ÷ revenue | 11.0% |
+| Profitability | Net margin | Net income ÷ revenue | 7.5% |
+| Profitability | ROE | Net income ÷ equity | 15.0% |
+| Profitability | ROA | Net income ÷ total assets | 8.8% |
+| Profitability | ROIC | EBIT after tax ÷ (equity + net debt) | 13.2% |
+| Efficiency | Asset turnover | Revenue ÷ total assets | 1.18 |
+| Efficiency | Days sales outstanding | Receivables ÷ revenue × 365 | 55 days |
+| Market | P/E | Price ÷ EPS | 12 |
+| Market | Dividend yield | Dividend per share ÷ price | 2.8% |
+| Market | EV/EBITDA | (Market cap + net debt) ÷ EBITDA | 6.4 |
+
+Read together, the ratios describe a liquid, lightly indebted manufacturer with a double-digit operating margin, valued at 12 times its earnings. Whether those figures are good depends on its sector and its own history.
+
+## The Limits of Financial Ratios
+
+### Sector Differences
+
+Normal values depend on the business model, and the SEC's beginners' guide to financial statements stresses that desirable ratios vary by industry. A software company may carry almost no inventory; a retailer works on thin margins offset by fast turnover. Delta Foods, a fictional supermarket chain with a net margin of 2%, asset turnover of 2.5, and an equity multiplier of 3, earns an ROE of 2% × 2.5 × 3 = 15%: the same as Gamma, reached in an entirely different way. Banks and insurers need ratios of their own.
+
+### Accounting Choices and Definitions
+
+- **Leases.** Under IFRS 16, applied since 2019, lessees recognize an asset and a liability for most leases longer than 12 months. Rent is replaced by depreciation and interest, which raises EBITDA and, when lease liabilities are counted as debt, net debt. Leverage ratios can therefore differ between a company that leases its premises and one that owns them.
+- **Non-standard measures.** IFRS define neither EBITDA nor net debt. In the EU, ESMA's guidelines on alternative performance measures (APMs) cite both as examples and require listed issuers to define such measures and reconcile them to the financial statements. Read those definitions before comparing companies.
+- **Operating profit.** Until IFRS 18 applies, for annual periods beginning on or after January 1, 2027, IFRS do not define operating profit, so operating margins and interest coverage may rest on different subtotals. IFRS 18 makes operating profit a required, defined subtotal.
+- **Historical cost.** Book values reflect past costs, and internally built brands are missing, which can flatter ROE and ROA for companies with old assets or strong brands.
+- **Snapshots and one-offs.** Balance sheet figures describe a single day, which may not represent a seasonal business. A one-off gain, such as the sale of a building, lifts margins and returns for one year only.
+
+### Using Ratios Well
+
+A few habits avoid most mistakes:
+
+- Compare the same ratio over at least three years and with similar companies.
+- Use the same definitions for every company in the comparison.
+- Read ratios together: a rising ROE driven by a rising debt-to-equity ratio tells a different story from one driven by wider margins.
+- Check profit-based ratios against cash: Gamma's operating cash flow of 2,100 exceeds its net income of 1,500, a sign that its profit is turning into cash.
