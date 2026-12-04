@@ -224,3 +224,14 @@ moved yet, and the live site is still the GitHub Pages one.
   build, and the default build (unchanged).
 - What only the owner can do: buy the domain, connect the repository to Cloudflare, set up
   email routing or a mailbox. Step-by-step guide: `docs/DEPLOY.md`.
+
+## 10. New Name: Abacists (December 4, 2026, version 0.7.0)
+
+The owner wanted a one-word English name with an objective meaning, like "Abaco", and an
+available .com at the standard price. About 250 candidates were checked on the official
+registries (Verisign RDAP for .com and .net, PIR for .org): every common English word,
+and every word tied to counting tools (abacus, tally, reckoner, jetton, soroban, calculus
+and others), is already registered. **Abacists** fits all the criteria: an abacist is a
+person skilled at calculating with an abacus, and `abacists.com` was free. The abacus mark
+stays; the wordmark, byline, pages, social image and documentation were updated. Sections
+1–9 of this report keep the old name, as written at the time.

@@ -30,7 +30,7 @@
     "katex": "^0.19.1",
     "tailwindcss": "^4.3.5"
   },
-  "description": "Abaco — portale di educazione finanziaria con dizionario e guide (progetto universitario)",
+  "description": "Abacists — portale di educazione finanziaria con dizionario e guide (progetto universitario)",
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "pagefind": "^1.6.0",

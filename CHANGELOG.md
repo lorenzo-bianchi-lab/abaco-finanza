@@ -4,6 +4,16 @@ All notable changes to the project. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] — 2026-12-04 · Renamed to Abacists
+
+### Changed
+- The site is renamed **Abacists** (owner decision: abaco.com was not available; the
+  domain will be `abacists.com`). An abacist is someone skilled at calculating with an
+  abacus, so the abacus mark in the logo stays; the wordmark, the byline ("Abacists
+  Editorial"), every page, the social image and the documentation use the new name. The
+  GitHub repository keeps its name. Historical reports and changelog entries keep the old
+  name.
+
 ## [0.6.0] — 2026-12-04 · Ready for Cloudflare Pages and a custom domain
 
 ### Added

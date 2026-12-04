@@ -19,14 +19,14 @@ const crumbs = [
 
 <BaseLayout
   title="Financial Dictionary: Terms A to Z"
-  description="Abaco's financial dictionary: investing, economics and personal finance terms explained clearly, with examples, formulas and FAQs."
+  description="Abacists’ financial dictionary: investing, economics and personal finance terms explained clearly, with examples, formulas and FAQs."
   path="/dictionary/"
   jsonLd={[
     breadcrumbLd(crumbs, Astro.site),
     {
       '@context': 'https://schema.org',
       '@type': 'DefinedTermSet',
-      name: 'Abaco Financial Dictionary',
+      name: 'Abacists Financial Dictionary',
       url: new URL(url('/dictionary/'), Astro.site).toString(),
       inLanguage: 'en-US',
     },

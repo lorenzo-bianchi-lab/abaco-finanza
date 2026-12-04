@@ -33,9 +33,9 @@ const favicon = `
 </svg>`.trim();
 
 const logo = `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="Abaco">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="Abacists">
   <g transform="translate(0 4) scale(1.25)">${mark(32).replace(/<\/?svg[^>]*>/g, '')}</g>
-  <text x="52" y="35" font-family="Cabin, 'Source Sans Pro', Arial, sans-serif" font-size="34" font-weight="600" fill="${C.ink}">abaco</text>
+  <text x="52" y="35" font-family="Cabin, 'Source Sans Pro', Arial, sans-serif" font-size="34" font-weight="600" fill="${C.ink}">abacists</text>
 </svg>`.trim();
 
 const og = `
@@ -44,7 +44,7 @@ const og = `
   <circle cx="1080" cy="-40" r="380" fill="#dce8f7"/>
   <g fill="#c5dcff" opacity="0.9">${Array.from({ length: 10 }, (_, i) => `<rect x="${700 + i * 48}" y="${630 - (90 + ((i * 53) % 170))}" width="30" height="${90 + ((i * 53) % 170)}" rx="5"/>`).join('')}</g>
   <g transform="translate(96 110) scale(3.2)">${mark(32).replace(/<\/?svg[^>]*>/g, '')}</g>
-  <text x="230" y="186" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="700" fill="${C.ink}">abaco</text>
+  <text x="230" y="186" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="700" fill="${C.ink}">abacists</text>
   <text x="96" y="330" font-family="Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="${C.ink}">Finance, explained</text>
   <text x="96" y="400" font-family="Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="${C.brand}">one concept at a time</text>
   <text x="96" y="500" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#4d4d4d">Financial dictionary and practical guides</text>

@@ -18,7 +18,7 @@ const pages = [
   { label: 'Editorial Guidelines', href: '/editorial-guidelines/' },
   { label: `Author: ${SITE.author.name}`, href: authorPath(SITE.author.slug) },
   { label: 'Contact', href: '/contact/' },
-  { label: 'Follow Abaco', href: '/follow/' },
+  { label: 'Follow Abacists', href: '/follow/' },
 ];
 const legal = [
   { label: 'Financial Disclaimer', href: '/disclaimer/' },
@@ -29,7 +29,7 @@ const legal = [
 ];
 ---
 
-<PageLayout title="Site Map" description="Every page on Abaco: topics, guides, dictionary terms, calculators and information pages." path="/sitemap/">
+<PageLayout title="Site Map" description="Every page on Abacists: topics, guides, dictionary terms, calculators and information pages." path="/sitemap/">
   <h2>Main Pages</h2>
   <ul>{pages.map((p) => <li><a href={url(p.href)}>{p.label}</a></li>)}</ul>
 

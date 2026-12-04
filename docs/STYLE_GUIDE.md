@@ -1,4 +1,4 @@
-# Abaco Editorial Style Guide
+# Abacists Editorial Style Guide
 
 This guide defines voice, structure and editorial rules. The 10 pilot articles of
 Phase 0 are its reference implementation.
@@ -71,7 +71,7 @@ Prefer explaining the **mechanism** (which lasts) over the single value (which a
   another language, add `language: it` (shown as "(In Italian.)").
 - Each source has: `title` (real title of the page/document), `publisher`, `url`
   (verified), `accessedAt` (date consulted).
-- Sources are consulted to **verify**, not to rewrite: Abaco's text never follows the
+- Sources are consulted to **verify**, not to rewrite: Abacists’ text never follows the
   order, examples or wording of a source.
 - Never cite studies, figures or quotes that could not be verified.
 

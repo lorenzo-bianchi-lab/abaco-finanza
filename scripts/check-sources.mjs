@@ -34,7 +34,7 @@ for (const f of files) {
   for (const s of f.data.sources ?? []) {
     let status = 'ERR';
     try {
-      const res = await fetch(s.url, { method: 'GET', redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (link-check; Abaco)' }, signal: AbortSignal.timeout(20000) });
+      const res = await fetch(s.url, { method: 'GET', redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (link-check; Abacists)' }, signal: AbortSignal.timeout(20000) });
       status = String(res.status);
     } catch (e) {
       status = `ERR ${e.cause?.code ?? e.name}`;

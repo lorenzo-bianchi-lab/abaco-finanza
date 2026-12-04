@@ -50,7 +50,7 @@ redirect the other to it (Rules → Redirect Rules), so that each page has one a
 
 ### 4. Keep the privacy promises (owner)
 
-The privacy and cookie policies state that Abaco sets no cookies and adds no scripts.
+The privacy and cookie policies state that Abacists sets no cookies and adds no scripts.
 Leave these Cloudflare features **off** for the domain:
 
 - Web Analytics (Pages project and zone) and Zaraz: they add scripts;

@@ -13,7 +13,7 @@ const bundle = url('/pagefind/');
 
 <BaseLayout
   title="Search"
-  description="Search Abaco's financial dictionary and guides."
+  description="Search Abacists’ financial dictionary and guides."
   path="/search/"
   noindex
   jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
@@ -21,7 +21,7 @@ const bundle = url('/pagefind/');
   <link slot="head" rel="stylesheet" href={`${bundle}pagefind-ui.css`} />
   <div class="container-wide search-shell">
     <Breadcrumb crumbs={crumbs} />
-    <h1>Search Abaco</h1>
+    <h1>Search Abacists</h1>
     <p class="lead">Search the dictionary and the guides. Search runs entirely in your browser: no query is sent to an external server.</p>
     <div id="search" class="search-ui" data-bundle={bundle}></div>
     <noscript>

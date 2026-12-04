@@ -33,7 +33,7 @@ const isActive = (p: string) => current.startsWith(url(p));
         <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
 
-      <a href={url('/')} class="header-logo" aria-label="Abaco home">
+      <a href={url('/')} class="header-logo" aria-label="Abacists home">
         <Logo />
       </a>
 
@@ -124,8 +124,8 @@ const isActive = (p: string) => current.startsWith(url(p));
   <div id="mobile-menu" class="mobile" hidden>
     <div class="container-wide mobile-inner">
       <form role="search" action={url('/search/')} method="get" class="mobile-search">
-        <label for="mobile-q" class="sr-only">Search Abaco</label>
-        <input id="mobile-q" name="q" type="search" placeholder="Search Abaco" autocomplete="off" />
+        <label for="mobile-q" class="sr-only">Search Abacists</label>
+        <input id="mobile-q" name="q" type="search" placeholder="Search Abacists" autocomplete="off" />
         <button type="submit" class="cta">Search</button>
       </form>
       <nav aria-label="Mobile menu">
@@ -142,9 +142,9 @@ const isActive = (p: string) => current.startsWith(url(p));
           <li><a href={url('/dictionary/')}>Financial Dictionary</a></li>
           <li><a href={url('/guides/')}>All Guides</a></li>
           <li><a href={url('/tools/')}>Financial Calculators</a></li>
-          <li><a href={url('/about/')}>About Abaco</a></li>
+          <li><a href={url('/about/')}>About Abacists</a></li>
           <li><a href={url('/editorial-guidelines/')}>Editorial Guidelines</a></li>
-          <li><a href={url('/follow/')}>Follow Abaco</a></li>
+          <li><a href={url('/follow/')}>Follow Abacists</a></li>
         </ul>
       </nav>
     </div>

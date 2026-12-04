@@ -38,13 +38,13 @@ const page = (to) => `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abaco has moved</title>
+<title>Abaco is now Abacists</title>
 <link rel="canonical" href="${esc(to)}">
 <meta http-equiv="refresh" content="0; url=${esc(to)}">
 <script>location.replace(${JSON.stringify(to)} + location.hash);</script>
 </head>
 <body style="font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5">
-<p>Abaco has moved to a new address: <a href="${esc(to)}">${esc(to)}</a>.</p>
+<p>Abaco is now Abacists, at a new address: <a href="${esc(to)}">${esc(to)}</a>.</p>
 </body>
 </html>
 `;
@@ -53,7 +53,7 @@ const notFound = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abaco has moved</title>
+<title>Abaco is now Abacists</title>
 <script>
   var base = ${JSON.stringify(BASE_PATH)};
   var path = location.pathname;
@@ -62,7 +62,7 @@ const notFound = `<!doctype html>
 </script>
 </head>
 <body style="font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5">
-<p>Abaco has moved to a new address: <a href="${esc(target)}/">${esc(target)}/</a>.</p>
+<p>Abaco is now Abacists, at a new address: <a href="${esc(target)}/">${esc(target)}/</a>.</p>
 </body>
 </html>
 `;

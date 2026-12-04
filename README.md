@@ -1,6 +1,6 @@
-# Abaco — Financial Education
+# Abacists — Financial Education
 
-**Abaco** is an English-language financial education site with a European perspective: a
+**Abacists** is an English-language financial education site with a European perspective: a
 financial dictionary and practical guides on investing, personal finance, the economy,
 markets, banking, crypto, taxes and corporate finance. It is a university project by
 **Lorenzo Bianchi** (Bocconi degree, ESCP master's program).
@@ -107,5 +107,5 @@ redirecting the old address and adding a contact email are described in
 - **Code:** MIT License, see [`LICENSE`](LICENSE).
 - **Texts:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
   (CC BY-NC-SA 4.0), see [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md).
-- **Not covered:** the Abaco name and logo, the photographs (Unsplash License, credited in
+- **Not covered:** the Abacists name and logo, the photographs (Unsplash License, credited in
   [`docs/CREDITS.md`](docs/CREDITS.md)) and the fonts (SIL Open Font License).

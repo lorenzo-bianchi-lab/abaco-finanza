@@ -3,10 +3,10 @@
  * (name, author, URLs, repository) is edited ONLY here.
  */
 export const SITE = {
-  name: 'Abaco',
+  name: 'Abacists',
   tagline: 'Finance, explained one concept at a time',
   description:
-    'Abaco is an independent financial education site: a dictionary of financial terms and practical guides on investing, saving, the economy and taxes, explained clearly.',
+    'Abacists is an independent financial education site: a dictionary of financial terms and practical guides on investing, saving, the economy and taxes, explained clearly.',
   locale: 'en-US',
   lang: 'en',
   ogLocale: 'en_US',
@@ -15,7 +15,7 @@ export const SITE = {
     slug: 'lorenzo-bianchi',
   },
   /** Standard byline: never invent authors or reviewers. */
-  byline: 'By Lorenzo Bianchi · Abaco Editorial',
+  byline: 'By Lorenzo Bianchi · Abacists Editorial',
   repoUrl: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza',
   issuesUrl: 'https://github.com/lorenzo-bianchi-lab/abaco-finanza/issues',
   /**
