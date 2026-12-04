@@ -14,9 +14,10 @@ must be added here **before** publication.
 
 ## Photographs
 
-Downloaded on December 2, 2026 from Unsplash with the owner's approval (10 photos for the
-Phase 0 pilot articles, 36 for the first Phase 1 articles and 15 for the last ones, approved
-on December 3, 2026), at 1,600 px width, into
+Downloaded from Unsplash with the owner's approval: 10 photos for the Phase 0 pilot articles
+and 36 for the first Phase 1 articles on December 2, 2026; 15 for the last Phase 1 articles on
+December 3; 39 for the Phase 2 articles on December 4. One photo per article (100 in all), at
+1,600 px width, into
 `src/assets/photos/`. All are free to use under the
 [Unsplash License](https://unsplash.com/license) (commercial and non-commercial use,
 no permission needed; attribution not required but given). Each photo is credited in the
@@ -86,6 +87,45 @@ article caption ("Abaco / Photo: Author on Unsplash") and registered in
 | `irpef.jpg` | IRPEF (Italian Personal Income Tax) | Jametlene Reskp | https://unsplash.com/photos/uoAs88xAnT8 |
 | `investment-taxation-italy.jpg` | How Investments Are Taxed in Italy | Rich Martello | https://unsplash.com/photos/NyxHoiDqzd0 |
 | `italy-730-tax-return.jpg` | Filing Taxes in Italy: The 730 Return Explained | Mohamed Marey | https://unsplash.com/photos/zwX_YHrJrpU |
+| `duration.jpg` | Duration | William Warby | https://unsplash.com/photos/VwqMTcsb0Tg |
+| `italian-government-bonds.jpg` | How Italian Government Bonds Work | Raúl Mermans García | https://unsplash.com/photos/Ff-jPw6V05k |
+| `deflation.jpg` | Deflation | Danilo Batista | https://unsplash.com/photos/Dm-9RgjRaiw |
+| `stagflation.jpg` | Stagflation | X F | https://unsplash.com/photos/KfNatxatQ6c |
+| `quantitative-easing.jpg` | Quantitative Easing (QE) | Bank Phrom | https://unsplash.com/photos/Tzm3Oyu_6sk |
+| `ecb-key-interest-rates.jpg` | ECB Key Interest Rates | Maryna Yazbeck | https://unsplash.com/photos/pyzjoMvyCmw |
+| `btp-bund-spread.jpg` | The BTP-Bund Spread Explained | Sergei Gussev | https://unsplash.com/photos/mmE5JNYpA88 |
+| `business-cycle.jpg` | The Phases of the Business Cycle | Hannah Morgan | https://unsplash.com/photos/dnkM5wPjVdg |
+| `italy-public-debt.jpg` | Italy's Public Debt Explained | Pankaj Shah | https://unsplash.com/photos/zvf56h-4GJE |
+| `dollar-cost-averaging.jpg` | Dollar-Cost Averaging | Kamil | https://unsplash.com/photos/894I850Hyl0 |
+| `rule-of-72.jpg` | Rule of 72 | Markus Spiske | https://unsplash.com/photos/vrbZVyX2k4I |
+| `amortization-schedule.jpg` | Amortization Schedule | wd toro | https://unsplash.com/photos/RbeuzdAmCOQ |
+| `manage-and-reduce-debt.jpg` | How to Manage and Reduce Debt | Camilo Rueda López | https://unsplash.com/photos/3CLPBgNuX40 |
+| `build-a-diversified-portfolio.jpg` | How to Build a Diversified Portfolio | Chris Barbalis | https://unsplash.com/photos/eqkOHtyWmnM |
+| `mutual-funds-vs-etfs.jpg` | Mutual Funds vs. ETFs: Costs and Differences | Robert Anasch | https://unsplash.com/photos/ZFYg5jTvB4A |
+| `tfr-employer-or-pension-fund.jpg` | TFR: Keep It With Your Employer or Move It to a Pension Fund? | Raj Rana | https://unsplash.com/photos/zCQsBI7ZltQ |
+| `limit-order.jpg` | Limit Order | Compagnons | https://unsplash.com/photos/R401qwThw7w |
+| `short-selling.jpg` | Short Selling | KAi'S PHOTOGRAPHY | https://unsplash.com/photos/2VUTh-MXfDc |
+| `types-of-stock-orders.jpg` | Types of Stock Orders | Anne Nygård | https://unsplash.com/photos/tcJ6sJTtTWI |
+| `fundamental-vs-technical-analysis.jpg` | Fundamental vs. Technical Analysis | Denise Jans | https://unsplash.com/photos/IJy2ZUex0-Y |
+| `option.jpg` | Option | Konstantin Evdokimov | https://unsplash.com/photos/LvDY2D-FmAA |
+| `futures.jpg` | Futures Contract | Melissa Askew | https://unsplash.com/photos/y4xZxzN754M |
+| `derivatives-risks.jpg` | What Are Derivatives and Why Are They Risky? | Fachrizal Maulana | https://unsplash.com/photos/bx-OFckJ_1I |
+| `bank-transfer.jpg` | Bank Transfer | Matt Ridley | https://unsplash.com/photos/mMgHe5h0_U4 |
+| `digital-euro.jpg` | Digital Euro | Victor G | https://unsplash.com/photos/EWTQlNEckEc |
+| `sepa-instant-transfers.jpg` | SEPA and Instant Bank Transfers | Spenser Sembrat | https://unsplash.com/photos/9H6ZPRr7j6Q |
+| `banking-complaints-italy.jpg` | How Out-of-Court Banking Complaints Work in Italy | Wesley Tingey | https://unsplash.com/photos/TdNLjGXVH3s |
+| `how-stablecoins-work.jpg` | How Stablecoins Work | Janosch Jost | https://unsplash.com/photos/iupXZ62DQBY |
+| `mica-what-changes.jpg` | MiCA: What Changes for Crypto Users in the EU | Frederic Köberl | https://unsplash.com/photos/x_0hW-KaCgI |
+| `stamp-duty.jpg` | Stamp Duty on Financial Assets | Markus Spiske | https://unsplash.com/photos/7PMGUqYQpYc |
+| `administered-vs-declarative-regime.jpg` | Administered vs. Declarative Tax Regimes in Italy | Zulfugar Karimov | https://unsplash.com/photos/SiJt15u6Yw4 |
+| `deductions-vs-credits.jpg` | Tax Deductions vs. Tax Credits | Mediamodifier | https://unsplash.com/photos/I3HPUolh5hA |
+| `cash-flow-statement.jpg` | Cash Flow Statement | Leo Rivas | https://unsplash.com/photos/OR_3rbIv5yI |
+| `key-financial-ratios.jpg` | Key Financial Ratios Explained | William Warby | https://unsplash.com/photos/WahfNoqbYnM |
+| `net-present-value.jpg` | Net Present Value (NPV) | Gustavo Alejandro Espinosa Reyes | https://unsplash.com/photos/nYatWhh5Q9o |
+| `company-valuation.jpg` | How to Value a Company: Multiples and Cash Flows | Christer Lässman | https://unsplash.com/photos/N8_t1G1i2Uk |
+| `btp.jpg` | BTP (Italian Treasury Bond) | Tudor Adrian | https://unsplash.com/photos/NlhdjdLOtXM |
+| `credit-rating.jpg` | Credit Rating | Susan Holt Simpson | https://unsplash.com/photos/Rd01U0tPmQI |
+| `wacc.jpg` | Weighted Average Cost of Capital (WACC) | Alan Aprilio | https://unsplash.com/photos/EwVWnl4Z4Wo |
 
 No photographs or illustrations from the reference site (or any other editorial site)
 are used. Articles without a registered photo fall back to the generated illustration.
