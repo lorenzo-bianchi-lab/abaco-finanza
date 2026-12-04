@@ -4,6 +4,41 @@ All notable changes to the project. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] — 2026-12-04 · Phase 2: the full editorial plan
+
+### Added
+- 39 new articles (20 terms, 19 guides) that complete the 100-item editorial plan:
+  BTP, duration, credit rating, dollar-cost averaging, amortization schedule, rule of 72,
+  deflation, stagflation, quantitative easing, ECB key interest rates, limit order, short
+  selling, option, futures, bank transfer, digital euro, stamp duty, cash flow statement,
+  net present value, WACC; guides on diversified portfolios, Italian government bonds,
+  mutual funds vs. ETFs, TFR vs. pension fund, managing debt, the BTP-Bund spread, the
+  business cycle, Italy's public debt, stock order types, derivatives risks, fundamental
+  vs. technical analysis, SEPA and instant transfers, banking complaints in Italy,
+  stablecoins, MiCA for users, deductions vs. credits, administered vs. declarative tax
+  regimes, key financial ratios and company valuation. 100 articles in total; 182 new
+  source citations (164 distinct primary-source URLs) and 929 new example checks.
+- 39 lead photos (Unsplash License), approved by the owner before download; all 100
+  articles have a photo.
+- "Follow Abaco" page (`/follow/`) and a follow box that points readers to the RSS feed.
+- Author-review tracking: optional `reviewedAt` field, shown under the byline ("Reviewed by
+  the author" or "Author review pending"); `docs/REVIEW_CHECKLIST.md` and
+  `npm run review-status` (generates `docs/REVIEW_STATUS.md`).
+
+### Changed
+- The newsletter preview and `/newsletter/` page are removed (owner decision): the site has
+  no form at all, and the header, footer, site map and privacy policy point to the RSS feed.
+- Editorial guidelines: the review step describes the process as it is, with the pending
+  label until the author's review.
+- Fact-checks closed on Supplementary Pension, Tax Deduction, TFR and the pension funds
+  guide (€5,300 deduction cap for the whole of tax year 2026; the 2027 consolidated code
+  carries the rules over; INPS Treasury Fund thresholds for 2026–2032). APR and the 730
+  guide keep one dated note each, waiting for documents not yet published.
+- Capital Gains Tax: the weighted-average-cost rule applies to the administered regime;
+  the declarative regime treats the latest purchases as sold first.
+- `check-sources` treats HTTP 429 (rate limit) like 401/403: a warning to verify manually.
+- Dictionary: no "0 coming soon" counter once every planned term is published.
+
 ## [0.4.0] — 2026-12-03 · Phase 1 close: launch readiness
 
 ### Added

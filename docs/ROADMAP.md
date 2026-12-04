@@ -28,19 +28,29 @@ with a report in `docs/reports/FASE-N.md`.
 - Still open, carried into Phase 2: the author's review of every article, the open
   fact-checks and an optional professional review of the legal pages.
 
-## Phase 2 — Expansion
+## Phase 2 — The Full Editorial Plan ✅ (December 2026)
 
-- **Medium-priority** items; first comparison guides ("X vs. Y").
+- ✅ All **medium- and low-priority** items written: the editorial plan is complete, with
+  100 articles (65 terms, 35 guides), including the first comparison guides ("X vs. Y").
+- ✅ Lead photos for all 100 articles.
+- ✅ Newsletter decision: no newsletter; readers follow new articles through RSS
+  (`/follow/`), so the site has no form that collects data.
+- ✅ Author-review tracking on every article (`reviewedAt`), with a checklist and a
+  generated status page (`docs/REVIEW_STATUS.md`).
+- ✅ Four of the six open fact-checks closed; two wait for documents not yet published.
+- Still open: the author's review of every article (the one step before presenting the
+  site as final) and an optional professional review of the legal pages.
+
+## Phase 3 — Maintenance and Consolidation
+
+- Periodic update process for dated figures: ECB rates and €STR after each monetary policy
+  meeting (next: December 16–17, 2026); inflation and Euribor monthly; usury thresholds
+  quarterly; the tax and pension articles for the 2027 consolidated codes (Legislative
+  Decrees 117/2026, 123/2025 and 141/2026); the digital euro as negotiations progress.
 - More calculators with no data collection (loan comparison, bond yield, retirement).
 - Topic filters on category pages.
-- Periodic update process for dated figures (quarterly review of pages with rates and
-  tax figures; next ECB rate refresh after each monetary policy meeting).
-
-## Phase 3 — Consolidation
-
-- **Low-priority** items and updates.
-- Dedicated domain (makes the root `robots.txt` effective) and a decision on the
-  newsletter, with an updated privacy policy before launch.
+- New topics beyond the original plan, suggested by readers through GitHub issues.
+- Dedicated domain (makes the root `robots.txt` effective).
 - Accessibility testing with users of assistive technologies.
 
 ## Out of scope (by choice)
