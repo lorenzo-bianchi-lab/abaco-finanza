@@ -15,6 +15,7 @@
     "check:sources": "node scripts/check-sources.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "content-plan": "node scripts/gen-content-plan.mjs",
+    "review-status": "node scripts/review-status.mjs",
     "brand": "node scripts/gen-brand-assets.mjs"
   },
   "dependencies": {

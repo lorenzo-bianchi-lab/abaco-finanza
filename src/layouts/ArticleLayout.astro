@@ -22,7 +22,7 @@ import Sources from '@/components/article/Sources.astro';
 import RelatedTerms from '@/components/article/RelatedTerms.astro';
 import Disclaimer from '@/components/article/Disclaimer.astro';
 import ArticleCard from '@/components/cards/ArticleCard.astro';
-import NewsletterBox from '@/components/ui/NewsletterBox.astro';
+import FollowBox from '@/components/ui/FollowBox.astro';
 import { getCategory } from '@/data/categories';
 import { TOOLS, toolPath } from '@/data/tools';
 import { entryPath, entryReadingTime, getRelatedContent, getTerms, resolveRelatedTerms, type AnyEntry } from '@/lib/content';
@@ -116,6 +116,7 @@ const jsonLd = [
           summary={data.description}
           publishedAt={data.publishedAt}
           updatedAt={data.updatedAt}
+          reviewedAt={data.reviewedAt}
           readingTime={entryReadingTime(entry)}
           aka={aka}
         />
@@ -205,8 +206,8 @@ const jsonLd = [
       )
     }
 
-    <div class="article-newsletter" data-pagefind-ignore>
-      <NewsletterBox />
+    <div class="article-follow" data-pagefind-ignore>
+      <FollowBox />
     </div>
   </div>
 </BaseLayout>
@@ -343,7 +344,7 @@ const jsonLd = [
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  .article-newsletter {
+  .article-follow {
     margin-top: 4rem;
   }
 </style>

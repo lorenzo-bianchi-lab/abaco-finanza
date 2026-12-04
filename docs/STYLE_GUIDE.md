@@ -147,6 +147,7 @@ tags: [stocks, valuation]
 author: Lorenzo Bianchi
 publishedAt: 2026-11-28
 updatedAt: 2026-11-28                    # optional
+reviewedAt: 2026-12-10                   # set only after the author's review (docs/REVIEW_CHECKLIST.md)
 aka: ["P/E ratio", "PE ratio"]           # terms only: acronyms and synonyms
 keyTakeaways: ["...", "...", "..."]      # 3-5
 bottomLine: "..."                        # "The Bottom Line" paragraph
@@ -174,4 +175,5 @@ featured: false                          # shown in the home page lead slots
 - [ ] Data dated; primary sources with verified URLs.
 - [ ] No product or security recommendations; benefits and risks balanced.
 - [ ] `needsFactCheck` set correctly.
+- [ ] `reviewedAt` added only after the author's review (see `docs/REVIEW_CHECKLIST.md`).
 - [ ] `npm run check`, `npm run build` and `npm run check:links` pass.

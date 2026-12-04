@@ -36,6 +36,8 @@ const base = z.object({
   author: z.string().default(SITE.author.name),
   publishedAt: z.coerce.date(),
   updatedAt: z.coerce.date().optional(),
+  /** Date the author reviewed and approved the article (shown under the byline). */
+  reviewedAt: z.coerce.date().optional(),
   keyTakeaways: z.array(z.string().min(10)).min(3).max(5),
   /** "The Bottom Line" closing paragraph (plain text). */
   bottomLine: z.string().min(80),

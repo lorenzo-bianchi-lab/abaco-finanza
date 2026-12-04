@@ -8,10 +8,12 @@ interface Props {
   summary: string;
   publishedAt: Date;
   updatedAt?: Date;
+  /** Date of the author's review; absent while the review is pending. */
+  reviewedAt?: Date;
   readingTime: number;
   aka?: readonly string[];
 }
-const { title, summary, publishedAt, updatedAt, readingTime, aka = [] } = Astro.props;
+const { title, summary, publishedAt, updatedAt, reviewedAt, readingTime, aka = [] } = Astro.props;
 const showUpdated = updatedAt && isoDate(updatedAt) !== isoDate(publishedAt);
 const date = showUpdated ? updatedAt! : publishedAt;
 ---
@@ -26,6 +28,18 @@ const date = showUpdated ? updatedAt! : publishedAt;
     </p>
     <p class="meta-line meta-date">
       {showUpdated ? 'Updated' : 'Published'} <time datetime={isoDate(date)}>{formatDate(date)}</time>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      {
+        reviewedAt ? (
+          <a class="meta-review" href={url('/editorial-guidelines/#author-review')}>
+            Reviewed by the author <time datetime={isoDate(reviewedAt)}>{formatDate(reviewedAt)}</time>
+          </a>
+        ) : (
+          <a class="meta-review meta-review--pending" href={url('/editorial-guidelines/#author-review')}>
+            Author review pending
+          </a>
+        )
+      }
     </p>
     <p class="meta-line">
       <a class="meta-name" href={url('/editorial-guidelines/')}>Abaco Editorial</a>
@@ -82,5 +96,14 @@ const date = showUpdated ? updatedAt! : publishedAt;
   }
   .meta-read {
     color: var(--color-ink-faint);
+  }
+  .meta-review {
+    color: var(--color-ink-faint);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-ink-faint) 45%, transparent);
+    text-underline-offset: 3px;
+  }
+  .meta-review:hover {
+    color: var(--color-brand-700);
   }
 </style>

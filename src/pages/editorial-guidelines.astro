@@ -10,7 +10,7 @@ import { url } from '@/lib/url';
   path="/editorial-guidelines/"
   eyebrow="Transparency"
   lead="The rules we follow to write, verify and update every article. They apply to every page on the site."
-  updatedAt={new Date('2026-11-28')}
+  updatedAt={new Date('2026-12-04')}
 >
   <h2>1. Our Editorial Process</h2>
   <ol>
@@ -18,14 +18,15 @@ import { url } from '@/lib/url';
     <li><strong>Research.</strong> Facts, rules and data are checked against primary sources (see section 3).</li>
     <li><strong>Writing.</strong> Every article follows a consistent structure: definition, key takeaways, how it works, examples, pros and cons, FAQs, the bottom line and sources.</li>
     <li><strong>Checking the math.</strong> Worked examples are recalculated with a script before publication, and their assumptions (constant rates, no fees or taxes) are always stated.</li>
-    <li><strong>Review and publication.</strong> The author reviews and approves every article. Each page shows its publication date and, when changed, its update date.</li>
+    <li id="author-review"><strong>Author review.</strong> The author reads and approves each article and is responsible for it. Under the byline, each page shows the date of that review or, until it has taken place, the words “Author review pending.” Each page also shows its publication date and, when changed, its update date.</li>
   </ol>
 
   <h2>2. How We Use Artificial Intelligence</h2>
   <p>
     We use generative AI tools to help with research, drafting and editing, and to build the site. We treat them as
-    assistants, not authors: every article is reviewed by the author, who is responsible for it, and must meet the same
-    rules on sources, data and verification as a text written entirely by hand. We never publish data, quotes or
+    assistants, not authors: the author is responsible for every article, and each one must meet the same rules on
+    sources, data and verification as a text written entirely by hand. Every article also goes through the author’s own
+    review; a page that has not completed it yet says so under the byline. We never publish data, quotes or
     references that have not been verified against a primary source.
   </p>
 
