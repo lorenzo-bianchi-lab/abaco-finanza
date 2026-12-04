@@ -63,7 +63,7 @@ tool output.
 ### Privacy and technology
 - No trackers, analytics, third-party cookies, ads, login, comments or CMS. Fonts are
   self-hosted (`@fontsource` packages: Source Sans Pro and Cabin, OFL license).
-- The newsletter is UI only: no data is sent or stored.
+- There is no newsletter (owner decision of December 4, 2026): readers follow new articles through the RSS feed (`/follow/`), so the site has no form that collects data.
 - WCAG 2.1 AA accessibility: verified contrast, visible focus, alt text, correct
   heading hierarchy (one H1 per page).
 

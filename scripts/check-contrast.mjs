@@ -37,7 +37,7 @@ const PAIRS = [
   ['Light text on navy', '#dfe3ee', T.b950, 4.5],
   ['Footer secondary text on navy', '#d5d9e6', T.b950, 4.5],
   ['Coral labels on navy', T.brass300, T.b950, 4.5],
-  ['Navy text on coral (newsletter button)', T.b950, T.brass300, 4.5],
+  ['Navy text on coral (follow box button)', T.b950, T.brass300, 4.5],
   ['Dark-blue A–Z letters on white', T.b800, T.paper, 4.5],
   ['Inactive letters on navy (decorative, aria-hidden)', '#8d93ad', T.b950, 3],
   ['Body text on light gray (example callout, rail box)', T.ink, T.cream, 4.5],

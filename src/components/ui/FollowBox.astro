@@ -1,0 +1,134 @@
+---
+/**
+ * "Follow new articles" box: points readers to the RSS feed. It collects no
+ * data: the field only shows the feed address and the button copies it.
+ * Replaced the newsletter preview on December 4, 2026 (owner decision).
+ */
+import { absoluteUrl, url } from '@/lib/url';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const id = `fb-${Math.random().toString(36).slice(2, 8)}`;
+const feedUrl = absoluteUrl('/rss.xml', Astro.site);
+---
+
+<section class:list={['followbox', compact && 'followbox--compact']} aria-labelledby={`${id}-title`} data-follow>
+  <div class="fb-text">
+    <p class="eyebrow fb-eyebrow">Stay up to date</p>
+    <h2 id={`${id}-title`} class="fb-title">Follow new articles with RSS</h2>
+    <p class="fb-desc">
+      Every new term and guide appears in our RSS feed. Add it to any feed reader: no email address, no account and no
+      tracking.{!compact && <Fragment> <a href={url('/follow/')}>How it works</a>.</Fragment>}
+    </p>
+  </div>
+  <div class="fb-form">
+    <label for={`${id}-url`} class="fb-label">Feed address</label>
+    <div class="fb-row">
+      <input id={`${id}-url`} type="url" value={feedUrl} readonly aria-describedby={`${id}-status`} data-follow-url />
+      <button type="button" class="btn fb-btn" data-follow-copy>Copy link</button>
+    </div>
+    <p id={`${id}-status`} class="fb-status" role="status" aria-live="polite">Paste it into your feed reader.</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-follow]').forEach((box) => {
+    const input = box.querySelector<HTMLInputElement>('[data-follow-url]');
+    const btn = box.querySelector<HTMLButtonElement>('[data-follow-copy]');
+    const status = box.querySelector<HTMLElement>('[role="status"]');
+    if (!input || !btn || !status) return;
+    input.addEventListener('focus', () => input.select());
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(input.value);
+        status.textContent = 'Link copied. Paste it into your feed reader.';
+      } catch {
+        input.focus();
+        input.select();
+        status.textContent = 'The address is selected: copy it with Ctrl+C (⌘C on a Mac).';
+      }
+    });
+  });
+</script>
+
+<style>
+  .followbox {
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    background: var(--color-brand-950);
+    color: #eef0f6;
+  }
+  @media (min-width: 900px) {
+    .followbox:not(.followbox--compact) {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      padding: 2.5rem 3rem;
+    }
+  }
+  .followbox :focus-visible {
+    outline-color: var(--color-accent-300);
+  }
+  .fb-eyebrow {
+    color: var(--color-accent-300);
+  }
+  .fb-title {
+    margin-top: 0.4rem;
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: #fff;
+  }
+  .fb-desc {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #dfe3ee;
+  }
+  .fb-desc a {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 3px;
+  }
+  .fb-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .fb-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .fb-row input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    min-height: 2.9rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #fff;
+    border-radius: 0.375rem;
+    background: #fff;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+  .fb-btn {
+    min-height: 2.9rem;
+    background: var(--color-accent-300);
+    color: var(--color-brand-950);
+    cursor: pointer;
+  }
+  .fb-btn:hover {
+    background: #fff;
+  }
+  .fb-status {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: #d5d9e6;
+  }
+</style>

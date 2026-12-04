@@ -33,7 +33,7 @@ photo, and the icons.
 | Dek, captions, dates | `ink-faint` | `#595959` | 7.0:1 |
 | Links | `brand-700` | `#0758a7` | 7.1:1 |
 | Buttons, CTA, active tabs | `brand-800` | `#333e8b` | 9.5:1 |
-| Footer, Term of the Day, newsletter | `brand-950` | `#323a56` | 11.2:1 |
+| Footer, Term of the Day, follow (RSS) box | `brand-950` | `#323a56` | 11.2:1 |
 | Light blue tint | `brand-50` | `#eef3fb` | — |
 | Corner rules (Key Takeaways, callouts) | `accent-500` | `#ff8c6c` | decorative |
 | Coral on navy (labels, focus) | `accent-300` | `#ffb39e` | — |
@@ -56,7 +56,7 @@ Functional colors: Pros `#1d6b43` on `#eef7f1`, Cons `#a1302b` on `#fcf0ef`, war
 
 ## Layout and components
 
-- Header: brand bar (logo, search icon, "Newsletters", dark-blue DICTIONARY button),
+- Header: brand bar (logo, search icon, "Follow" link to the RSS page, dark-blue DICTIONARY button),
   uppercase topic bar with dropdowns, "Top Stories" strip on light gray.
 - Article: three columns at ≥ 1280 px — table of contents (224 px, left border list),
   text column (596 px), right rail (dictionary box, read next). 48 px headline, gray dek,

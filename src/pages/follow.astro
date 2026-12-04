@@ -1,0 +1,59 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import FollowBox from '@/components/ui/FollowBox.astro';
+import { SITE } from '@/site.config';
+import { url } from '@/lib/url';
+---
+
+<PageLayout
+  title="Follow Abaco"
+  description="Follow new Abaco articles with the RSS feed: free, no email address, no account and no tracking."
+  path="/follow/"
+  eyebrow="Stay up to date"
+  lead="The simplest way to see every new term and guide is our RSS feed. It is free, needs no email address and tells us nothing about you."
+  updatedAt={new Date('2026-12-04')}
+>
+  <h2>What RSS Is</h2>
+  <p>
+    RSS is an open standard that websites use to publish a list of their latest pages. A feed reader, an app or a
+    browser extension, many of them free, checks that list for you and shows each new item as it appears. You subscribe
+    inside your reader, not on our site, so we never learn who follows Abaco.
+  </p>
+
+  <h2>How to Follow Abaco</h2>
+  <ol>
+    <li>Copy the feed address in the box below.</li>
+    <li>Open your feed reader and choose the option to add a feed or a subscription.</li>
+    <li>Paste the address. New articles will appear in your reader when we publish them.</li>
+  </ol>
+
+  <div class="follow-box">
+    <FollowBox compact />
+  </div>
+
+  <h2>What the Feed Contains</h2>
+  <p>
+    Every published <a href={url('/dictionary/')}>dictionary term</a> and <a href={url('/guides/')}>guide</a>, with its
+    title, a short description, its category and its publication date. Each item links to the full article on the site.
+  </p>
+
+  <h2>Why There Is No Newsletter</h2>
+  <p>
+    An email newsletter would mean collecting and storing email addresses, usually through a third-party mailing
+    service. Abaco is built to collect no personal data (see our <a href={url('/privacy-policy/')}>privacy policy</a>), so
+    we chose RSS, which gives you the same updates without sharing anything.
+  </p>
+
+  <h2>Suggest a Topic</h2>
+  <p>
+    If there is a term or a question you would like us to cover, open an issue on our public
+    <a href={SITE.issuesUrl} rel="noopener">GitHub issue tracker</a>, the site’s single
+    <a href={url('/contact/')}>contact channel</a>.
+  </p>
+</PageLayout>
+
+<style>
+  .follow-box {
+    margin: 2rem 0;
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 /**
  * Header modeled on the reference finance portal:
- * 1) brand bar: logo, search icon, newsletter link, dark-blue call-to-action;
+ * 1) brand bar: logo, search icon, "Follow" link (RSS), dark-blue call-to-action;
  * 2) topic bar: uppercase topics with dropdowns (topics + latest articles);
  * 3) "Top Stories" strip with the latest articles.
  * Dropdowns open on hover and keyboard focus (CSS :focus-within) and work
@@ -41,7 +41,7 @@ const isActive = (p: string) => current.startsWith(url(p));
         <a href={url('/search/')} class="icon-btn" aria-label="Search">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
         </a>
-        <a class="text-action" href={url('/newsletter/')}>Newsletters</a>
+        <a class="text-action" href={url('/follow/')}>Follow</a>
         <a class="cta" href={url('/dictionary/')}>Dictionary</a>
       </div>
     </div>
@@ -144,7 +144,7 @@ const isActive = (p: string) => current.startsWith(url(p));
           <li><a href={url('/tools/')}>Financial Calculators</a></li>
           <li><a href={url('/about/')}>About Abaco</a></li>
           <li><a href={url('/editorial-guidelines/')}>Editorial Guidelines</a></li>
-          <li><a href={url('/newsletter/')}>Newsletters</a></li>
+          <li><a href={url('/follow/')}>Follow Abaco</a></li>
         </ul>
       </nav>
     </div>
