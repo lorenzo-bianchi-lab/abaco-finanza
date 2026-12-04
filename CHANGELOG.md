@@ -4,6 +4,23 @@ All notable changes to the project. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] — 2026-12-04 · Ready for Cloudflare Pages and a custom domain
+
+### Added
+- `deploy.config.mjs`: the site address, base path and host come from the `SITE_URL`,
+  `SITE_BASE` and `HOSTING` environment variables; with none set, the build targets
+  GitHub Pages as before.
+- Cloudflare Pages support: `public/_headers` (security and cache headers),
+  `public/_redirects` (`/newsletter/` → `/follow/`), and hosting-specific paragraphs in the
+  privacy and cookie policies (verified against Cloudflare's privacy policy, customer DPA
+  and cookie list).
+- `scripts/redirect-site.mjs` and a workflow step: when the repository variable
+  `NEW_SITE_URL` is set, the GitHub Pages address turns into redirects to the new domain
+  (page by page, with the RSS feed kept).
+- Optional contact email: setting `contactEmail` and `emailProviders` in
+  `src/site.config.ts` updates the contact page and the privacy policy.
+- `docs/DEPLOY.md`: step-by-step guide for the move, the domain and the email.
+
 ## [0.5.0] — 2026-12-04 · Phase 2: the full editorial plan
 
 ### Added

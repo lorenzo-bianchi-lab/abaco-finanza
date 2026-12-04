@@ -30,7 +30,7 @@ markets, banking, crypto, taxes and corporate finance. It is a university projec
 | Formulas | KaTeX, rendered at build time (HTML + MathML) |
 | SEO | sitemap, RSS, Open Graph, JSON-LD |
 | Fonts | Source Sans Pro and Cabin via Fontsource (self-hosted, OFL) |
-| Hosting | GitHub Pages via GitHub Actions |
+| Hosting | GitHub Pages via GitHub Actions; Cloudflare Pages on a custom domain prepared (`docs/DEPLOY.md`) |
 
 ## Commands
 
@@ -96,7 +96,11 @@ add one, register it in `src/data/tools.ts` and create `src/pages/tools/<slug>.a
 ## Deployment
 
 Every push to `main` runs `.github/workflows/deploy.yml`: editorial checks, build, link
-check and publication to GitHub Pages. `site` and `base` are set in `astro.config.mjs`.
+check and publication to GitHub Pages. The site address, base path and host come from the
+`SITE_URL`, `SITE_BASE` and `HOSTING` environment variables (`deploy.config.mjs`); with
+none set, the build targets GitHub Pages. Moving to Cloudflare Pages on a custom domain,
+redirecting the old address and adding a contact email are described in
+[`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## License
 

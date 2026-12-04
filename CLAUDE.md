@@ -74,8 +74,11 @@ tool output.
 - `npm run dev` — development · `npm run build` — build + Pagefind index ·
   `npm run check` — types, numeric examples, content structure ·
   `npm run check:links` — internal links (after build).
-- Deploy: GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`).
-- `site`/`base` in `astro.config.mjs`; registry data in `src/site.config.ts`.
+- Deploy: GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`); Cloudflare Pages on
+  a custom domain is prepared (`docs/DEPLOY.md`).
+- Site address, base and host come from `SITE_URL`, `SITE_BASE`, `HOSTING` (`deploy.config.mjs`,
+  GitHub Pages by default); registry data in `src/site.config.ts`. On Cloudflare, keep Web
+  Analytics, Zaraz, bot protection, challenges and other cookie- or script-adding features off.
 - `compressHTML: true` is deliberate: Astro 7's default JSX whitespace rules drop spaces
   between text and links that start on a new line.
 - Internal links in content are written from the root (`/terms/etf/`); the plugin

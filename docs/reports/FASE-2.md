@@ -200,3 +200,27 @@ during the run; the interrupted agents were resumed from where they stopped.
    from the top of `docs/REVIEW_STATUS.md`, and add `reviewedAt` to each article as it is
    approved.
 2. Optional: a professional review of the legal pages; a dedicated domain.
+
+## 9. Ready for a Custom Domain (December 4, 2026, version 0.6.0)
+
+The owner plans to move the site to Cloudflare Pages, buy a custom domain there and
+possibly add a professional email address. The code is now ready for that; nothing has
+moved yet, and the live site is still the GitHub Pages one.
+
+- The address, base path and host come from three environment variables
+  (`deploy.config.mjs`); with none set, the build is the GitHub Pages build, unchanged.
+- With `HOSTING=cloudflare-pages`, the privacy and cookie policies name Cloudflare. The
+  facts were checked on Cloudflare's own pages: Privacy Policy (effective November 4, 2025),
+  Customer DPA (version 6.4, effective April 3, 2026) and its list of cookies, each tied to a
+  feature that Abaco keeps off.
+- After the move, setting `NEW_SITE_URL` in the repository turns the old github.io address
+  into page-by-page redirects, so links already shared (including with the supervisor)
+  keep working.
+- An email address can be enabled from `src/site.config.ts`; doing so changes the owner's
+  "GitHub issues only" decision and updates the contact page and privacy policy.
+- Tested: a Cloudflare build on a test domain (159 pages, 27,751 internal links, 0
+  problems; canonical URLs, sitemap, RSS and `robots.txt` at the domain root), the email
+  variant of the contact and privacy pages, the redirect script on a copy of the GitHub
+  build, and the default build (unchanged).
+- What only the owner can do: buy the domain, connect the repository to Cloudflare, set up
+  email routing or a mailbox. Step-by-step guide: `docs/DEPLOY.md`.
