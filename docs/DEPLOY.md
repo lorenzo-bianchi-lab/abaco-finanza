@@ -19,8 +19,8 @@ read by Cloudflare Pages and ignored by GitHub Pages.
 
 - **Cloudflare Pages project `abacists`** in the Cloudflare account that owns the domain
   `abacists.com` (registered December 5, 2026). Default address:
-  https://abacists-a6a.pages.dev; production address: https://abacists.com once the
-  custom domain is active. It is a *direct upload* project, created with
+  https://abacists-a6a.pages.dev; production address: https://abacists.com (custom domains
+  `abacists.com` and `www.abacists.com`, active since December 5, 2026). It is a *direct upload* project, created with
   `wrangler pages project create abacists --production-branch main --force`: it is **not**
   connected to GitHub, so pushing to `main` does not update it. To publish a new version:
 
@@ -39,7 +39,9 @@ read by Cloudflare Pages and ignored by GitHub Pages.
   Workers and try to convert the project into a Worker (adapter, `wrangler.jsonc`, config
   changes). Do not accept that conversion: this site is static and the policies describe
   Cloudflare Pages.
-- GitHub Pages keeps publishing on every push until `NEW_SITE_URL` is set (step 5 below).
+- The repository variable `NEW_SITE_URL` is set to `https://abacists.com`: on every push the
+  GitHub workflow still runs the editorial checks and the link check, then publishes only
+  redirects on the old github.io address (step 5 below).
 
 ## Moving to Cloudflare Pages with a Custom Domain
 
@@ -87,7 +89,7 @@ Leave these Cloudflare features **off** for the domain:
 
 If one of them ever has to be turned on, update the cookie policy first.
 
-### 5. Turn the old address into redirects
+### 5. Turn the old address into redirects (done on December 5, 2026)
 
 Once the new domain works: GitHub repository → Settings → Secrets and variables →
 Actions → Variables → New repository variable `NEW_SITE_URL` = `https://<your domain>`.

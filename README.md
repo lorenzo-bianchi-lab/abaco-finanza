@@ -5,7 +5,8 @@ financial dictionary and practical guides on investing, personal finance, the ec
 markets, banking, crypto, taxes and corporate finance. It is a university project by
 **Lorenzo Bianchi** (Bocconi degree, ESCP master's program).
 
-- Site: **https://lorenzo-bianchi-lab.github.io/abaco-finanza/**
+- Site: **https://abacists.com/** (Cloudflare Pages; the old address
+  https://lorenzo-bianchi-lab.github.io/abaco-finanza/ redirects there)
 - Project rules: [`CLAUDE.md`](CLAUDE.md) · Editorial style: [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md)
 - Brand: [`docs/BRAND.md`](docs/BRAND.md) · Editorial plan: [`docs/CONTENT_PLAN.md`](docs/CONTENT_PLAN.md)
 - Roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md) · Phase reports: [`docs/reports/`](docs/reports/)

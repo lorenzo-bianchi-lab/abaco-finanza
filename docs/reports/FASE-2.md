@@ -235,3 +235,15 @@ and others), is already registered. **Abacists** fits all the criteria: an abaci
 person skilled at calculating with an abacus, and `abacists.com` was free. The abacus mark
 stays; the wordmark, byline, pages, social image and documentation were updated. Sections
 1–9 of this report keep the old name, as written at the time.
+
+## 11. Live on abacists.com (December 5, 2026)
+
+The owner bought `abacists.com` (Cloudflare Registrar). It sits in a different Cloudflare
+account from the first test deployment, so, at the owner's choice, the site was published
+in the domain's account: Cloudflare Pages project `abacists` (direct upload with Wrangler),
+custom domains `abacists.com` and `www.abacists.com`, HTTPS certificate issued by
+Cloudflare. Checked live: pages, 404 handling, the `/newsletter/` → `/follow/` redirect,
+security headers, canonical URLs on the domain root, no cookies and no third-party
+scripts. The GitHub workflow keeps running the editorial and link checks on every push
+and now publishes only redirects on the old github.io address. Publishing a new version
+to Cloudflare is a manual step (`docs/DEPLOY.md`).

@@ -4,6 +4,15 @@ All notable changes to the project. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.7.1] — 2026-12-05 · Live on abacists.com
+
+### Changed
+- The site is live at **https://abacists.com** (and `www.abacists.com`) on Cloudflare Pages,
+  in the Cloudflare account that owns the domain. Canonical URLs, sitemap, RSS and
+  `robots.txt` now use the domain root.
+- The old GitHub Pages address only redirects: every page sends readers to the same path on
+  abacists.com (repository variable `NEW_SITE_URL`).
+
 ## [0.7.0] — 2026-12-04 · Renamed to Abacists
 
 ### Changed

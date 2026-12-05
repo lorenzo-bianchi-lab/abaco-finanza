@@ -50,7 +50,8 @@ with a report in `docs/reports/FASE-N.md`.
 - More calculators with no data collection (loan comparison, bond yield, retirement).
 - Topic filters on category pages.
 - New topics beyond the original plan, suggested by readers through GitHub issues.
-- Dedicated domain (makes the root `robots.txt` effective).
+- ✅ Dedicated domain: the site is live at https://abacists.com on Cloudflare Pages since
+  December 5, 2026 (renamed Abacists); the old GitHub Pages address redirects there.
 - Accessibility testing with users of assistive technologies.
 
 ## Out of scope (by choice)

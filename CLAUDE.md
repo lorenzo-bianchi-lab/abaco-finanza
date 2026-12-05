@@ -15,7 +15,8 @@ tool output.
   logo (Abacists), every text, every photo and illustration, icons.
 - The repository is public and is reviewed by a project supervisor: every phase ends
   with a report in `docs/reports/FASE-N.md`.
-- Site: https://lorenzo-bianchi-lab.github.io/abaco-finanza/ — repo:
+- Site: https://abacists.com/ (Cloudflare Pages, live since December 5, 2026; the old GitHub
+  Pages address redirects there) — repo:
   https://github.com/lorenzo-bianchi-lab/abaco-finanza
 - Language: **American English** for the site, content and documentation (decided on
   November 28, 2026, replacing the original Italian brief).
