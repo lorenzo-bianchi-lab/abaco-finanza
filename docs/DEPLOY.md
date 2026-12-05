@@ -15,6 +15,26 @@ the privacy policy also gains the Cloudflare transfer paragraph). `public/_heade
 (security and cache headers) and `public/_redirects` (`/newsletter/` → `/follow/`) are
 read by Cloudflare Pages and ignored by GitHub Pages.
 
+## Current Setup (December 5, 2026)
+
+- **Cloudflare Pages project `abacists`** in the owner's account, live at
+  https://abacists.pages.dev. It was created with Wrangler as a *direct upload* project
+  (`wrangler pages project create abacists --production-branch main --force`), like the
+  owner's other Pages sites: it is **not** connected to GitHub, so pushing to `main` does not
+  update it. To publish a new version:
+
+  ```bash
+  SITE_URL=https://abacists.pages.dev SITE_BASE=/ HOSTING=cloudflare-pages npm run build
+  npx wrangler@4 pages deploy dist --project-name abacists --branch main
+  ```
+
+  Once `abacists.com` is connected, use `SITE_URL=https://abacists.com` instead.
+- Without `--force`, recent Wrangler versions hand Pages commands over to Cloudflare
+  Workers and try to convert the project into a Worker (adapter, `wrangler.jsonc`, config
+  changes). Do not accept that conversion: this site is static and the policies describe
+  Cloudflare Pages.
+- GitHub Pages keeps publishing on every push until `NEW_SITE_URL` is set (step 5 below).
+
 ## Moving to Cloudflare Pages with a Custom Domain
 
 Steps marked **(owner)** need the owner's account, payment or authorization.

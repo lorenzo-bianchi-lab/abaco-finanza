@@ -80,7 +80,10 @@ tool output.
 - Deploy: GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`); Cloudflare Pages on
   a custom domain is prepared (`docs/DEPLOY.md`).
 - Site address, base and host come from `SITE_URL`, `SITE_BASE`, `HOSTING` (`deploy.config.mjs`,
-  GitHub Pages by default); registry data in `src/site.config.ts`. On Cloudflare, keep Web
+  GitHub Pages by default); registry data in `src/site.config.ts`.
+- Cloudflare Pages project `abacists` (direct upload, https://abacists.pages.dev): publish
+  with the build and `wrangler pages deploy` commands in `docs/DEPLOY.md` (it is not connected
+  to GitHub). Never let Wrangler convert the site into a Worker. On Cloudflare, keep Web
   Analytics, Zaraz, bot protection, challenges and other cookie- or script-adding features off.
 - `compressHTML: true` is deliberate: Astro 7's default JSX whitespace rules drop spaces
   between text and links that start on a new line.
