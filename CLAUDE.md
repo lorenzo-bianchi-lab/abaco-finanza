@@ -81,7 +81,8 @@ tool output.
   a custom domain is prepared (`docs/DEPLOY.md`).
 - Site address, base and host come from `SITE_URL`, `SITE_BASE`, `HOSTING` (`deploy.config.mjs`,
   GitHub Pages by default); registry data in `src/site.config.ts`.
-- Cloudflare Pages project `abacists` (direct upload, https://abacists.pages.dev): publish
+- Cloudflare Pages project `abacists` in the account that owns abacists.com (direct upload,
+  https://abacists-a6a.pages.dev → abacists.com): publish
   with the build and `wrangler pages deploy` commands in `docs/DEPLOY.md` (it is not connected
   to GitHub). Never let Wrangler convert the site into a Worker. On Cloudflare, keep Web
   Analytics, Zaraz, bot protection, challenges and other cookie- or script-adding features off.

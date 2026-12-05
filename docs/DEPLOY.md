@@ -17,18 +17,24 @@ read by Cloudflare Pages and ignored by GitHub Pages.
 
 ## Current Setup (December 5, 2026)
 
-- **Cloudflare Pages project `abacists`** in the owner's account, live at
-  https://abacists.pages.dev. It was created with Wrangler as a *direct upload* project
-  (`wrangler pages project create abacists --production-branch main --force`), like the
-  owner's other Pages sites: it is **not** connected to GitHub, so pushing to `main` does not
-  update it. To publish a new version:
+- **Cloudflare Pages project `abacists`** in the Cloudflare account that owns the domain
+  `abacists.com` (registered December 5, 2026). Default address:
+  https://abacists-a6a.pages.dev; production address: https://abacists.com once the
+  custom domain is active. It is a *direct upload* project, created with
+  `wrangler pages project create abacists --production-branch main --force`: it is **not**
+  connected to GitHub, so pushing to `main` does not update it. To publish a new version:
 
   ```bash
-  SITE_URL=https://abacists.pages.dev SITE_BASE=/ HOSTING=cloudflare-pages npm run build
+  SITE_URL=https://abacists.com SITE_BASE=/ HOSTING=cloudflare-pages npm run build
   npx wrangler@4 pages deploy dist --project-name abacists --branch main
   ```
 
-  Once `abacists.com` is connected, use `SITE_URL=https://abacists.com` instead.
+- Wrangler must be logged in (`npx wrangler@4 login`) to that account. If it was logged in to
+  another account before, delete `node_modules/.cache/wrangler/` first: Wrangler caches the
+  account ID there and would otherwise deploy to the old account.
+- An earlier test project, also named `abacists` (https://abacists.pages.dev), sits in the
+  owner's other Cloudflare account, next to the owner's other sites. It is no longer used and
+  can be deleted from that account.
 - Without `--force`, recent Wrangler versions hand Pages commands over to Cloudflare
   Workers and try to convert the project into a Worker (adapter, `wrangler.jsonc`, config
   changes). Do not accept that conversion: this site is static and the policies describe
